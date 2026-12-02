@@ -34,7 +34,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 90px;
+      height: 100px;
       pointer-events: none;
       z-index: 10;
       overflow: hidden;
@@ -44,7 +44,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 90px;
+      height: 100px;
     }
     .bulb {
       position: absolute;
@@ -141,8 +141,8 @@
     const garlandWrap = document.getElementById('garland-wrap');
     const wireSvg = document.getElementById('garland-wire');
 
-    const sagPattern =;
-    const spanPattern =;
+    const sagPattern = new Array(22, 46, 28, 54, 18, 40);
+    const spanPattern = new Array(170, 230, 190, 250, 150, 210);
 
     function buildGarland() {
       garlandWrap.querySelectorAll('.bulb').forEach(b => b.remove());
@@ -182,7 +182,7 @@
         idx++;
       }
 
-      wireSvg.setAttribute('viewBox', `0 0 ${screenW} 90`);
+      wireSvg.setAttribute('viewBox', `0 0 ${screenW} 100`);
       wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>`;
     }
 
