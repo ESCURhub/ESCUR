@@ -29,43 +29,50 @@
       z-index: 1;
     }
 
-    .garland {
+    /* Контейнер для провисающей гирлянды */
+    .garland-wrap {
       position: fixed;
-      top: -6px;
+      top: 0;
       left: 0;
       width: 100%;
-      display: flex;
-      justify-content: space-around;
+      height: 90px;
       pointer-events: none;
       z-index: 10;
       overflow: hidden;
     }
+    #garland-wire {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 90px;
+    }
     .bulb {
-      position: relative;
-      width: 12px;
-      height: 18px;
+      position: absolute;
+      width: 11px;
+      height: 17px;
       border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-      margin-top: 8px;
-      animation: glow 1.6s infinite alternate;
+      transform-origin: top center;
+      animation: glow 1.7s infinite alternate;
     }
     .bulb::before {
       content: "";
       position: absolute;
       top: -5px;
-      left: 3px;
+      left: 2.5px;
       width: 6px;
       height: 6px;
-      background: #2c2c35;
+      background: #23232b;
       border-radius: 2px;
     }
-    .bulb:nth-child(4n+1) { background: #ff4757; box-shadow: 0 2px 14px #ff4757; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #2ed573; box-shadow: 0 2px 14px #2ed573; animation-delay: 0.4s; }
-    .bulb:nth-child(4n+3) { background: #1e90ff; box-shadow: 0 2px 14px #1e90ff; animation-delay: 0.8s; }
-    .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 2px 14px #ffa502; animation-delay: 1.2s; }
+    .bulb:nth-child(4n+1) { background: #ff4757; box-shadow: 0 3px 14px #ff4757; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #2ed573; box-shadow: 0 3px 14px #2ed573; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #1e90ff; box-shadow: 0 3px 14px #1e90ff; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 3px 14px #ffa502; animation-delay: 1.35s; }
 
     @keyframes glow {
-      0% { opacity: 0.35; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.06); }
+      0% { opacity: 0.35; filter: brightness(0.8); }
+      100% { opacity: 1; filter: brightness(1.2); }
     }
 
     .card {
@@ -113,7 +120,9 @@
   </style>
 </head>
 <body>
-  <div class="garland" id="garland"></div>
+  <div class="garland-wrap" id="garland-wrap">
+    <svg id="garland-wire"></svg>
+  </div>
   <canvas id="snow-canvas"></canvas>
 
   <div class="card">
@@ -130,13 +139,59 @@
   </div>
 
   <script>
-    const garland = document.getElementById('garland');
-    const bulbCount = Math.floor(window.innerWidth / 38);
-    for (let i = 0; i < bulbCount; i++) {
-      const bulb = document.createElement('div');
-      bulb.className = 'bulb';
-      garland.appendChild(bulb);
+    const garlandWrap = document.getElementById('garland-wrap');
+    const wireSvg = document.getElementById('garland-wire');
+
+    // Неровные пролёты провода (ширина и глубина провисания)
+    const sagPattern =;
+    const spanPattern =;
+
+    function buildGarland() {
+      garlandWrap.querySelectorAll('.bulb').forEach(b => b.remove());
+      const screenW = window.innerWidth;
+      let curX = -10;
+      let idx = 0;
+      let pathD = '';
+
+      while (curX < screenW + 20) {
+        const spanW = spanPattern[idx % spanPattern.length];
+        const sagY = sagPattern[idx % sagPattern.length];
+        const endX = curX + spanW;
+        const ctrlX = curX + spanW / 2;
+        const ctrlY = sagY * 2;
+
+        if (idx === 0) {
+          pathD += `M ${curX} 2 `;
+        }
+        pathD += `Q ${ctrlX} ${ctrlY}, ${endX} 2 `;
+
+        // Размещаем лампочки вдоль каждой дуги провода
+        const bulbsInSpan = Math.max(3, Math.floor(spanW / 42));
+        for (let b = 1; b <= bulbsInSpan; b++) {
+          const t = b / (bulbsInSpan + 1);
+          // Координаты на квадратичной кривой Безье
+          const bx = (1 - t) * (1 - t) * curX + 2 * (1 - t) * t * ctrlX + t * t * endX;
+          const by = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * ctrlY + t * t * 2;
+          // Лёгкий наклон по изгибу провода
+          const tilt = (0.5 - t) * 22 + (Math.random() - 0.5) * 8;
+
+          const bulb = document.createElement('div');
+          bulb.className = 'bulb';
+          bulb.style.left = `${bx - 5.5}px`;
+          bulb.style.top = `${by + 4}px`;
+          bulb.style.transform = `rotate(${tilt}deg)`;
+          garlandWrap.appendChild(bulb);
+        }
+
+        curX = endX;
+        idx++;
+      }
+
+      wireSvg.setAttribute('viewBox', `0 0 ${screenW} 90`);
+      wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>`;
     }
+
+    buildGarland();
 
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
@@ -146,6 +201,7 @@
     window.addEventListener('resize', () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
+      buildGarland();
     });
 
     const flakes = Array.from({ length: 80 }, () => ({
