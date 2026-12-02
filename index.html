@@ -5,11 +5,76 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ESCUR - профиль</title>
   <style>
+    :root {
+      --bg-grad: linear-gradient(135deg, #0f0f13 0%, #1a1a24 100%);
+      --card-bg: rgba(20, 20, 28, 0.72);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #ffffff;
+      --text-sub: #a0a0b0;
+      --btn-bg: rgba(255, 255, 255, 0.04);
+      --btn-border: rgba(255, 255, 255, 0.08);
+      --btn-hover: rgba(255, 255, 255, 0.12);
+      --status-border: #181822;
+      --snow-color: 255, 255, 255;
+    }
+
+    body.theme-lavender {
+      --bg-grad: linear-gradient(135deg, #e6e0f8 0%, #d4c6f5 100%);
+      --card-bg: rgba(255, 255, 255, 0.65);
+      --card-border: rgba(124, 93, 250, 0.2);
+      --text-main: #2d264b;
+      --text-sub: #675e8c;
+      --btn-bg: rgba(124, 93, 250, 0.08);
+      --btn-border: rgba(124, 93, 250, 0.18);
+      --btn-hover: rgba(124, 93, 250, 0.16);
+      --status-border: #f3effd;
+      --snow-color: 255, 255, 255;
+    }
+
+    body.theme-mint {
+      --bg-grad: linear-gradient(135deg, #dff5ee 0%, #c4ebe0 100%);
+      --card-bg: rgba(255, 255, 255, 0.68);
+      --card-border: rgba(45, 168, 136, 0.22);
+      --text-main: #1b3d34;
+      --text-sub: #527a6f;
+      --btn-bg: rgba(45, 168, 136, 0.08);
+      --btn-border: rgba(45, 168, 136, 0.18);
+      --btn-hover: rgba(45, 168, 136, 0.16);
+      --status-border: #eefaf6;
+      --snow-color: 255, 255, 255;
+    }
+
+    body.theme-peach {
+      --bg-grad: linear-gradient(135deg, #fbe8df 0%, #f7d3c4 100%);
+      --card-bg: rgba(255, 255, 255, 0.68);
+      --card-border: rgba(232, 122, 93, 0.22);
+      --text-main: #4a2820;
+      --text-sub: #875c51;
+      --btn-bg: rgba(232, 122, 93, 0.08);
+      --btn-border: rgba(232, 122, 93, 0.18);
+      --btn-hover: rgba(232, 122, 93, 0.16);
+      --status-border: #fdf3ef;
+      --snow-color: 255, 255, 255;
+    }
+
+    body.theme-sky {
+      --bg-grad: linear-gradient(135deg, #e0f0fc 0%, #c6e2f8 100%);
+      --card-bg: rgba(255, 255, 255, 0.68);
+      --card-border: rgba(74, 154, 232, 0.22);
+      --text-main: #1c3652;
+      --text-sub: #537191;
+      --btn-bg: rgba(74, 154, 232, 0.08);
+      --btn-border: rgba(74, 154, 232, 0.18);
+      --btn-hover: rgba(74, 154, 232, 0.16);
+      --status-border: #eff7fd;
+      --snow-color: 255, 255, 255;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #0f0f13 0%, #1a1a24 100%);
-      color: #ffffff;
+      background: var(--bg-grad);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       justify-content: center;
@@ -17,7 +82,35 @@
       padding: 20px;
       overflow: hidden;
       user-select: none;
+      transition: background 0.5s ease, color 0.4s ease;
     }
+
+    /* Переключатель тем справа сверху */
+    .theme-switcher {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    .theme-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-dot:hover { transform: scale(1.18); }
+    .theme-dot.active { transform: scale(1.2); box-shadow: 0 0 0 2px var(--text-main); }
+
     #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
     .garland-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 100px; pointer-events: none; z-index: 10; overflow: hidden; }
     #garland-wire { position: absolute; top: 0; left: 0; width: 100%; height: 100px; }
@@ -28,23 +121,47 @@
     .bulb:nth-child(4n+3) { background: #1e90ff; box-shadow: 0 3px 14px #1e90ff; animation-delay: 0.9s; }
     .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 3px 14px #ffa502; animation-delay: 1.35s; }
     @keyframes glow { 0% { opacity: 0.35; filter: brightness(0.8); } 100% { opacity: 1; filter: brightness(1.2); } }
-    .card { position: relative; z-index: 5; width: 100%; max-width: 310px; text-align: center; background: rgba(20, 20, 28, 0.72); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 20px; padding: 36px 24px 28px; backdrop-filter: blur(12px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); }
+
+    .card {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 310px;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 36px 24px 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
-    .avatar { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: linear-gradient(45deg, #6c5ce7, #a29bfe); border: 2px solid rgba(255, 255, 255, 0.15); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold; color: #ffffff; }
+    .avatar { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: linear-gradient(45deg, #6c5ce7, #a29bfe); border: 2px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold; color: #ffffff; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .status { position: absolute; bottom: 4px; right: 4px; width: 18px; height: 18px; background-color: #22c55e; border: 3px solid #181822; border-radius: 50%; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); }
+    .status { position: absolute; bottom: 4px; right: 4px; width: 18px; height: 18px; background-color: #22c55e; border: 3px solid var(--status-border); border-radius: 50%; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); transition: border-color 0.4s ease; }
     h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
-    p { font-size: 13px; color: #a0a0b0; margin-bottom: 24px; }
-    .socials { display: flex; justify-content: center; gap: 12px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-    .social-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.08); text-decoration: none; transition: all 0.2s ease; }
-    .social-btn:hover { transform: translateY(-3px); background: rgba(255, 255, 255, 0.1); }
+    p { font-size: 13px; color: var(--text-sub); margin-bottom: 24px; transition: color 0.4s ease; }
+
+    .socials { display: flex; justify-content: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--btn-border); }
+    .social-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--btn-bg); border: 1px solid var(--btn-border); text-decoration: none; transition: all 0.2s ease; }
+    .social-btn:hover { transform: translateY(-3px); background: var(--btn-hover); }
     .youtube { color: #FF0000; } .youtube:hover { border-color: #FF0000; box-shadow: 0 4px 15px rgba(255, 0, 0, 0.25); }
-    .steam { color: #66c0f4; } .steam:hover { border-color: #66c0f4; box-shadow: 0 4px 15px rgba(102, 192, 244, 0.25); }
+    .steam { color: #2a75bb; } .steam:hover { border-color: #66c0f4; box-shadow: 0 4px 15px rgba(102, 192, 244, 0.25); }
     .soundcloud { color: #FF5500; } .soundcloud:hover { border-color: #FF5500; box-shadow: 0 4px 15px rgba(255, 85, 0, 0.25); }
     .discord { color: #5865F2; } .discord:hover { border-color: #5865F2; box-shadow: 0 4px 15px rgba(88, 101, 242, 0.25); }
   </style>
 </head>
 <body>
+  <!-- Панель смены пастельных тем -->
+  <div class="theme-switcher" title="Сменить тему">
+    <button class="theme-dot active" data-theme="default" style="background: #1a1a24;" aria-label="Темная тема"></button>
+    <button class="theme-dot" data-theme="theme-lavender" style="background: #d4c6f5;" aria-label="Пастельная лаванда"></button>
+    <button class="theme-dot" data-theme="theme-mint" style="background: #c4ebe0;" aria-label="Пастельная мята"></button>
+    <button class="theme-dot" data-theme="theme-peach" style="background: #f7d3c4;" aria-label="Пастельный персик"></button>
+    <button class="theme-dot" data-theme="theme-sky" style="background: #c6e2f8;" aria-label="Пастельное небо"></button>
+  </div>
+
   <div class="garland-wrap" id="garland-wrap"><svg id="garland-wire"></svg></div>
   <canvas id="snow-canvas"></canvas>
 
@@ -74,8 +191,19 @@
       </a>
     </div>
   </div>
-
   <script>
+    // 1. Логика переключения и сохранения пастельных тем
+    const dots = document.querySelectorAll('.theme-dot');
+    function applyTheme(themeName) {
+      document.body.className = themeName === 'default' ? '' : themeName;
+      dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
+      localStorage.setItem('escur_theme', themeName);
+    }
+    const savedTheme = localStorage.getItem('escur_theme');
+    if (savedTheme) applyTheme(savedTheme);
+    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme)));
+
+    // 2. Гирлянда
     const garlandWrap = document.getElementById('garland-wrap');
     const wireSvg = document.getElementById('garland-wire');
     const sagPattern = new Array(22, 46, 28, 54, 18, 40);
@@ -107,45 +235,82 @@
         curX = endX; idx++;
       }
       wireSvg.setAttribute('viewBox', `0 0 ${screenW} 100`);
-      wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="2"/>`;
+      wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>`;
     }
     buildGarland();
 
+    // 3. Снег, снежки и тающие следы от попаданий
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
     window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; buildGarland(); });
 
     const flakes = Array.from({ length: 80 }, () => ({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 3 + 1.2, speedY: Math.random() * 1.2 + 0.5, speedX: (Math.random() - 0.5) * 0.6, opacity: Math.random() * 0.6 + 0.3 }));
-    const snowballs = [], splashes = [];
+    const snowballs = [], splashes = [], splats = [];
 
     window.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.social-btn')) return;
+      if (e.target.closest('.social-btn') || e.target.closest('.theme-switcher')) return;
       const startX = width / 2 + (Math.random() - 0.5) * 200, startY = height + 20, targetX = e.clientX, targetY = e.clientY, frames = 22;
       snowballs.push({ x: startX, y: startY, vx: (targetX - startX) / frames, vy: (targetY - startY) / frames, targetX, targetY, life: frames, maxLife: frames });
     });
 
     function createSplash(x, y) {
+      // Брызги снега
       for (let i = 0; i < 16; i++) {
         const angle = Math.random() * Math.PI * 2, speed = Math.random() * 4 + 1.5;
         splashes.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: Math.random() * 3 + 1.5, alpha: 1 });
       }
+      // След от попадания снежка (основное пятно + мелкие капли вокруг)
+      const blobs = [{ dx: 0, dy: 0, r: Math.random() * 6 + 11 }];
+      for (let j = 0; j < 5; j++) {
+        const a = Math.random() * Math.PI * 2;
+        const dist = Math.random() * 10 + 7;
+        blobs.push({ dx: Math.cos(a) * dist, dy: Math.sin(a) * dist, r: Math.random() * 4 + 3 });
+      }
+      splats.push({ x, y, blobs, alpha: 0.85, hold: 110 });
     }
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
+
+      // Рисуем следы от снежков
+      for (let i = splats.length - 1; i >= 0; i--) {
+        const sp = splats[i];
+        if (sp.hold > 0) {
+          sp.hold--;
+        } else {
+          sp.alpha -= 0.008; // Плавное таяние следа
+        }
+        if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${sp.alpha})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = 'rgba(180, 200, 230, 0.35)';
+        for (const b of sp.blobs) {
+          ctx.beginPath();
+          ctx.arc(sp.x + b.dx, sp.y + b.dy, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+      }
+
+      // Падающий снег
       for (const f of flakes) {
         f.y += f.speedY; f.x += f.speedX;
         if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
         if (f.x > width) f.x = 0; if (f.x < 0) f.x = width;
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`; ctx.fill();
       }
+
+      // Летящие снежки
       for (let i = snowballs.length - 1; i >= 0; i--) {
         const b = snowballs[i]; b.x += b.vx; b.y += b.vy; b.life--;
         const scale = 0.4 + (b.life / b.maxLife) * 0.8;
         ctx.beginPath(); ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.shadowBlur = 10; ctx.shadowColor = 'rgba(255,255,255,0.8)'; ctx.fill(); ctx.shadowBlur = 0;
         if (b.life <= 0) { createSplash(b.targetX, b.targetY); snowballs.splice(i, 1); }
       }
+
+      // Брызги
       for (let i = splashes.length - 1; i >= 0; i--) {
         const s = splashes[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.12; s.alpha -= 0.03;
         if (s.alpha <= 0) { splashes.splice(i, 1); continue; }
