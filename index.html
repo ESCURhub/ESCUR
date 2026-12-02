@@ -29,7 +29,6 @@
       z-index: 1;
     }
 
-    /* Контейнер для провисающей гирлянды */
     .garland-wrap {
       position: fixed;
       top: 0;
@@ -142,7 +141,6 @@
     const garlandWrap = document.getElementById('garland-wrap');
     const wireSvg = document.getElementById('garland-wire');
 
-    // Неровные пролёты провода (ширина и глубина провисания)
     const sagPattern =;
     const spanPattern =;
 
@@ -165,14 +163,11 @@
         }
         pathD += `Q ${ctrlX} ${ctrlY}, ${endX} 2 `;
 
-        // Размещаем лампочки вдоль каждой дуги провода
         const bulbsInSpan = Math.max(3, Math.floor(spanW / 42));
         for (let b = 1; b <= bulbsInSpan; b++) {
           const t = b / (bulbsInSpan + 1);
-          // Координаты на квадратичной кривой Безье
           const bx = (1 - t) * (1 - t) * curX + 2 * (1 - t) * t * ctrlX + t * t * endX;
           const by = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * ctrlY + t * t * 2;
-          // Лёгкий наклон по изгибу провода
           const tilt = (0.5 - t) * 22 + (Math.random() - 0.5) * 8;
 
           const bulb = document.createElement('div');
