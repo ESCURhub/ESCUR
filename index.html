@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESCUR — Мои профили</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #0f0f13 0%, #1a1a24 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 32px 24px;
+      backdrop-filter: blur(10px);
+    }
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #6c5ce7, #a29bfe);
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: bold;
+    }
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    p { font-size: 14px; color: #a0a0b0; margin-bottom: 24px; }
+    .links { display: flex; flex-direction: column; gap: 12px; }
+    .link-btn {
+      display: block;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 14px;
+      font-weight: 500;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .link-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="avatar">E</div>
+    <h1>ESCUR</h1>
+    <p>Все мои соцсети и профили в одном месте</p>
+
+    <div class="links">
+      <a class="link-btn" href="https://t.me" target="_blank">Telegram</a>
+      <a class="link-btn" href="https://vk.com" target="_blank">ВКонтакте</a>
+      <a class="link-btn" href="https://steamcommunity.com" target="_blank">Steam</a>
+      <a class="link-btn" href="https://soundcloud.com" target="_blank">SoundCloud</a>
+      <a class="link-btn" href="https://discord.com" target="_blank">Discord: ваш_ник</a>
+    </div>
+  </div>
+</body>
+</html>
