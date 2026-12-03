@@ -405,8 +405,8 @@
       </a>
     </div>
   </div>
-  <script>
-        // 1. Темы, автоопределение темы браузера и затемнение экрана
+    <script>
+    // 1. Темы, автоопределение темы браузера и затемнение экрана
     const switcher = document.getElementById('theme-switcher');
     const dots = document.querySelectorAll('.theme-dot');
 
@@ -473,7 +473,7 @@
     }
     buildGarland();
 
-    // 3. Снег, снежки и тающие следы
+    // 3. Снег, снежки и пушистый след от попаданий
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
@@ -488,8 +488,7 @@
       snowballs.push({ x: startX, y: startY, vx: (targetX - startX) / frames, vy: (targetY - startY) / frames, targetX, targetY, life: frames, maxLife: frames });
     });
 
-        function createSplash(x, y) {
-      // Разлетающиеся при ударе снежинки-искры
+    function createSplash(x, y) {
       for (let i = 0; i < 24; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 5 + 1.2;
@@ -502,11 +501,9 @@
         });
       }
 
-      // Мягкое облако снежной пыли и пушинок на месте попадания (42 частицы)
       const particles = [];
       for (let j = 0; j < 42; j++) {
         const angle = Math.random() * Math.PI * 2;
-        // Большая часть снега концентрируется в центре, а часть разлетается по краям
         const dist = Math.pow(Math.random(), 1.4) * 22;
         const size = (1 - dist / 26) * (Math.random() * 5 + 3) + 1.2;
         particles.push({
@@ -518,12 +515,10 @@
       }
 
       splats.push({ x, y, particles, alpha: 1, hold: 80, slideY: 0 });
-    }
-
+    } 
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Рисуем мягкий рыхлый след от снежка
       for (let i = splats.length - 1; i >= 0; i--) {
         const sp = splats[i];
         if (sp.hold > 0) {
@@ -547,51 +542,6 @@
           ctx.arc(px, py, p.r, 0, Math.PI * 2);
           ctx.fill();
         }
-
-      splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 95, slideY: 0 });
-    }
-
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = splats.length - 1; i >= 0; i--) {
-        const sp = splats[i];
-        if (sp.hold > 0) {
-          sp.hold--;
-        } else {
-          sp.alpha -= 0.009;
-          sp.slideY += 0.18;
-        }
-        if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
-
-        ctx.save();
-        ctx.translate(sp.x, sp.y + sp.slideY);
-        ctx.fillStyle = `rgba(255, 255, 255, ${sp.alpha})`;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = `rgba(255, 255, 255, ${sp.alpha * 0.5})`;
-
-        ctx.beginPath();
-        for (let k = 0; k < sp.points.length; k++) {
-          const p1 = sp.points[k];
-          const p2 = sp.points[(k + 1) % sp.points.length];
-          const x1 = Math.cos(p1.angle) * p1.r;
-          const y1 = Math.sin(p1.angle) * p1.r;
-          const x2 = Math.cos(p2.angle) * p2.r;
-          const y2 = Math.sin(p2.angle) * p2.r;
-          const midX = (x1 + x2) / 2;
-          const midY = (y1 + y2) / 2;
-          if (k === 0) ctx.moveTo(midX, midY);
-          else ctx.quadraticCurveTo(x1, y1, midX, midY);
-        }
-        ctx.closePath();
-        ctx.fill();
-
-        for (const c of sp.crumbs) {
-          ctx.beginPath();
-          ctx.arc(c.dx, c.dy, c.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.restore();
       }
 
       for (const f of flakes) {
@@ -659,7 +609,8 @@
     document.querySelectorAll('a, button').forEach(item => {
       item.addEventListener('mouseenter', playClickSound);
     });
-    // 5. Автоматический статус и игра из Discord (Lanyard API)
+
+    // 5. Автоматический статус и игра из Discord (Lanyard API через прокси)
     const DISCORD_ID = '988740247158390864';
     const activityEl = document.getElementById('discord-activity');
     const statusDotEl = document.getElementById('discord-status');
@@ -676,10 +627,9 @@
         const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID;
         const proxyUrl = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl);
         const res = await fetch(proxyUrl);
-        
         const json = await res.json();
         if (!json.success) return;
-        
+
         const data = json.data;
         const statusInfo = statusColors[data.discord_status] || statusColors.offline;
 
