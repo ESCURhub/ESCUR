@@ -624,8 +624,8 @@
 
     async function updateDiscordStatus() {
       try {
-        const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID;
-        const proxyUrl = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl);
+        const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID + '?t=' + Date.now();
+        const proxyUrl = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl) + '&disableCache=true';
         const res = await fetch(proxyUrl);
         const json = await res.json();
         if (!json.success) return;
@@ -657,7 +657,7 @@
     }
 
     updateDiscordStatus();
-    setInterval(updateDiscordStatus, 15000);
+    setInterval(updateDiscordStatus, 5000);
   </script>
 </body>
 </html>
