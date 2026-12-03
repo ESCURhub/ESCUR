@@ -6,155 +6,123 @@
   <title>ESCUR - профиль</title>
   <style>
     :root {
-      /* 1. Dire (Тьма — уголь и багровый) */
-      --bg-grad: linear-gradient(135deg, #0b090a 0%, #1a0f12 100%);
-      --card-bg: rgba(20, 14, 16, 0.8);
-      --card-border: rgba(239, 68, 68, 0.22);
-      --avatar-bg: #12090b;
-      --text-main: #f8fafc;
-      --text-sub: #fca5a5;
-      --btn-bg: rgba(239, 68, 68, 0.08);
-      --btn-border: rgba(239, 68, 68, 0.18);
-      --btn-hover: rgba(239, 68, 68, 0.18);
-      --status-border: #140e10;
-      --aura-color: rgba(239, 68, 68, 0.22);
+      /* 1. Чистая чёрная (Obsidian — по умолчанию) */
+      --bg-grad: linear-gradient(135deg, #070709 0%, #111115 100%);
+      --card-bg: rgba(16, 16, 20, 0.82);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --avatar-bg: #08080a;
+      --text-main: #f4f4f6;
+      --text-sub: #a1a1aa;
+      --btn-bg: rgba(255, 255, 255, 0.04);
+      --btn-border: rgba(255, 255, 255, 0.08);
+      --btn-hover: rgba(255, 255, 255, 0.12);
+      --status-border: #101014;
+      --aura-color: rgba(255, 255, 255, 0.08);
     }
 
-    /* 2. Radiant (Свет — глубокая хвоя и изумруд) */
-    body.theme-dark-yellow {
-      --bg-grad: linear-gradient(135deg, #08120e 0%, #10261d 100%);
-      --card-bg: rgba(13, 28, 22, 0.8);
-      --card-border: rgba(52, 211, 153, 0.25);
-      --avatar-bg: #07120d;
-      --text-main: #ecfdf5;
-      --text-sub: #6ee7b7;
-      --btn-bg: rgba(52, 211, 153, 0.08);
-      --btn-border: rgba(52, 211, 153, 0.18);
-      --btn-hover: rgba(52, 211, 153, 0.18);
-      --status-border: #0d1c16;
-      --aura-color: rgba(16, 185, 129, 0.22);
+    /* 2. Холодный графит / Серебро (Slate Mist) */
+    body.theme-slate {
+      --bg-grad: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+      --card-bg: rgba(22, 27, 34, 0.82);
+      --card-border: rgba(148, 163, 184, 0.22);
+      --avatar-bg: #0b0f14;
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --btn-bg: rgba(148, 163, 184, 0.07);
+      --btn-border: rgba(148, 163, 184, 0.16);
+      --btn-hover: rgba(148, 163, 184, 0.15);
+      --status-border: #161b22;
+      --aura-color: rgba(148, 163, 184, 0.16);
     }
 
-    /* 3. Immortal Gold (Золото бессмертных) */
-    body.theme-dark-red {
-      --bg-grad: linear-gradient(135deg, #120f08 0%, #261e0d 100%);
-      --card-bg: rgba(28, 22, 11, 0.8);
-      --card-border: rgba(245, 158, 11, 0.28);
-      --avatar-bg: #141006;
-      --text-main: #fffbeb;
-      --text-sub: #fcd34d;
-      --btn-bg: rgba(245, 158, 11, 0.08);
-      --btn-border: rgba(245, 158, 11, 0.2);
-      --btn-hover: rgba(245, 158, 11, 0.18);
-      --status-border: #1c160b;
-      --aura-color: rgba(245, 158, 11, 0.24);
-    }
-
-    /* 4. Aghanim (Мистический аметист и лабиринт) */
-    body.theme-dark-purple {
-      --bg-grad: linear-gradient(135deg, #0f0a1c 0%, #1e1338 100%);
-      --card-bg: rgba(22, 15, 41, 0.8);
-      --card-border: rgba(168, 85, 247, 0.28);
-      --avatar-bg: #0d081a;
-      --text-main: #faf5ff;
-      --text-sub: #d8b4fe;
-      --btn-bg: rgba(168, 85, 247, 0.08);
-      --btn-border: rgba(168, 85, 247, 0.2);
-      --btn-hover: rgba(168, 85, 247, 0.18);
-      --status-border: #160f29;
-      --aura-color: rgba(168, 85, 247, 0.24);
-    }
-
-    /* 5. Abyssal / Arcana (Глубокий ледяной индиго) */
-    body.theme-dark-green {
-      --bg-grad: linear-gradient(135deg, #070f18 0%, #0d1f33 100%);
-      --card-bg: rgba(11, 24, 38, 0.8);
-      --card-border: rgba(56, 189, 248, 0.25);
-      --avatar-bg: #060d17;
+    /* 3. Глубокий ночной сапфир (Midnight Blue) */
+    body.theme-midnight {
+      --bg-grad: linear-gradient(135deg, #080d18 0%, #0f192d 100%);
+      --card-bg: rgba(14, 23, 41, 0.82);
+      --card-border: rgba(56, 189, 248, 0.22);
+      --avatar-bg: #070c17;
       --text-main: #f0f9ff;
       --text-sub: #7dd3fc;
-      --btn-bg: rgba(56, 189, 248, 0.08);
-      --btn-border: rgba(56, 189, 248, 0.18);
-      --btn-hover: rgba(56, 189, 248, 0.18);
-      --status-border: #0b1826;
-      --aura-color: rgba(56, 189, 248, 0.22);
+      --btn-bg: rgba(56, 189, 248, 0.07);
+      --btn-border: rgba(56, 189, 248, 0.16);
+      --btn-hover: rgba(56, 189, 248, 0.15);
+      --status-border: #0e1729;
+      --aura-color: rgba(56, 189, 248, 0.18);
     }
 
-    /* === СВЕТЛЫЕ ТЕМЫ В СТИЛЕ DOTA 2 === */
-
-    /* 6. Frostivus (Холодный лёд и серебро) */
-    body.theme-light-white {
-      --bg-grad: linear-gradient(135deg, #f0f9ff 0%, #bae6fd 100%);
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --card-border: rgba(2, 132, 199, 0.22);
-      --avatar-bg: #e0f2fe;
-      --text-main: #0c4a6e;
-      --text-sub: #0369a1;
-      --btn-bg: rgba(2, 132, 199, 0.07);
-      --btn-border: rgba(2, 132, 199, 0.18);
-      --btn-hover: rgba(2, 132, 199, 0.14);
-      --status-border: #f0f9ff;
-      --aura-color: rgba(56, 189, 248, 0.25);
+    /* 4. Тёмный изумруд (Radiant Forest) */
+    body.theme-emerald {
+      --bg-grad: linear-gradient(135deg, #07110e 0%, #0d211b 100%);
+      --card-bg: rgba(12, 28, 23, 0.82);
+      --card-border: rgba(52, 211, 153, 0.22);
+      --avatar-bg: #060f0c;
+      --text-main: #ecfdf5;
+      --text-sub: #6ee7b7;
+      --btn-bg: rgba(52, 211, 153, 0.07);
+      --btn-border: rgba(52, 211, 153, 0.16);
+      --btn-hover: rgba(52, 211, 153, 0.15);
+      --status-border: #0c1c17;
+      --aura-color: rgba(16, 185, 129, 0.18);
     }
 
-    /* 7. Radiant Day (Светлый нефрит) */
-    body.theme-light-yellow {
-      --bg-grad: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 100%);
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --card-border: rgba(5, 150, 105, 0.22);
-      --avatar-bg: #d1fae5;
-      --text-main: #064e3b;
-      --text-sub: #047857;
-      --btn-bg: rgba(5, 150, 105, 0.07);
-      --btn-border: rgba(5, 150, 105, 0.18);
-      --btn-hover: rgba(5, 150, 105, 0.14);
-      --status-border: #ecfdf5;
-      --aura-color: rgba(16, 185, 129, 0.24);
+    /* 5. Тёмный аметист (Aghanim Violet) */
+    body.theme-amethyst {
+      --bg-grad: linear-gradient(135deg, #0e0a18 0%, #19112b 100%);
+      --card-bg: rgba(21, 15, 36, 0.82);
+      --card-border: rgba(167, 139, 250, 0.22);
+      --avatar-bg: #0b0814;
+      --text-main: #f5f3ff;
+      --text-sub: #c4b5fd;
+      --btn-bg: rgba(167, 139, 250, 0.07);
+      --btn-border: rgba(167, 139, 250, 0.16);
+      --btn-hover: rgba(167, 139, 250, 0.15);
+      --status-border: #150f24;
+      --aura-color: rgba(139, 92, 246, 0.18);
     }
 
-    /* 8. Divine / Aegis (Божественное золото) */
-    body.theme-light-red {
-      --bg-grad: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --card-border: rgba(217, 119, 6, 0.25);
-      --avatar-bg: #fef3c7;
-      --text-main: #451a03;
-      --text-sub: #92400e;
-      --btn-bg: rgba(217, 119, 6, 0.08);
-      --btn-border: rgba(217, 119, 6, 0.2);
-      --btn-hover: rgba(217, 119, 6, 0.16);
-      --status-border: #fffbeb;
-      --aura-color: rgba(245, 158, 11, 0.25);
+    /* 6. Тёмный рубин (Dire Crimson) */
+    body.theme-crimson {
+      --bg-grad: linear-gradient(135deg, #13090b 0%, #221014 100%);
+      --card-bg: rgba(28, 13, 17, 0.82);
+      --card-border: rgba(251, 113, 133, 0.22);
+      --avatar-bg: #0f0709;
+      --text-main: #fff1f2;
+      --text-sub: #fda4af;
+      --btn-bg: rgba(251, 113, 133, 0.07);
+      --btn-border: rgba(251, 113, 133, 0.16);
+      --btn-hover: rgba(251, 113, 133, 0.15);
+      --status-border: #1c0d11;
+      --aura-color: rgba(244, 63, 94, 0.18);
     }
 
-    /* 9. Lotus (Нежный лотос и руна иллюзий) */
-    body.theme-light-purple {
-      --bg-grad: linear-gradient(135deg, #fdf4ff 0%, #f5d0fe 100%);
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --card-border: rgba(192, 38, 211, 0.22);
-      --avatar-bg: #fae8ff;
-      --text-main: #4a044e;
-      --text-sub: #86198f;
-      --btn-bg: rgba(192, 38, 211, 0.07);
-      --btn-border: rgba(192, 38, 211, 0.18);
-      --btn-hover: rgba(192, 38, 211, 0.14);
-      --status-border: #fdf4ff;
-      --aura-color: rgba(217, 70, 239, 0.22);
+    /* 7. Тёплый янтарь (Immortal Amber) */
+    body.theme-amber {
+      --bg-grad: linear-gradient(135deg, #120e07 0%, #21190c 100%);
+      --card-bg: rgba(28, 21, 11, 0.82);
+      --card-border: rgba(251, 191, 36, 0.22);
+      --avatar-bg: #0f0b06;
+      --text-main: #fffbeb;
+      --text-sub: #fcd34d;
+      --btn-bg: rgba(251, 191, 36, 0.07);
+      --btn-border: rgba(251, 191, 36, 0.16);
+      --btn-hover: rgba(251, 191, 36, 0.15);
+      --status-border: #1c150b;
+      --aura-color: rgba(245, 158, 11, 0.18);
     }
 
-    /* 10. Crimson Rose (Алый туман) */
-    body.theme-light-green {
-      --bg-grad: linear-gradient(135deg, #fff1f2 0%, #fecdd3 100%);
-      --card-bg: rgba(255, 255, 255, 0.78);
-      --card-border: rgba(225, 29, 72, 0.22);
-      --avatar-bg: #ffe4e6;
-      --text-main: #4c0519;
-      --text-sub: #9f1239;
-      --btn-bg: rgba(225, 29, 72, 0.07);
-      --btn-border: rgba(225, 29, 72, 0.18);
-      --btn-hover: rgba(225, 29, 72, 0.14);
-      --status-border: #fff1f2;
-      --aura-color: rgba(244, 63, 94, 0.22);
+    /* 8. Тёмный шоколад / Мокко (Espresso) */
+    body.theme-mocha {
+      --bg-grad: linear-gradient(135deg, #100c0a 0%, #1d1613 100%);
+      --card-bg: rgba(24, 19, 16, 0.82);
+      --card-border: rgba(214, 180, 156, 0.22);
+      --avatar-bg: #0c0908;
+      --text-main: #faf6f3;
+      --text-sub: #d6b49c;
+      --btn-bg: rgba(214, 180, 156, 0.07);
+      --btn-border: rgba(214, 180, 156, 0.16);
+      --btn-hover: rgba(214, 180, 156, 0.15);
+      --status-border: #181310;
+      --aura-color: rgba(214, 180, 156, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
