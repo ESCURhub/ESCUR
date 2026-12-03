@@ -643,79 +643,64 @@
     });
 
     function createSplash(x, y) {
-      for (let i = 0; i < 22; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5 + 1.5;
+      // Лёгкие 2D-искры при ударе
+      for (let i = 0; i < 14; i++) {
+        const angle = (i / 14) * Math.PI * 2 + Math.random() * 0.3;
+        const speed = Math.random() * 3.5 + 1.5;
         splashes.push({
           x, y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.5,
-          r: Math.random() * 2 + 0.7,
-          alpha: 1
+          vy: Math.sin(angle) * speed,
+          r: Math.random() * 2 + 1,
+          alpha: 0.9
         });
       }
 
-      const shards = [];
-      const corePts = [];
-      const sides = 14;
-      for (let i = 0; i < sides; i++) {
-        const a = (i / sides) * Math.PI * 2;
-        const rad = 7 + Math.random() * 7;
-        corePts.push({ x: Math.cos(a) * rad, y: Math.sin(a) * rad });
-      }
-      shards.push({ pts: corePts, op: 0.92, isCore: true });
-
-      for (let j = 0; j < 18; j++) {
-        const a = Math.random() * Math.PI * 2;
-        const dist = 10 + Math.random() * 14;
-        const cx = Math.cos(a) * dist;
-        const cy = Math.sin(a) * dist;
-        const s = 1.5 + Math.random() * 2.5;
-        const rot = Math.random() * Math.PI;
-        shards.push({
-          pts: [
-            { x: cx + Math.cos(rot) * s, y: cy + Math.sin(rot) * s },
-            { x: cx + Math.cos(rot + 2.1) * s * 0.8, y: cy + Math.sin(rot + 2.1) * s * 0.8 },
-            { x: cx + Math.cos(rot + 4.2) * s * 1.1, y: cy + Math.sin(rot + 4.2) * s * 1.1 }
-          ],
-          op: 0.5 + Math.random() * 0.4,
-          isCore: false
-        });
-      }
-
-      splats.push({ x, y, shards, alpha: 1, hold: 80 });
+      // Стилизованный минималистичный отпечаток-снежинка
+      splats.push({
+        x,
+        y,
+        size: 14 + Math.random() * 5,
+        rot: Math.random() * Math.PI,
+        alpha: 0.85,
+        hold: 45
+      });
     }
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
+      // Рисуем стилизованную минималистичную снежинку на месте попадания
       for (let i = splats.length - 1; i >= 0; i--) {
         const sp = splats[i];
         if (sp.hold > 0) {
           sp.hold--;
         } else {
-          sp.alpha -= 0.015;
+          sp.alpha -= 0.02;
         }
         if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
 
-        for (const sh of sp.shards) {
-          ctx.beginPath();
-          sh.pts.forEach((p, idx) => {
-            if (idx === 0) ctx.moveTo(sp.x + p.x, sp.y + p.y);
-            else ctx.lineTo(sp.x + p.x, sp.y + p.y);
-          });
-          ctx.closePath();
+        ctx.save();
+        ctx.translate(sp.x, sp.y);
+        ctx.rotate(sp.rot);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${sp.alpha})`;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
 
-          if (sh.isCore) {
-            const grad = ctx.createLinearGradient(sp.x - 10, sp.y - 10, sp.x + 12, sp.y + 12);
-            grad.addColorStop(0, `rgba(255, 255, 255, ${sh.op * sp.alpha})`);
-            grad.addColorStop(1, `rgba(195, 215, 235, ${sh.op * sp.alpha})`);
-            ctx.fillStyle = grad;
-          } else {
-            ctx.fillStyle = `rgba(235, 245, 255, ${sh.op * sp.alpha})`;
-          }
-          ctx.fill();
+        // 6 лучей с аккуратными веточками
+        for (let b = 0; b < 6; b++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(0, -sp.size);
+          // Боковые ответвления
+          ctx.moveTo(0, -sp.size * 0.55);
+          ctx.lineTo(-sp.size * 0.25, -sp.size * 0.78);
+          ctx.moveTo(0, -sp.size * 0.55);
+          ctx.lineTo(sp.size * 0.25, -sp.size * 0.78);
+          ctx.stroke();
         }
+        ctx.restore();
       }
 
         for (const f of flakes) {
