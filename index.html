@@ -85,29 +85,31 @@
       transition: background 0.5s ease, color 0.4s ease;
     }
 
-    /* Переключатель тем справа сверху */
-    .theme-switcher {
-      position: fixed;
-      top: 0px;
-      right: 0px;
-      z-index: 20;
-      display: flex;
-      gap: 8px;
-      padding: 8px 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 99px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-    }
-    .theme-dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.7);
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
+      /* Переключатель тем по центру над карточкой */
+  .theme-switcher {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -185px);
+    z-index: 20;
+    display: flex;
+    gap: 8px;
+    padding: 8px 12px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 99px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .theme-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
     .theme-dot:hover { transform: scale(1.18); }
     .theme-dot.active { transform: scale(1.2); box-shadow: 0 0 0 2px var(--text-main); }
 
