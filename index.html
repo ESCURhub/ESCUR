@@ -656,7 +656,9 @@
       const activity = data.activities.find(act => act.type !== 4);
       const customStatus = data.activities.find(act => act.type === 4);
 
-      if (activity) {
+            if (data.discord_status === 'offline') {
+        activityEl.textContent = 'Не в сети';
+      } else if (activity) {
         activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
       } else if (data.listening_to_spotify && data.spotify) {
         activityEl.textContent = `Слушает ${data.spotify.song}`;
