@@ -629,6 +629,41 @@
   </div>
 
   <div class="top-right-controls">
+    <div class="theme-switcher" id="theme-switcher">
+      <div class="theme-dots-list">
+        <button class="theme-dot active" data-theme="default" style="background: #09090b;" title="Чёрная (Obsidian)" aria-label="Чёрная"></button>
+        <button class="theme-dot" data-theme="theme-slate" style="background: #64748b;" title="Холодный графит" aria-label="Графит"></button>
+        <button class="theme-dot" data-theme="theme-midnight" style="background: #0284c7;" title="Ночной сапфир" aria-label="Сапфир"></button>
+        <button class="theme-dot" data-theme="theme-emerald" style="background: #059669;" title="Тёмный изумруд" aria-label="Изумруд"></button>
+        <button class="theme-dot" data-theme="theme-amethyst" style="background: #7c3aed;" title="Тёмный аметист" aria-label="Аметист"></button>
+        <button class="theme-dot" data-theme="theme-crimson" style="background: #e11d48;" title="Тёмный рубин" aria-label="Рубин"></button>
+        <button class="theme-dot" data-theme="theme-amber" style="background: #d97706;" title="Тёплый янтарь" aria-label="Янтарь"></button>
+        <button class="theme-dot" data-theme="theme-mocha" style="background: #8c6249;" title="Тёмный мокко" aria-label="Мокко"></button>
+      </div>
+
+      <div class="switcher-divider sound-divider"></div>
+
+      <button id="mute-btn" class="mute-btn" title="Включить/выключить звук" aria-label="Звук">
+        <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="sound-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mode-switcher" id="mode-switcher">
+      <button class="mode-option active" data-mode="mode-default" title="Обычная тема" aria-label="Обычная">✨</button>
+      <button class="mode-option" data-mode="mode-summer" title="Летняя тема" aria-label="Летняя">☀️</button>
+      <button class="mode-option" data-mode="mode-winter" title="Зимняя тема" aria-label="Зимняя">❄️</button>
+    </div>
+  </div>
+  
     <!-- Раскрывающийся переключатель режимов (Обычная / Летняя / Зимняя) -->
     <div class="mode-switcher" id="mode-switcher">
       <button class="mode-option active" data-mode="mode-default" title="Обычная тема" aria-label="Обычная">✨</button>
