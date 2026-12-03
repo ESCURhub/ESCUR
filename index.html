@@ -17,10 +17,8 @@
       --btn-hover: rgba(255, 255, 255, 0.12);
       --status-border: #101014;
       --aura-color: rgba(255, 255, 255, 0.08);
-      --shape-fill: rgba(255, 255, 255, 0.06);
-      --footer-bg: #0c0c0f;
-      --shot-rgb: 212, 212, 216;
     }
+
     body.theme-slate {
       --bg-grad: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
       --card-bg: rgba(22, 27, 34, 0.82);
@@ -33,11 +31,7 @@
       --btn-hover: rgba(148, 163, 184, 0.15);
       --status-border: #161b22;
       --aura-color: rgba(148, 163, 184, 0.16);
-      --shape-fill: rgba(148, 163, 184, 0.09);
-      --footer-bg: #11161d;
-      --shot-rgb: 148, 163, 184;
     }
-
     body.theme-midnight {
       --bg-grad: linear-gradient(135deg, #080d18 0%, #0f192d 100%);
       --card-bg: rgba(14, 23, 41, 0.82);
@@ -50,10 +44,8 @@
       --btn-hover: rgba(56, 189, 248, 0.15);
       --status-border: #0e1729;
       --aura-color: rgba(56, 189, 248, 0.18);
-      --shape-fill: rgba(56, 189, 248, 0.1);
-      --footer-bg: #0b1322;
-      --shot-rgb: 56, 189, 248;
     }
+
     body.theme-emerald {
       --bg-grad: linear-gradient(135deg, #07110e 0%, #0d211b 100%);
       --card-bg: rgba(12, 28, 23, 0.82);
@@ -66,9 +58,6 @@
       --btn-hover: rgba(52, 211, 153, 0.15);
       --status-border: #0c1c17;
       --aura-color: rgba(16, 185, 129, 0.18);
-      --shape-fill: rgba(52, 211, 153, 0.1);
-      --footer-bg: #0a1814;
-      --shot-rgb: 52, 211, 153;
     }
 
     body.theme-amethyst {
@@ -83,9 +72,6 @@
       --btn-hover: rgba(167, 139, 250, 0.15);
       --status-border: #150f24;
       --aura-color: rgba(139, 92, 246, 0.18);
-      --shape-fill: rgba(167, 139, 250, 0.1);
-      --footer-bg: #130d21;
-      --shot-rgb: 167, 139, 250;
     }
     body.theme-crimson {
       --bg-grad: linear-gradient(135deg, #13090b 0%, #221014 100%);
@@ -99,9 +85,6 @@
       --btn-hover: rgba(251, 113, 133, 0.15);
       --status-border: #1c0d11;
       --aura-color: rgba(244, 63, 94, 0.18);
-      --shape-fill: rgba(251, 113, 133, 0.1);
-      --footer-bg: #190b0e;
-      --shot-rgb: 251, 113, 133;
     }
 
     body.theme-amber {
@@ -116,10 +99,8 @@
       --btn-hover: rgba(251, 191, 36, 0.15);
       --status-border: #1c150b;
       --aura-color: rgba(245, 158, 11, 0.18);
-      --shape-fill: rgba(251, 191, 36, 0.1);
-      --footer-bg: #18130a;
-      --shot-rgb: 251, 191, 36;
     }
+
     body.theme-mocha {
       --bg-grad: linear-gradient(135deg, #100c0a 0%, #1d1613 100%);
       --card-bg: rgba(24, 19, 16, 0.82);
@@ -132,11 +113,7 @@
       --btn-hover: rgba(214, 180, 156, 0.15);
       --status-border: #181310;
       --aura-color: rgba(214, 180, 156, 0.16);
-      --shape-fill: rgba(214, 180, 156, 0.09);
-      --footer-bg: #15100d;
-      --shot-rgb: 214, 180, 156;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -148,169 +125,319 @@
       user-select: none;
       transition: background 0.5s ease, color 0.4s ease;
     }
-    .garland-wrap, .snow-drifts, .winter-decor,
-    .summer-leaves, .summer-sun, .ocean-waves, .summer-decor,
-    .bg-shapes, .default-waves {
+
+    .garland-wrap,
+    .snow-drifts,
+    .winter-decor,
+    .summer-leaves,
+    .summer-sun,
+    .ocean-waves,
+    .summer-decor {
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
-    body:not(.mode-winter) .garland-wrap,
-    body:not(.mode-winter) .snow-drifts,
-    body:not(.mode-winter) .winter-decor {
-      opacity: 0; visibility: hidden; pointer-events: none;
+    /* Скрываем зимнее в летнем режиме */
+    body:not(.winter-mode) .garland-wrap,
+    body:not(.winter-mode) .snow-drifts,
+    body:not(.winter-mode) .winter-decor {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    body:not(.mode-summer) .summer-leaves,
-    body:not(.mode-summer) .summer-sun,
-    body:not(.mode-summer) .ocean-waves,
-    body:not(.mode-summer) .summer-decor {
-      opacity: 0; visibility: hidden; pointer-events: none;
+    /* Скрываем летнее в зимнем режиме */
+    body.winter-mode .summer-leaves,
+    body.winter-mode .summer-sun,
+    body.winter-mode .ocean-waves,
+    body.winter-mode .summer-decor {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    body:not(.mode-default) .bg-shapes,
-    body:not(.mode-default) .default-waves {
-      opacity: 0; visibility: hidden; pointer-events: none;
+    .hero-section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 20px 90px;
     }
-    .bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-    .shape-bottom-left { position: absolute; bottom: -170px; left: -150px; width: 620px; height: 620px; animation: spinSlow 60s linear infinite; }
-    .shape-top-right { position: absolute; top: -150px; right: -130px; width: 580px; height: 580px; animation: spinReverse 70s linear infinite; }
-    .shape-top-left { position: absolute; top: 12%; left: 6%; width: 240px; height: 240px; animation: spinSlow 45s linear infinite; }
-    .shape-bottom-right { position: absolute; bottom: 8%; right: 7%; width: 310px; height: 310px; animation: spinReverse 52s linear infinite; }
-    .shape-mid-left { position: absolute; top: 52%; left: 14%; width: 150px; height: 150px; animation: spinReverse 38s linear infinite; }
-    .bg-shapes path, .bg-shapes circle, .bg-shapes rect { fill: var(--shape-fill); transition: fill 0.5s ease; }
-    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-
-    .hero-section { position: relative; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px 20px 90px; }
-    .snow-drifts, .ocean-waves, .default-waves {
-      position: absolute; bottom: -2px; left: 0; width: 100%; height: 120px; pointer-events: none; z-index: 4; overflow: hidden;
+    .snow-drifts, .ocean-waves {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 120px;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
     }
-    .snow-drifts svg, .ocean-waves svg, .default-waves svg { width: 100%; height: 100%; display: block; }
+    .snow-drifts svg, .ocean-waves svg { width: 100%; height: 100%; display: block; }
 
     .summer-sun {
-      position: fixed; top: 76px; left: 11%; width: 84px; height: 84px; border-radius: 50%;
+      position: fixed;
+      top: 76px;
+      left: 11%;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
       background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, rgba(245, 158, 11, 0) 100%);
-      box-shadow: 0 0 55px rgba(251, 191, 36, 0.55); pointer-events: none; z-index: 1;
+      box-shadow: 0 0 55px rgba(251, 191, 36, 0.55);
+      pointer-events: none;
+      z-index: 1;
       animation: sunPulse 5s ease-in-out infinite alternate;
     }
-    @keyframes sunPulse { 0% { transform: scale(1); opacity: 0.88; } 100% { transform: scale(1.08); opacity: 1; } }
+    @keyframes sunPulse {
+      0% { transform: scale(1); opacity: 0.88; }
+      100% { transform: scale(1.08); opacity: 1; }
+    }
 
-    .summer-leaves { position: absolute; top: 0; left: 0; width: 100%; height: 115px; pointer-events: none; z-index: 10; overflow: hidden; }
+    .summer-leaves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
     .summer-leaves svg { width: 100%; height: 100%; display: block; }
+
     .terms-section {
-      position: relative; z-index: 6; background: var(--footer-bg); color: var(--text-main);
-      padding: 48px 20px 60px; text-align: center; border-top: none; transition: background 0.45s ease, color 0.45s ease;
+      position: relative;
+      z-index: 6;
+      background: rgba(255, 255, 255, 0.94);
+      color: #18181b;
+      padding: 48px 20px 60px;
+      text-align: center;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+      transition: background 0.45s ease, color 0.45s ease;
+    }
+    body:not(.winter-mode) .terms-section {
+      background: #0284c7;
+      color: #f0f9ff;
+      border-top: none;
     }
     .terms-box { max-width: 640px; margin: 0 auto; }
-    .terms-box h2 { font-size: 20px; margin-bottom: 14px; color: var(--text-main); }
-    .terms-box p { font-size: 13px; line-height: 1.65; color: var(--text-sub); margin-bottom: 12px; }
+    .terms-box h2 { font-size: 20px; margin-bottom: 14px; color: #09090b; }
+    body:not(.winter-mode) .terms-box h2 { color: #ffffff; }
+    .terms-box p { font-size: 13px; line-height: 1.65; color: #52525b; margin-bottom: 12px; }
+    body:not(.winter-mode) .terms-box p { color: #e0f2fe; }
     .terms-link {
-      display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--text-main);
-      text-decoration: none; border-bottom: 1px dashed var(--text-sub); padding-bottom: 2px; transition: opacity 0.2s ease;
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563eb;
+      text-decoration: none;
+      border-bottom: 1px dashed #2563eb;
+      padding-bottom: 2px;
+      transition: opacity 0.2s ease;
+    }
+    body:not(.winter-mode) .terms-link {
+      color: #fef08a;
+      border-bottom-color: #fef08a;
     }
     .terms-link:hover { opacity: 0.75; }
-
-    body.mode-winter .terms-section { background: rgba(255, 255, 255, 0.94); color: #18181b; }
-    body.mode-winter .terms-box h2 { color: #09090b; }
-    body.mode-winter .terms-box p { color: #52525b; }
-    body.mode-winter .terms-link { color: #2563eb; border-bottom-color: #2563eb; }
-
-    body.mode-summer .terms-section { background: #0284c7; color: #f0f9ff; }
-    body.mode-summer .terms-box h2 { color: #ffffff; }
-    body.mode-summer .terms-box p { color: #e0f2fe; }
-    body.mode-summer .terms-link { color: #fef08a; border-bottom-color: #fef08a; }
     .screen-dimmer {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(4px);
-      opacity: 0; pointer-events: none; z-index: 25; transition: opacity 0.35s ease;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      transition: opacity 0.35s ease;
     }
     body.dimmed .screen-dimmer { opacity: 1; }
 
     .time-pill {
-      position: fixed; top: 20px; left: 20px; z-index: 30; display: flex; align-items: center; gap: 8px;
-      padding: 8px 14px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
-      backdrop-filter: blur(12px); font-size: 13px; font-weight: 500; color: var(--text-main);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
     }
-    .time-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: pulseTime 2s infinite; }
+    .time-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulseTime 2s infinite;
+    }
     @keyframes pulseTime { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
     .top-right-controls {
-      position: fixed; top: 20px; right: 20px; z-index: 30;
-      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .mode-switcher, .theme-switcher {
-      display: flex; align-items: center; height: 40px; padding: 7px 10px;
-      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
-      backdrop-filter: blur(12px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    .season-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 13px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .season-btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding: 7px 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
       transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
     }
-    .mode-switcher:hover, .theme-switcher:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
-
-    .mode-option {
-      width: 0; height: 24px; margin-right: 0; opacity: 0; border: none; border-radius: 99px;
-      background: transparent; color: var(--text-main); font-size: 14px;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; pointer-events: none;
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
-    }
-    .mode-option.active { width: 26px; opacity: 1; pointer-events: auto; background: var(--btn-hover); box-shadow: 0 0 0 1.5px var(--text-main); }
-    .mode-switcher:hover .mode-option { width: 26px; margin-right: 6px; opacity: 1; pointer-events: auto; }
-    .mode-switcher:hover .mode-option:last-child { margin-right: 0; }
-    .mode-switcher:hover .mode-option:hover { background: var(--btn-hover); transform: scale(1.12); }
+    .theme-switcher:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
     .theme-dots-list { display: flex; align-items: center; }
+
     .theme-dot {
-      width: 0; height: 18px; margin-right: 0; opacity: 0; border-width: 0; border-style: solid;
-      border-color: rgba(255, 255, 255, 0.7); border-radius: 50%; cursor: pointer; overflow: hidden; pointer-events: none;
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.25s ease, border-width 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      width: 0;
+      height: 18px;
+      margin-right: 0;
+      opacity: 0;
+      border-width: 0;
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      cursor: pointer;
+      overflow: hidden;
+      pointer-events: none;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.25s ease, border-width 0.25s ease,
+                  transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .theme-dot.active { width: 18px; opacity: 1; border-width: 2px; pointer-events: auto; box-shadow: 0 0 0 2px var(--text-main); }
-    .theme-switcher:hover .theme-dot { width: 18px; margin-right: 7px; opacity: 1; border-width: 2px; pointer-events: auto; }
+    .theme-dot.active {
+      width: 18px;
+      opacity: 1;
+      border-width: 2px;
+      pointer-events: auto;
+      box-shadow: 0 0 0 2px var(--text-main);
+    }
+    .theme-switcher:hover .theme-dot {
+      width: 18px;
+      margin-right: 7px;
+      opacity: 1;
+      border-width: 2px;
+      pointer-events: auto;
+    }
     .theme-switcher:hover .theme-dot:last-child { margin-right: 0; }
     .theme-switcher:hover .theme-dot:hover { transform: scale(1.18); }
     .theme-switcher:hover .theme-dot.active { transform: scale(1.2); }
-
-    .switcher-divider.sound-divider { width: 1px; height: 16px; margin: 0 7px; opacity: 1; background: var(--btn-border); transition: background 0.4s ease; }
+    .switcher-divider.sound-divider {
+      width: 1px;
+      height: 16px;
+      margin: 0 7px;
+      opacity: 1;
+      background: var(--btn-border);
+      transition: background 0.4s ease;
+    }
 
     .mute-btn {
-      width: 24px; height: 24px; border-radius: 50%; border: none; background: transparent; color: var(--text-main);
-      display: flex; align-items: center; justify-content: center; cursor: pointer;
-      transition: color 0.4s ease, background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;    .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 310px; }
+    .card-aura {
+      position: absolute;
+      inset: -35px;
+      background: radial-gradient(circle, var(--aura-color) 0%, transparent 70%);
+      filter: blur(28px);
+      z-index: -1;
+      pointer-events: none;
+      transition: background 0.5s ease;
     }
-    .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
-    .mute-btn.muted { opacity: 0.5; }
-    #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
-    .garland-wrap { position: absolute; top: 0; left: 0; width: 100%; height: 100px; pointer-events: none; z-index: 10; overflow: hidden; }
-    #garland-wire { position: absolute; top: 0; left: 0; width: 100%; height: 100px; }
-    .bulb { position: absolute; width: 11px; height: 17px; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%; transform-origin: top center; animation: glow 1.7s infinite alternate; }
-    .bulb::before { content: ""; position: absolute; top: -5px; left: 2.5px; width: 6px; height: 6px; background: #23232b; border-radius: 2px; }
-    .bulb:nth-child(4n+1) { background: #ff4757; box-shadow: 0 3px 14px #ff4757; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #2ed573; box-shadow: 0 3px 14px #2ed573; animation-delay: 0.45s; }
-    .bulb:nth-child(4n+3) { background: #1e90ff; box-shadow: 0 3px 14px #1e90ff; animation-delay: 0.9s; }
-    .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 3px 14px #ffa502; animation-delay: 1.35s; }
-    @keyframes glow { 0% { opacity: 0.35; filter: brightness(0.8); } 100% { opacity: 1; filter: brightness(1.2); } }
-    .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 310px; }
-    .card-aura { position: absolute; inset: -35px; background: radial-gradient(circle, var(--aura-color) 0%, transparent 70%); filter: blur(28px); z-index: -1; pointer-events: none; transition: background 0.5s ease; }
 
     .card {
-      position: relative; width: 100%; text-align: center; background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 20px; padding: 36px 24px 28px; backdrop-filter: blur(14px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2); transition: background 0.4s ease, border-color 0.4s ease;
+      position: relative;
+      width: 100%;
+      text-align: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 36px 24px 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+      transition: background 0.4s ease, border-color 0.4s ease;
     }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
     .avatar {
-      width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--avatar-bg);
-      border: 2px solid var(--card-border); display: flex; align-items: center; justify-content: center;
-      font-size: 36px; font-weight: bold; color: var(--text-main); transition: background 0.4s ease, border-color 0.4s ease;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--avatar-bg);
+      border: 2px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--text-main);
+      transition: background 0.4s ease, border-color 0.4s ease;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .status {
-      position: absolute; bottom: 4px; right: 4px; width: 18px; height: 18px; background-color: #71717a;
-      border: 3px solid var(--status-border); border-radius: 50%; box-shadow: 0 0 8px rgba(113, 113, 122, 0.5);
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      background-color: #71717a;
+      border: 3px solid var(--status-border);
+      border-radius: 50%;
+      box-shadow: 0 0 8px rgba(113, 113, 122, 0.5);
       transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
     }
     h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
     p { font-size: 13px; color: var(--text-sub); margin-bottom: 24px; transition: color 0.4s ease; }
+
     .socials { display: flex; justify-content: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--btn-border); }
     .social-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--btn-bg); border: 1px solid var(--btn-border); text-decoration: none; transition: all 0.2s ease; }
     .social-btn:hover { transform: translateY(-3px); background: var(--btn-hover); }
@@ -320,7 +447,10 @@
     .discord { color: #5865F2; } .discord:hover { border-color: #5865F2; box-shadow: 0 4px 15px rgba(88, 101, 242, 0.25); }
 
     .drift-decor {
-      position: absolute; bottom: 22px; z-index: 5; cursor: pointer;
+      position: absolute;
+      bottom: 22px;
+      z-index: 5;
+      cursor: pointer;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease, visibility 0.45s ease;
     }
     .drift-decor:hover { transform: translateY(-6px) scale(1.06); }
@@ -331,25 +461,16 @@
       .decor-left { left: 4%; transform: scale(0.8); }
       .decor-right { right: 4%; transform: scale(0.8); }
       .time-pill { padding: 6px 11px; font-size: 12px; }
-      .mode-switcher, .theme-switcher { height: 36px; }
+      .season-btn { padding: 0 10px; height: 36px; }
+      .theme-switcher { height: 36px; }
       .summer-sun { width: 64px; height: 64px; top: 68px; left: 6%; }
-      .shape-bottom-left { width: 300px; height: 300px; bottom: -80px; left: -80px; }
-      .shape-top-right { width: 340px; height: 340px; top: -90px; right: -90px; }
     }
   </style>
 </head>
 <body>
   <div class="screen-dimmer"></div>
-
-  <div class="bg-shapes">
-    <svg class="shape-bottom-left" viewBox="0 0 400 400"><circle cx="200" cy="200" r="185" /></svg>
-    <svg class="shape-top-right" viewBox="0 0 400 400"><path d="M200,35 C235,35 255,68 288,82 C321,96 362,92 376,125 C390,158 362,190 362,225 C362,260 392,292 376,324 C360,356 318,350 285,364 C252,378 235,400 200,400 C165,400 148,378 115,364 C82,350 40,356 24,324 C8,292 38,260 38,225 C38,190 10,158 24,125 C38,92 79,96 112,82 C145,68 165,35 200,35 Z" /></svg>
-    <svg class="shape-top-left" viewBox="0 0 200 200"><rect x="25" y="25" width="150" height="150" rx="44" /></svg>
-    <svg class="shape-bottom-right" viewBox="0 0 300 300"><path d="M150,25 C185,25 215,52 245,78 C275,104 285,145 272,182 C259,219 225,248 188,265 C151,282 105,275 72,248 C39,221 20,178 28,138 C36,98 68,65 102,44 C122,32 135,25 150,25 Z" /></svg>
-    <svg class="shape-mid-left" viewBox="0 0 160 160"><path d="M80,12 C98,12 108,32 124,42 C140,52 152,68 148,86 C144,104 128,116 114,128 C100,140 82,150 64,144 C46,138 36,120 24,104 C12,88 10,68 20,52 C30,36 48,26 64,18 C70,15 75,12 80,12 Z" /></svg>
-  </div>
-
   <div class="summer-sun"></div>
+
   <div class="summer-leaves">
     <svg viewBox="0 0 1440 115" preserveAspectRatio="none">
       <path d="M0,0 L280,0 C220,38 140,42 75,18 C45,45 15,65 0,85 Z" fill="#15803d" opacity="0.9"/>
@@ -365,7 +486,13 @@
     <span class="time-dot"></span>
     <span id="ekb-time">--:--</span>
   </div>
+
   <div class="top-right-controls">
+    <button id="season-btn" class="season-btn" title="Переключить летнюю и зимнюю тему" aria-label="Сезонная тема">
+      <span id="season-icon">☀️</span>
+      <span id="season-label">Летняя</span>
+    </button>
+
     <div class="theme-switcher" id="theme-switcher">
       <div class="theme-dots-list">
         <button class="theme-dot active" data-theme="default" style="background: #09090b;" title="Чёрная (Obsidian)" aria-label="Чёрная"></button>
@@ -393,16 +520,10 @@
         </svg>
       </button>
     </div>
-
-    <div class="mode-switcher" id="mode-switcher">
-      <button class="mode-option active" data-mode="mode-default" title="Обычная тема" aria-label="Обычная">✨</button>
-      <button class="mode-option" data-mode="mode-summer" title="Летняя тема" aria-label="Летняя">☀️</button>
-      <button class="mode-option" data-mode="mode-winter" title="Зимняя тема" aria-label="Зимняя">❄️</button>
-    </div>
   </div>
-
   <div class="garland-wrap" id="garland-wrap"><svg id="garland-wire"></svg></div>
   <canvas id="snow-canvas"></canvas>
+
   <section class="hero-section">
     <div class="card-wrapper">
       <div class="card-aura"></div>
@@ -433,11 +554,16 @@
         </div>
       </div>
     </div>
+    <!-- Зимний декор (Ёлка и Снеговик) -->
     <div class="drift-decor decor-left winter-decor interact-sound" title="С Новым годом!">
       <svg width="110" height="104" viewBox="0 0 110 104" fill="none">
         <defs>
-          <linearGradient id="treeDark" x1="34" y1="10" x2="34" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1e3a34"/><stop offset="100%" stop-color="#0d1b18"/></linearGradient>
-          <linearGradient id="treeSmall" x1="78" y1="30" x2="78" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#172e29"/><stop offset="100%" stop-color="#091412"/></linearGradient>
+          <linearGradient id="treeDark" x1="34" y1="10" x2="34" y2="86" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1e3a34"/><stop offset="100%" stop-color="#0d1b18"/>
+          </linearGradient>
+          <linearGradient id="treeSmall" x1="78" y1="30" x2="78" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#172e29"/><stop offset="100%" stop-color="#091412"/>
+          </linearGradient>
         </defs>
         <rect x="75" y="84" width="6" height="10" rx="2" fill="#271c19"/>
         <path d="M78 30L62 56H70L57 74H67L54 88H102L89 74H99L86 56H94L78 30Z" fill="url(#treeSmall)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" stroke-linejoin="round"/>
@@ -466,6 +592,8 @@
         <path d="M38 42L41 51" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
     </div>
+
+    <!-- Летний декор (Остров с пальмами и Сёрфер) -->
     <div class="drift-decor decor-left summer-decor interact-sound" title="Тропический остров">
       <svg width="135" height="112" viewBox="0 0 135 112" fill="none">
         <path d="M12,96 C32,76 98,76 122,96 Z" fill="#facc15"/>
@@ -492,6 +620,7 @@
       </svg>
     </div>
 
+    <!-- Зимние сугробы -->
     <div class="snow-drifts">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path d="M0,65 C220,25 380,95 620,55 C860,15 1120,85 1440,45 L1440,120 L0,120 Z" fill="rgba(220, 232, 245, 0.45)"></path>
@@ -500,19 +629,12 @@
       </svg>
     </div>
 
+    <!-- Летние волны -->
     <div class="ocean-waves">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path d="M0,62 Q180,35 360,62 T720,62 T1080,62 T1440,62 L1440,120 L0,120 Z" fill="rgba(56, 189, 248, 0.45)"></path>
         <path d="M0,78 Q240,105 480,78 T960,78 T1440,78 L1440,120 L0,120 Z" fill="rgba(14, 165, 233, 0.75)"></path>
         <path d="M0,92 Q180,72 360,92 T720,92 T1080,92 T1440,92 L1440,120 L0,120 Z" fill="#0284c7"></path>
-      </svg>
-    </div>
-
-    <div class="default-waves">
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
-        <path d="M0,65 C220,25 380,95 620,55 C860,15 1120,85 1440,45 L1440,120 L0,120 Z" fill="var(--shape-fill)"></path>
-        <path d="M0,80 C180,45 420,105 720,65 C1020,25 1240,95 1440,60 L1440,120 L0,120 Z" fill="var(--card-border)"></path>
-        <path d="M0,92 C280,115 520,58 840,88 C1100,112 1280,72 1440,85 L1440,120 L0,120 Z" fill="var(--footer-bg)"></path>
       </svg>
     </div>
   </section>
@@ -527,45 +649,46 @@
   </footer>
   <script>
     const switcher = document.getElementById('theme-switcher');
-    const modeSwitcher = document.getElementById('mode-switcher');
     const dots = document.querySelectorAll('.theme-dot');
-    const modeBtns = document.querySelectorAll('.mode-option');
+    const seasonBtn = document.getElementById('season-btn');
+    const seasonIcon = document.getElementById('season-icon');
+    const seasonLabel = document.getElementById('season-label');
 
-    let currentMode = localStorage.getItem('escur_mode') || 'mode-default';
-    let currentTheme = localStorage.getItem('escur_theme') || 'default';
+    let isWinter = localStorage.getItem('escur_winter') === 'true';
 
-    [switcher, modeSwitcher].forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
+    function updateSeasonUI(save = true) {
+      document.body.classList.toggle('winter-mode', isWinter);
+      seasonIcon.textContent = isWinter ? '❄️' : '☀️';
+      seasonLabel.textContent = isWinter ? 'Зимняя' : 'Летняя';
+      if (save) localStorage.setItem('escur_winter', isWinter);
+    }
+
+    seasonBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isWinter = !isWinter;
+      updateSeasonUI(true);
     });
 
-    function updateBodyClasses() {
-      const isDimmed = document.body.classList.contains('dimmed');
-      document.body.className = '';
-      if (currentTheme !== 'default') document.body.classList.add(currentTheme);
-      document.body.classList.add(currentMode);
-      if (isDimmed) document.body.classList.add('dimmed');
-    }
-
-    function applyMode(modeName, save = true) {
-      currentMode = modeName;
-      updateBodyClasses();
-      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === modeName));
-      if (save) localStorage.setItem('escur_mode', modeName);
-    }
+    switcher.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
+    switcher.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
 
     function applyTheme(themeName, save = true) {
-      currentTheme = themeName;
-      updateBodyClasses();
+      const isDimmed = document.body.classList.contains('dimmed');
+      document.body.className = '';
+      if (themeName !== 'default') document.body.classList.add(themeName);
+      if (isWinter) document.body.classList.add('winter-mode');
+      if (isDimmed) document.body.classList.add('dimmed');
+
       dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
       if (save) localStorage.setItem('escur_theme', themeName);
     }
 
-    applyTheme(currentTheme, false);
-    applyMode(currentMode, false);
+    const savedTheme = localStorage.getItem('escur_theme') || 'default';
+    applyTheme(savedTheme, false);
+    updateSeasonUI(false);
 
-    modeBtns.forEach(btn => btn.addEventListener('click', () => applyMode(btn.dataset.mode, true)));
     dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
+
     const garlandWrap = document.getElementById('garland-wrap');
     const wireSvg = document.getElementById('garland-wire');
     const sagPattern = new Array(22, 46, 28, 54, 18, 40);
@@ -600,7 +723,6 @@
       wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>`;
     }
     buildGarland();
-
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
@@ -614,142 +736,265 @@
     });
 
     const flakes = Array.from({ length: 80 }, () => ({
-      x: Math.random() * width, y: Math.random() * height, r: Math.random() * 3 + 1.2,
-      speedY: Math.random() * 1.2 + 0.5, speedX: (Math.random() - 0.5) * 0.6,
-      opacity: Math.random() * 0.6 + 0.3, groundOffset: 0
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3 + 1.2,
+      speedY: Math.random() * 1.2 + 0.5,
+      speedX: (Math.random() - 0.5) * 0.6,
+      opacity: Math.random() * 0.6 + 0.3,
+      groundOffset: 0
     }));
     const projectiles = [], splashes = [], splats = [];
-    function getShotRgb(mode) {
-      if (mode === 'mode-winter') return '255, 255, 255';
-      if (mode === 'mode-summer') return '230, 198, 130';
-      return getComputedStyle(document.body).getPropertyValue('--shot-rgb').trim() || '212, 212, 216';
-    }
 
     window.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('.social-btn') || e.target.closest('.top-right-controls') || e.target.closest('.drift-decor') || e.target.closest('.time-pill') || e.target.closest('.terms-section')) return;
-      const startX = width / 2 + (Math.random() - 0.5) * 200, startY = height + 20;
-      const targetX = e.clientX, targetY = e.clientY, frames = 22;
-      projectiles.push({ x: startX, y: startY, vx: (targetX - startX) / frames, vy: (targetY - startY) / frames, targetX, targetY, life: frames, maxLife: frames, rgb: getShotRgb(currentMode) });
+      if (
+        e.target.closest('.social-btn') ||
+        e.target.closest('.top-right-controls') ||
+        e.target.closest('.drift-decor') ||
+        e.target.closest('.time-pill') ||
+        e.target.closest('.terms-section')
+      ) return;
+      const startX = width / 2 + (Math.random() - 0.5) * 200;
+      const startY = height + 20;
+      const targetX = e.clientX;
+      const targetY = e.clientY;
+      const frames = 22;
+      projectiles.push({
+        x: startX, y: startY,
+        vx: (targetX - startX) / frames,
+        vy: (targetY - startY) / frames,
+        targetX, targetY,
+        life: frames, maxLife: frames,
+        winter: isWinter
+      });
     });
 
-    function createSplash(x, y, rgb) {
+    function createSplash(x, y, winterShot) {
+      const rgb = winterShot ? '255, 255, 255' : '230, 198, 130';
       for (let i = 0; i < 22; i++) {
-        const angle = Math.random() * Math.PI * 2, speed = Math.random() * 4.5 + 1.5;
-        splashes.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: Math.random() * 2.5 + 1, alpha: 1, rgb });
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.5 + 1.5;
+        splashes.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: Math.random() * 2.5 + 1,
+          alpha: 1,
+          rgb
+        });
       }
-      const points = [], steps = 24, baseR = Math.random() * 4 + 13;
+
+      const points = [];
+      const steps = 24;
+      const baseR = Math.random() * 4 + 13;
       for (let i = 0; i < steps; i++) {
-        const a = (i / steps) * Math.PI * 2, jitter = (Math.random() - 0.35) * 7;
+        const a = (i / steps) * Math.PI * 2;
+        const jitter = (Math.random() - 0.35) * 7;
         points.push({ angle: a, r: baseR + jitter });
       }
+
       const crumbs = [];
       for (let j = 0; j < 10; j++) {
-        const a = Math.random() * Math.PI * 2, dist = baseR + Math.random() * 12 + 3;
-        crumbs.push({ dx: Math.cos(a) * dist, dy: Math.sin(a) * dist, r: Math.random() * 2.2 + 0.8 });
+        const a = Math.random() * Math.PI * 2;
+        const dist = baseR + Math.random() * 12 + 3;
+        crumbs.push({
+          dx: Math.cos(a) * dist,
+          dy: Math.sin(a) * dist,
+          r: Math.random() * 2.2 + 0.8
+        });
       }
+
       splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
     }
-
     function animate() {
       ctx.clearRect(0, 0, width, height);
-      const currentScroll = window.scrollY, scrollDelta = currentScroll - lastScrollY;
+      const currentScroll = window.scrollY;
+      const scrollDelta = currentScroll - lastScrollY;
       lastScrollY = currentScroll;
 
       for (let i = splats.length - 1; i >= 0; i--) {
         const sp = splats[i];
         sp.y -= scrollDelta;
-        if (sp.hold > 0) sp.hold--; else sp.alpha -= 0.012;
+        if (sp.hold > 0) sp.hold--;
+        else sp.alpha -= 0.012;
         if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
-        ctx.save(); ctx.translate(sp.x, sp.y); ctx.fillStyle = `rgba(${sp.rgb}, ${sp.alpha})`;
+
+        ctx.save();
+        ctx.translate(sp.x, sp.y);
+        ctx.fillStyle = `rgba(${sp.rgb}, ${sp.alpha})`;
         ctx.beginPath();
         for (let k = 0; k < sp.points.length; k++) {
-          const p1 = sp.points[k], p2 = sp.points[(k + 1) % sp.points.length];
+          const p1 = sp.points[k];
+          const p2 = sp.points[(k + 1) % sp.points.length];
           const x1 = Math.cos(p1.angle) * p1.r, y1 = Math.sin(p1.angle) * p1.r;
           const x2 = Math.cos(p2.angle) * p2.r, y2 = Math.sin(p2.angle) * p2.r;
           const midX = (x1 + x2) / 2, midY = (y1 + y2) / 2;
-          if (k === 0) ctx.moveTo(midX, midY); else ctx.quadraticCurveTo(x1, y1, midX, midY);
+          if (k === 0) ctx.moveTo(midX, midY);
+          else ctx.quadraticCurveTo(x1, y1, midX, midY);
         }
-        ctx.closePath(); ctx.fill();
-        for (const c of sp.crumbs) { ctx.beginPath(); ctx.arc(c.dx, c.dy, c.r, 0, Math.PI * 2); ctx.fill(); }
+        ctx.closePath();
+        ctx.fill();
+
+        for (const c of sp.crumbs) {
+          ctx.beginPath();
+          ctx.arc(c.dx, c.dy, c.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       }
-      if (currentMode === 'mode-winter') {
+
+      if (isWinter) {
         for (const f of flakes) {
           if (!f.groundOffset) f.groundOffset = Math.random() * 25 + 15;
-          f.y += f.speedY - scrollDelta * 0.4; f.x += f.speedX;
+          f.y += f.speedY - scrollDelta * 0.4;
+          f.x += f.speedX;
           const currentSnowLine = height - f.groundOffset - currentScroll;
-          if (f.y > currentSnowLine || f.y < -currentScroll - 20) { f.y = -currentScroll - 5; f.x = Math.random() * width; f.groundOffset = Math.random() * 25 + 15; }
-          if (f.x > width) f.x = 0; if (f.x < 0) f.x = width;
-          const distToGround = currentSnowLine - f.y, fadeMultiplier = distToGround < 35 ? Math.max(0, distToGround / 35) : 1;
+
+          if (f.y > currentSnowLine || f.y < -currentScroll - 20) {
+            f.y = -currentScroll - 5;
+            f.x = Math.random() * width;
+            f.groundOffset = Math.random() * 25 + 15;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
+
+          const distToGround = currentSnowLine - f.y;
+          const fadeMultiplier = distToGround < 35 ? Math.max(0, distToGround / 35) : 1;
+
           if (f.y <= currentSnowLine && f.y >= -10 && fadeMultiplier > 0) {
-            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity * fadeMultiplier})`; ctx.fill();
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity * fadeMultiplier})`;
+            ctx.fill();
           }
         }
       }
 
       for (let i = projectiles.length - 1; i >= 0; i--) {
         const b = projectiles[i];
-        b.x += b.vx; b.y += b.vy; b.life--;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.life--;
         const scale = 0.4 + (b.life / b.maxLife) * 0.8;
-        ctx.beginPath(); ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2);
-        ctx.fillStyle = `rgb(${b.rgb})`; ctx.shadowBlur = 10; ctx.shadowColor = `rgba(${b.rgb}, 0.8)`; ctx.fill(); ctx.shadowBlur = 0;
-        if (b.life <= 0) { createSplash(b.targetX, b.targetY, b.rgb); projectiles.splice(i, 1); }
+
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2);
+        if (b.winter) {
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = 'rgba(255,255,255,0.8)';
+        } else {
+          ctx.fillStyle = '#e6c682';
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = 'rgba(230,198,130,0.7)';
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        if (b.life <= 0) {
+          createSplash(b.targetX, b.targetY, b.winter);
+          projectiles.splice(i, 1);
+        }
       }
 
       for (let i = splashes.length - 1; i >= 0; i--) {
         const s = splashes[i];
-        s.x += s.vx; s.y += s.vy - scrollDelta; s.vy += 0.12; s.alpha -= 0.03;
+        s.x += s.vx;
+        s.y += s.vy - scrollDelta;
+        s.vy += 0.12;
+        s.alpha -= 0.03;
         if (s.alpha <= 0) { splashes.splice(i, 1); continue; }
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${s.rgb}, ${s.alpha})`; ctx.fill();
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.rgb}, ${s.alpha})`;
+        ctx.fill();
       }
       requestAnimationFrame(animate);
     }
     animate();
-
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
-    const muteBtn = document.getElementById('mute-btn'), iconOn = document.getElementById('sound-on-icon'), iconOff = document.getElementById('sound-off-icon');
+
+    const muteBtn = document.getElementById('mute-btn');
+    const iconOn = document.getElementById('sound-on-icon');
+    const iconOff = document.getElementById('sound-off-icon');
+
     muteBtn.addEventListener('click', (e) => {
-      e.stopPropagation(); isMuted = !isMuted;
-      iconOn.style.display = isMuted ? 'none' : 'block'; iconOff.style.display = isMuted ? 'block' : 'none';
+      e.stopPropagation();
+      isMuted = !isMuted;
+      iconOn.style.display = isMuted ? 'none' : 'block';
+      iconOff.style.display = isMuted ? 'block' : 'none';
       muteBtn.classList.toggle('muted', isMuted);
     });
 
     function playClickSound() {
       if (isMuted) return;
       if (audioCtx.state === 'suspended') audioCtx.resume();
-      const oscillator = audioCtx.createOscillator(), gainNode = audioCtx.createGain();
-      oscillator.type = 'sine'; oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+      const oscillator = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
       oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
-      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-      oscillator.connect(gainNode); gainNode.connect(audioCtx.destination);
-      oscillator.start(); oscillator.stop(audioCtx.currentTime + 0.04);
+      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + 0.04);
     }
-    document.querySelectorAll('a, button, .interact-sound').forEach(item => item.addEventListener('mouseenter', playClickSound));
-    document.querySelectorAll('.interact-sound').forEach(item => item.addEventListener('click', playClickSound));
 
-    const DISCORD_ID = '988740247158390864', activityEl = document.getElementById('discord-activity'), statusDotEl = document.getElementById('discord-status');
-    const statusColors = { online: { color: '#22c55e', text: 'В сети' }, idle: { color: '#eab308', text: 'Не активен' }, dnd: { color: '#ef4444', text: 'Не беспокоить' }, offline: { color: '#71717a', text: 'Не в сети' } };
+    document.querySelectorAll('a, button, .interact-sound').forEach(item => {
+      item.addEventListener('mouseenter', playClickSound);
+    });
+    document.querySelectorAll('.interact-sound').forEach(item => {
+      item.addEventListener('click', playClickSound);
+    });
+
+    const DISCORD_ID = '988740247158390864';
+    const activityEl = document.getElementById('discord-activity');
+    const statusDotEl = document.getElementById('discord-status');
+
+    const statusColors = {
+      online: { color: '#22c55e', text: 'В сети' },
+      idle: { color: '#eab308', text: 'Не активен' },
+      dnd: { color: '#ef4444', text: 'Не беспокоить' },
+      offline: { color: '#71717a', text: 'Не в сети' }
+    };
 
     function renderDiscordData(data) {
       const statusInfo = statusColors[data.discord_status] || statusColors.offline;
-      if (statusDotEl) { statusDotEl.style.backgroundColor = statusInfo.color; statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`; statusDotEl.title = statusInfo.text; }
-      const activity = data.activities.find(act => act.type !== 4), customStatus = data.activities.find(act => act.type === 4);
-      if (data.discord_status === 'offline') activityEl.textContent = 'Не в сети';
-      else if (activity) activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
-      else if (data.listening_to_spotify && data.spotify) activityEl.textContent = `Слушает ${data.spotify.song}`;
-      else if (customStatus && customStatus.state) activityEl.textContent = customStatus.state;
-      else activityEl.textContent = statusInfo.text;
+      if (statusDotEl) {
+        statusDotEl.style.backgroundColor = statusInfo.color;
+        statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`;
+        statusDotEl.title = statusInfo.text;
+      }
+
+      const activity = data.activities.find(act => act.type !== 4);
+      const customStatus = data.activities.find(act => act.type === 4);
+
+      if (data.discord_status === 'offline') {
+        activityEl.textContent = 'Не в сети';
+      } else if (activity) {
+        activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
+      } else if (data.listening_to_spotify && data.spotify) {
+        activityEl.textContent = `Слушает ${data.spotify.song}`;
+      } else if (customStatus && customStatus.state) {
+        activityEl.textContent = customStatus.state;
+      } else {
+        activityEl.textContent = statusInfo.text;
+      }
     }
 
     const cachedDiscord = localStorage.getItem('escur_discord_cache');
-    if (cachedDiscord) { try { renderDiscordData(JSON.parse(cachedDiscord)); } catch (e) {} }
+    if (cachedDiscord) {
+      try { renderDiscordData(JSON.parse(cachedDiscord)); } catch (e) {}
+    }
 
     async function fetchFromProxy(proxyUrl) {
-      const res = await fetch(proxyUrl); if (!res.ok) throw new Error('Proxy error');
-      const json = await res.json(); if (!json.success) throw new Error('API error');
+      const res = await fetch(proxyUrl);
+      if (!res.ok) throw new Error('Proxy error');
+      const json = await res.json();
+      if (!json.success) throw new Error('API error');
       return json.data;
     }
 
@@ -757,17 +1002,31 @@
       const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID;
       const proxy1 = 'https://' + 'corsproxy.io/?' + encodeURIComponent(targetUrl);
       const proxy2 = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl) + '&t=' + Date.now();
-      try { const data = await Promise.any([fetchFromProxy(proxy1), fetchFromProxy(proxy2)]); renderDiscordData(data); localStorage.setItem('escur_discord_cache', JSON.stringify(data)); } catch (err) {}
+
+      try {
+        const data = await Promise.any([fetchFromProxy(proxy1), fetchFromProxy(proxy2)]);
+        renderDiscordData(data);
+        localStorage.setItem('escur_discord_cache', JSON.stringify(data));
+      } catch (err) {
+        console.log('Ошибка загрузки статуса Discord:', err);
+      }
     }
-    updateDiscordStatus(); setInterval(updateDiscordStatus, 5000);
+
+    updateDiscordStatus();
+    setInterval(updateDiscordStatus, 5000);
 
     const timeEl = document.getElementById('ekb-time');
     function updateLocalTime() {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('ru-RU', { timeZone: 'Asia/Yekaterinburg', hour: '2-digit', minute: '2-digit' });
+      const timeStr = now.toLocaleTimeString('ru-RU', {
+        timeZone: 'Asia/Yekaterinburg',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
       if (timeEl) timeEl.textContent = `${timeStr} ЕКБ`;
     }
-    updateLocalTime(); setInterval(updateLocalTime, 10000);
+    updateLocalTime();
+    setInterval(updateLocalTime, 10000);
   </script>
 </body>
 </html>
