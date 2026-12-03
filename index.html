@@ -373,11 +373,11 @@
       <div class="avatar">
         <img src="photo_2026-10-31_10-41-48.jpg" alt="ESCUR" style="object-position: center 20%;">
       </div>
-      <span class="status" title="В сети"></span>
+            <span class="status" id="discord-status" title="Не в сети"></span>
     </div>
 
     <h1>ESCUR</h1>
-    <p>ESCUR</p>
+    <p id="discord-activity">ESCUR</p>
 
     <div class="socials">
       <a href="https://youtube.com/@ESCUR13" class="social-btn youtube" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
@@ -576,5 +576,51 @@
       item.addEventListener('mouseenter', playClickSound);
     });
   </script>
+      // 5. Автоматический статус и игра из Discord (Lanyard API)
+    const DISCORD_ID = '988740247158390864';
+    const activityEl = document.getElementById('discord-activity');
+    const statusDotEl = document.getElementById('discord-status');
+
+    const statusColors = {
+      online: { color: '#22c55e', text: 'В сети' },
+      idle: { color: '#eab308', text: 'Не активен' },
+      dnd: { color: '#ef4444', text: 'Не беспокоить' },
+      offline: { color: '#71717a', text: 'Не в сети' }
+    };
+
+    async function updateDiscordStatus() {
+      try {
+        const res = await fetch(`https://lanyard.rest{DISCORD_ID}`);
+        const json = await res.json();
+        if (!json.success) return;
+
+        const data = json.data;
+        const statusInfo = statusColors[data.discord_status] || statusColors.offline;
+
+        if (statusDotEl) {
+          statusDotEl.style.backgroundColor = statusInfo.color;
+          statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`;
+          statusDotEl.title = statusInfo.text;
+        }
+
+        const game = data.activities.find(act => act.type === 0);
+        const customStatus = data.activities.find(act => act.type === 4);
+
+        if (game) {
+          activityEl.textContent = `Играет в ${game.name}`;
+        } else if (data.listening_to_spotify && data.spotify) {
+          activityEl.textContent = `Слушает ${data.spotify.song}`;
+        } else if (customStatus && customStatus.state) {
+          activityEl.textContent = customStatus.state;
+        } else {
+          activityEl.textContent = 'ESCUR';
+        }
+      } catch (err) {
+        console.log('Ошибка загрузки статуса Discord:', err);
+      }
+    }
+
+    updateDiscordStatus();
+    setInterval(updateDiscordStatus, 15000);
 </body>
 </html>
