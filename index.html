@@ -629,7 +629,7 @@
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
       buildGarland();
-      flakes.forEach(f => f.groundY = 0);
+      flakes.forEach(f => f.groundOffset = 0);
     });
 
     const flakes = Array.from({ length: 80 }, () => ({
@@ -639,7 +639,7 @@
       speedY: Math.random() * 1.2 + 0.5,
       speedX: (Math.random() - 0.5) * 0.6,
       opacity: Math.random() * 0.6 + 0.3,
-      groundY: 0
+      groundOffset: 0
     }));
     const snowballs = [], splashes = [], splats = [];
 
@@ -660,7 +660,6 @@
     });
 
     function createSplash(x, y) {
-      // Искры-брызги при ударе
       for (let i = 0; i < 22; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 4.5 + 1.5;
@@ -673,7 +672,6 @@
         });
       }
 
-      // Формируем неровный волнистый контур расплющенного снежка (24 точки по кругу)
       const points = [];
       const steps = 24;
       const baseR = Math.random() * 4 + 13;
@@ -683,7 +681,6 @@
         points.push({ angle: a, r: baseR + jitter });
       }
 
-      // Мелкие крошки снега вокруг основного пятна
       const crumbs = [];
       for (let j = 0; j < 10; j++) {
         const a = Math.random() * Math.PI * 2;
@@ -701,7 +698,6 @@
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Рисуем расплющенный плашмя след от снежка с крошками
       for (let i = splats.length - 1; i >= 0; i--) {
         const sp = splats[i];
         if (sp.hold > 0) {
@@ -715,7 +711,6 @@
         ctx.translate(sp.x, sp.y);
         ctx.fillStyle = `rgba(255, 255, 255, ${sp.alpha})`;
 
-        // Основное волнистое пятно плашмя
         ctx.beginPath();
         for (let k = 0; k < sp.points.length; k++) {
           const p1 = sp.points[k];
@@ -732,7 +727,6 @@
         ctx.closePath();
         ctx.fill();
 
-        // Мелкие снежные крошки вокруг
         for (const c of sp.crumbs) {
           ctx.beginPath();
           ctx.arc(c.dx, c.dy, c.r, 0, Math.PI * 2);
@@ -741,13 +735,6 @@
         ctx.restore();
       }
 
-      // Падающий снег (останавливается ровно на сугробах, даже при прокрутке страницы)
-      for (const f of flakes) {
-        if (!f.groundOffset) f.groundOffset = Math.random() * 35 + 65;
-        f.y += f.speedY;
-        f.x += f.speedX;
-
-      // Падающий снег (опускается глубже в сугробы, но не заходит на блок соглашения)
       for (const f of flakes) {
         if (!f.groundOffset) f.groundOffset = Math.random() * 25 + 15;
         f.y += f.speedY;
@@ -770,8 +757,26 @@
           ctx.fill();
         }
       }
-      
-      // Искры при ударе
+
+      for (let i = snowballs.length - 1; i >= 0; i--) {
+        const b = snowballs[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.life--;
+        const scale = 0.4 + (b.life / b.maxLife) * 0.8;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = 'rgba(255,255,255,0.8)';
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        if (b.life <= 0) {
+          createSplash(b.targetX, b.targetY);
+          snowballs.splice(i, 1);
+        }
+      }
+
       for (let i = splashes.length - 1; i >= 0; i--) {
         const s = splashes[i];
         s.x += s.vx;
