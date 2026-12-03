@@ -11,24 +11,110 @@
       --card-border: rgba(255, 255, 255, 0.1);
       --text-main: #f4f4f6;
       --text-sub: #a1a1aa;
-      --accent: #e4e4e7;
-      --btn-bg: rgba(255, 255, 255, 0.06);
-      --btn-hover: rgba(255, 255, 255, 0.14);
+      --btn-bg: rgba(255, 255, 255, 0.05);
+      --btn-border: rgba(255, 255, 255, 0.1);
+      --btn-hover: rgba(255, 255, 255, 0.13);
     }
 
-    body.theme-light-white,
-    body.theme-light-yellow,
-    body.theme-light-red,
-    body.theme-light-purple,
-    body.theme-light-green {
+    /* === ТЁМНЫЕ ТЕМЫ === */
+    body.theme-dark-yellow {
+      --bg-grad: linear-gradient(135deg, #171408 0%, #2b240c 100%);
+      --card-bg: rgba(34, 29, 12, 0.82);
+      --card-border: rgba(250, 204, 21, 0.25);
+      --text-main: #fefce8;
+      --text-sub: #fde047;
+      --btn-bg: rgba(250, 204, 21, 0.08);
+      --btn-border: rgba(250, 204, 21, 0.18);
+      --btn-hover: rgba(250, 204, 21, 0.16);
+    }
+
+    body.theme-dark-red {
+      --bg-grad: linear-gradient(135deg, #170b0e 0%, #291218 100%);
+      --card-bg: rgba(34, 15, 20, 0.82);
+      --card-border: rgba(251, 113, 133, 0.25);
+      --text-main: #fff1f2;
+      --text-sub: #fda4af;
+      --btn-bg: rgba(251, 113, 133, 0.08);
+      --btn-border: rgba(251, 113, 133, 0.18);
+      --btn-hover: rgba(251, 113, 133, 0.16);
+    }
+
+    body.theme-dark-purple {
+      --bg-grad: linear-gradient(135deg, #120d1d 0%, #1f1633 100%);
+      --card-bg: rgba(26, 19, 43, 0.82);
+      --card-border: rgba(167, 139, 250, 0.25);
+      --text-main: #f5f3ff;
+      --text-sub: #c4b5fd;
+      --btn-bg: rgba(167, 139, 250, 0.08);
+      --btn-border: rgba(167, 139, 250, 0.18);
+      --btn-hover: rgba(167, 139, 250, 0.16);
+    }
+
+    body.theme-dark-green {
+      --bg-grad: linear-gradient(135deg, #0b1411 0%, #12241e 100%);
+      --card-bg: rgba(16, 30, 25, 0.82);
+      --card-border: rgba(52, 211, 153, 0.25);
+      --text-main: #ecfdf5;
+      --text-sub: #6ee7b7;
+      --btn-bg: rgba(52, 211, 153, 0.08);
+      --btn-border: rgba(52, 211, 153, 0.18);
+      --btn-hover: rgba(52, 211, 153, 0.16);
+    }
+
+    /* === СВЕТЛЫЕ ТЕМЫ === */
+    body.theme-light-white {
       --bg-grad: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-      --card-bg: rgba(255, 255, 255, 0.85);
-      --card-border: rgba(15, 23, 42, 0.12);
+      --card-bg: rgba(255, 255, 255, 0.82);
+      --card-border: rgba(100, 116, 139, 0.22);
       --text-main: #0f172a;
       --text-sub: #475569;
-      --accent: #1e293b;
-      --btn-bg: rgba(15, 23, 42, 0.06);
-      --btn-hover: rgba(15, 23, 42, 0.12);
+      --btn-bg: rgba(15, 23, 42, 0.05);
+      --btn-border: rgba(15, 23, 42, 0.12);
+      --btn-hover: rgba(15, 23, 42, 0.1);
+    }
+
+    body.theme-light-yellow {
+      --bg-grad: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --card-border: rgba(202, 138, 4, 0.25);
+      --text-main: #422006;
+      --text-sub: #854d0e;
+      --btn-bg: rgba(202, 138, 4, 0.08);
+      --btn-border: rgba(202, 138, 4, 0.2);
+      --btn-hover: rgba(202, 138, 4, 0.16);
+    }
+
+    body.theme-light-red {
+      --bg-grad: linear-gradient(135deg, #fff1f2 0%, #fecdd3 100%);
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --card-border: rgba(225, 29, 72, 0.22);
+      --text-main: #4c0519;
+      --text-sub: #9f1239;
+      --btn-bg: rgba(225, 29, 72, 0.08);
+      --btn-border: rgba(225, 29, 72, 0.18);
+      --btn-hover: rgba(225, 29, 72, 0.16);
+    }
+
+    body.theme-light-purple {
+      --bg-grad: linear-gradient(135deg, #f5f3ff 0%, #ddd6fe 100%);
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --card-border: rgba(124, 58, 237, 0.22);
+      --text-main: #2e1065;
+      --text-sub: #5b21b6;
+      --btn-bg: rgba(124, 58, 237, 0.08);
+      --btn-border: rgba(124, 58, 237, 0.18);
+      --btn-hover: rgba(124, 58, 237, 0.16);
+    }
+
+    body.theme-light-green {
+      --bg-grad: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 100%);
+      --card-bg: rgba(255, 255, 255, 0.8);
+      --card-border: rgba(5, 150, 105, 0.22);
+      --text-main: #064e3b;
+      --text-sub: #047857;
+      --btn-bg: rgba(5, 150, 105, 0.08);
+      --btn-border: rgba(5, 150, 105, 0.18);
+      --btn-hover: rgba(5, 150, 105, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,10 +126,104 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 32px 20px;
+      padding: 72px 20px 32px;
       line-height: 1.65;
+      transition: background 0.5s ease, color 0.4s ease;
     }
 
+    .screen-dimmer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      transition: opacity 0.35s ease;
+    }
+    body.dimmed .screen-dimmer { opacity: 1; }
+
+    .theme-switcher {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      padding: 7px 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
+    }
+    .theme-switcher:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .theme-dots-list { display: flex; align-items: center; }
+
+    .theme-dot {
+      width: 0;
+      height: 18px;
+      margin-right: 0;
+      opacity: 0;
+      border-width: 0;
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      cursor: pointer;
+      overflow: hidden;
+      pointer-events: none;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.25s ease,
+                  border-width 0.25s ease,
+                  transform 0.2s ease,
+                  box-shadow 0.2s ease;
+    }
+    .theme-dot.active {
+      width: 18px;
+      opacity: 1;
+      border-width: 2px;
+      pointer-events: auto;
+      box-shadow: 0 0 0 2px var(--text-main);
+    }
+    .theme-switcher:hover .theme-dot {
+      width: 18px;
+      margin-right: 7px;
+      opacity: 1;
+      border-width: 2px;
+      pointer-events: auto;
+    }
+    .theme-switcher:hover .theme-dot:last-child { margin-right: 0; }
+    .theme-switcher:hover .theme-dot:hover { transform: scale(1.18); }
+    .theme-switcher:hover .theme-dot.active { transform: scale(1.2); }
+
+    .switcher-divider {
+      width: 0;
+      height: 16px;
+      margin: 0;
+      opacity: 0;
+      background: var(--btn-border);
+      transition: width 0.3s ease, margin 0.3s ease, opacity 0.25s ease, background 0.4s ease;
+    }
+    .theme-switcher:hover .switcher-divider { width: 1px; margin: 0 7px; opacity: 1; }
+    .switcher-divider.sound-divider { width: 1px; margin: 0 7px; opacity: 1; }
+
+    .mute-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.4s ease, background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+    }
+    .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
+    .mute-btn.muted { opacity: 0.5; }
     .container {
       width: 100%;
       max-width: 680px;
@@ -52,7 +232,8 @@
       border-radius: 22px;
       padding: 36px 32px;
       backdrop-filter: blur(14px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      transition: background 0.4s ease, border-color 0.4s ease;
     }
 
     h1 {
@@ -60,12 +241,14 @@
       font-weight: 700;
       margin-bottom: 6px;
       color: var(--text-main);
+      transition: color 0.4s ease;
     }
 
     .date {
       font-size: 12px;
       color: var(--text-sub);
       margin-bottom: 26px;
+      transition: color 0.4s ease;
     }
 
     h2 {
@@ -73,18 +256,29 @@
       font-weight: 600;
       margin-top: 22px;
       margin-bottom: 8px;
-      color: var(--accent);
+      color: var(--text-main);
+      transition: color 0.4s ease;
     }
 
     p, li {
       font-size: 14px;
       color: var(--text-sub);
       margin-bottom: 10px;
+      transition: color 0.4s ease;
     }
 
     ul {
       padding-left: 20px;
       margin-bottom: 12px;
+    }
+
+    code {
+      background: var(--btn-bg);
+      border: 1px solid var(--btn-border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      color: var(--text-main);
+      font-size: 13px;
     }
 
     .back-btn {
@@ -95,16 +289,17 @@
       padding: 10px 18px;
       border-radius: 12px;
       background: var(--btn-bg);
-      border: 1px solid var(--card-border);
+      border: 1px solid var(--btn-border);
       color: var(--text-main);
       text-decoration: none;
       font-size: 14px;
       font-weight: 500;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.4s ease;
     }
 
     .back-btn:hover {
       background: var(--btn-hover);
+      border-color: var(--text-sub);
       transform: translateY(-2px);
     }
 
@@ -115,6 +310,41 @@
   </style>
 </head>
 <body>
+  <div class="screen-dimmer"></div>
+
+  <div class="theme-switcher" id="theme-switcher">
+    <div class="theme-dots-list">
+      <button class="theme-dot active" data-theme="default" style="background: #121215;" aria-label="Чёрная"></button>
+      <button class="theme-dot" data-theme="theme-dark-yellow" style="background: #eab308;" aria-label="Тёмно-жёлтая"></button>
+      <button class="theme-dot" data-theme="theme-dark-red" style="background: #e11d48;" aria-label="Тёмно-красная"></button>
+      <button class="theme-dot" data-theme="theme-dark-purple" style="background: #7c3aed;" aria-label="Тёмно-фиолетовая"></button>
+      <button class="theme-dot" data-theme="theme-dark-green" style="background: #059669;" aria-label="Тёмно-зелёная"></button>
+
+      <div class="switcher-divider"></div>
+
+      <button class="theme-dot" data-theme="theme-light-white" style="background: #ffffff;" aria-label="Белая"></button>
+      <button class="theme-dot" data-theme="theme-light-yellow" style="background: #fef08a;" aria-label="Светло-жёлтая"></button>
+      <button class="theme-dot" data-theme="theme-light-red" style="background: #fecdd3;" aria-label="Светло-красная"></button>
+      <button class="theme-dot" data-theme="theme-light-purple" style="background: #ddd6fe;" aria-label="Светло-фиолетовая"></button>
+      <button class="theme-dot" data-theme="theme-light-green" style="background: #a7f3d0;" aria-label="Светло-зелёная"></button>
+    </div>
+
+    <div class="switcher-divider sound-divider"></div>
+
+    <button id="mute-btn" class="mute-btn" title="Включить/выключить звук" aria-label="Звук">
+      <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="sound-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+    </button>
+  </div>
+
   <div class="container">
     <h1>Пользовательское соглашение</h1>
     <div class="date">Актуальная редакция от 3 декабря 2026 г.</div>
@@ -139,12 +369,77 @@
   </div>
 
   <script>
-    const savedTheme = localStorage.getItem('escur_theme');
-    if (savedTheme && savedTheme !== 'default') {
-      document.body.className = savedTheme;
-    } else if (!savedTheme && window.matchMedia('(prefers-color-scheme: light)').matches) {
-      document.body.className = 'theme-light-white';
+    // 1. Темы, автоопределение темы браузера и затемнение экрана
+    const switcher = document.getElementById('theme-switcher');
+    const dots = document.querySelectorAll('.theme-dot');
+
+    switcher.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
+    switcher.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
+
+    function applyTheme(themeName, save = true) {
+      const isDimmed = document.body.classList.contains('dimmed');
+      document.body.className = themeName === 'default' ? '' : themeName;
+      if (isDimmed) document.body.classList.add('dimmed');
+      dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
+      if (save) localStorage.setItem('escur_theme', themeName);
     }
+
+    const savedTheme = localStorage.getItem('escur_theme');
+    if (savedTheme) {
+      applyTheme(savedTheme, false);
+    } else {
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      applyTheme(prefersLight ? 'theme-light-white' : 'default', false);
+    }
+
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('escur_theme')) {
+        applyTheme(e.matches ? 'theme-light-white' : 'default', false);
+      }
+    });
+
+    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
+
+    // 2. Звук щелчка при наведении на кнопки и кружочки
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    let isMuted = false;
+
+    const muteBtn = document.getElementById('mute-btn');
+    const iconOn = document.getElementById('sound-on-icon');
+    const iconOff = document.getElementById('sound-off-icon');
+
+    muteBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isMuted = !isMuted;
+      iconOn.style.display = isMuted ? 'none' : 'block';
+      iconOff.style.display = isMuted ? 'block' : 'none';
+      muteBtn.classList.toggle('muted', isMuted);
+    });
+
+    function playClickSound() {
+      if (isMuted) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const oscillator = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
+
+      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + 0.04);
+    }
+
+    document.querySelectorAll('a, button').forEach(item => {
+      item.addEventListener('mouseenter', playClickSound);
+    });
   </script>
 </body>
 </html>
