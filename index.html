@@ -601,8 +601,9 @@
     async function updateDiscordStatus() {
       try {
         const res = await fetch('https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID);
+        const json = await res.json();
         if (!json.success) return;
-
+        
         const data = json.data;
         const statusInfo = statusColors[data.discord_status] || statusColors.offline;
 
