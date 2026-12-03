@@ -660,81 +660,82 @@
     });
 
     function createSplash(x, y) {
-      // Брызги при ударе
-      for (let i = 0; i < 16; i++) {
+      // Искры-брызги при ударе
+      for (let i = 0; i < 22; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 4 + 1.5;
+        const speed = Math.random() * 4.5 + 1.5;
         splashes.push({
           x, y,
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          r: Math.random() * 2 + 1,
-          alpha: 0.95
+          r: Math.random() * 2.5 + 1,
+          alpha: 1
         });
       }
 
-      // Формируем стилизованный 2D-шлёпок «плашмя» (лепестки разной длины по кругу)
-      const lobes = [];
-      const count = 10;
-      for (let i = 0; i < count; i++) {
-        const a = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
-        const len = 10 + Math.random() * 9;
-        const thick = 3.2 + Math.random() * 2.2;
-        lobes.push({ a, len, thick });
+      // Формируем неровный волнистый контур расплющенного снежка (24 точки по кругу)
+      const points = [];
+      const steps = 24;
+      const baseR = Math.random() * 4 + 13;
+      for (let i = 0; i < steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        const jitter = (Math.random() - 0.35) * 7;
+        points.push({ angle: a, r: baseR + jitter });
       }
 
-      // 4 аккуратные капли-крошки вокруг шлёпка
-      const drops = [];
-      for (let j = 0; j < 4; j++) {
+      // Мелкие крошки снега вокруг основного пятна
+      const crumbs = [];
+      for (let j = 0; j < 10; j++) {
         const a = Math.random() * Math.PI * 2;
-        const dist = 19 + Math.random() * 7;
-        drops.push({
+        const dist = baseR + Math.random() * 12 + 3;
+        crumbs.push({
           dx: Math.cos(a) * dist,
           dy: Math.sin(a) * dist,
-          r: 1.6 + Math.random() * 1.4
+          r: Math.random() * 2.2 + 0.8
         });
       }
 
-      splats.push({ x, y, lobes, drops, alpha: 0.9, hold: 55 });
+      splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85 });
     }
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
-      // Рисуем плоский 2D-след от разбившегося плашмя снежка
+      // Рисуем расплющенный плашмя след от снежка с крошками
       for (let i = splats.length - 1; i >= 0; i--) {
         const sp = splats[i];
         if (sp.hold > 0) {
           sp.hold--;
         } else {
-          sp.alpha -= 0.018;
+          sp.alpha -= 0.012;
         }
         if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
 
         ctx.save();
         ctx.translate(sp.x, sp.y);
         ctx.fillStyle = `rgba(255, 255, 255, ${sp.alpha})`;
-        ctx.strokeStyle = `rgba(255, 255, 255, ${sp.alpha})`;
-        ctx.lineCap = 'round';
 
-        // Центр шлёпка
+        // Основное волнистое пятно плашмя
         ctx.beginPath();
-        ctx.arc(0, 0, 8, 0, Math.PI * 2);
+        for (let k = 0; k < sp.points.length; k++) {
+          const p1 = sp.points[k];
+          const p2 = sp.points[(k + 1) % sp.points.length];
+          const x1 = Math.cos(p1.angle) * p1.r;
+          const y1 = Math.sin(p1.angle) * p1.r;
+          const x2 = Math.cos(p2.angle) * p2.r;
+          const y2 = Math.sin(p2.angle) * p2.r;
+          const midX = (x1 + x2) / 2;
+          const midY = (y1 + y2) / 2;
+          if (k === 0) ctx.moveTo(midX, midY);
+          else ctx.quadraticCurveTo(x1, y1, midX, midY);
+        }
+        ctx.closePath();
         ctx.fill();
 
-        // Округлые лучи-брызги во все стороны
-        for (const l of sp.lobes) {
-          ctx.lineWidth = l.thick;
+        // Мелкие снежные крошки вокруг
+        for (const c of sp.crumbs) {
           ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(Math.cos(l.a) * l.len, Math.sin(l.a) * l.len);
-          ctx.stroke();
-        }
-
-        // Отлетевшие капли рядом
-        for (const d of sp.drops) {
-          ctx.beginPath();
-          ctx.arc(d.dx, d.dy, d.r, 0, Math.PI * 2);
+          ctx.arc(c.dx, c.dy, c.r, 0, Math.PI * 2);
           ctx.fill();
         }
         ctx.restore();
