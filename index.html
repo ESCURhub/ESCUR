@@ -488,38 +488,65 @@
       snowballs.push({ x: startX, y: startY, vx: (targetX - startX) / frames, vy: (targetY - startY) / frames, targetX, targetY, life: frames, maxLife: frames });
     });
 
-    function createSplash(x, y) {
-      for (let i = 0; i < 22; i++) {
+        function createSplash(x, y) {
+      // Разлетающиеся при ударе снежинки-искры
+      for (let i = 0; i < 24; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 4.5 + 1.5;
+        const speed = Math.random() * 5 + 1.2;
         splashes.push({
           x, y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          r: Math.random() * 2.5 + 1,
-          alpha: 1
+          vy: Math.sin(angle) * speed - 0.5,
+          r: Math.random() * 2.2 + 0.8,
+          alpha: 0.95
         });
       }
 
-      const points = [];
-      const steps = 24;
-      const baseR = Math.random() * 4 + 13;
-      for (let i = 0; i < steps; i++) {
-        const a = (i / steps) * Math.PI * 2;
-        const jitter = (Math.random() - 0.35) * 7;
-        points.push({ angle: a, r: baseR + jitter });
-      }
-
-      const crumbs = [];
-      for (let j = 0; j < 10; j++) {
-        const a = Math.random() * Math.PI * 2;
-        const dist = baseR + Math.random() * 12 + 3;
-        crumbs.push({
-          dx: Math.cos(a) * dist,
-          dy: Math.sin(a) * dist,
-          r: Math.random() * 2.2 + 0.8
+      // Мягкое облако снежной пыли и пушинок на месте попадания (42 частицы)
+      const particles = [];
+      for (let j = 0; j < 42; j++) {
+        const angle = Math.random() * Math.PI * 2;
+        // Большая часть снега концентрируется в центре, а часть разлетается по краям
+        const dist = Math.pow(Math.random(), 1.4) * 22;
+        const size = (1 - dist / 26) * (Math.random() * 5 + 3) + 1.2;
+        particles.push({
+          dx: Math.cos(angle) * dist,
+          dy: Math.sin(angle) * dist,
+          r: size,
+          op: (1 - dist / 28) * (Math.random() * 0.35 + 0.25)
         });
       }
+
+      splats.push({ x, y, particles, alpha: 1, hold: 80, slideY: 0 });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Рисуем мягкий рыхлый след от снежка
+      for (let i = splats.length - 1; i >= 0; i--) {
+        const sp = splats[i];
+        if (sp.hold > 0) {
+          sp.hold--;
+        } else {
+          sp.alpha -= 0.01;
+          sp.slideY += 0.12;
+        }
+        if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
+
+        for (const p of sp.particles) {
+          const px = sp.x + p.dx;
+          const py = sp.y + p.dy + sp.slideY;
+          const grad = ctx.createRadialGradient(px, py, 0, px, py, p.r);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${p.op * sp.alpha})`);
+          grad.addColorStop(0.6, `rgba(240, 248, 255, ${p.op * sp.alpha * 0.5})`);
+          grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(px, py, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
 
       splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 95, slideY: 0 });
     }
