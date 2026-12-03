@@ -600,7 +600,10 @@
 
     async function updateDiscordStatus() {
       try {
-        const res = await fetch('https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID);
+        const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID;
+        const proxyUrl = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl);
+        const res = await fetch(proxyUrl);
+        
         const json = await res.json();
         if (!json.success) return;
         
