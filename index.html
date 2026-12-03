@@ -552,15 +552,8 @@
     if (savedTheme) {
       applyTheme(savedTheme, false);
     } else {
-      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      applyTheme(prefersLight ? 'theme-light-white' : 'default', false);
+      applyTheme('default', false);
     }
-
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-      if (!localStorage.getItem('escur_theme')) {
-        applyTheme(e.matches ? 'theme-light-white' : 'default', false);
-      }
-    });
 
     dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
 
