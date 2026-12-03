@@ -613,17 +613,17 @@
           statusDotEl.title = statusInfo.text;
         }
 
-        const game = data.activities.find(act => act.type === 0);
+        const activity = data.activities.find(act => act.type !== 4);
         const customStatus = data.activities.find(act => act.type === 4);
 
-        if (game) {
-          activityEl.textContent = `Играет в ${game.name}`;
+        if (activity) {
+          activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
         } else if (data.listening_to_spotify && data.spotify) {
           activityEl.textContent = `Слушает ${data.spotify.song}`;
         } else if (customStatus && customStatus.state) {
           activityEl.textContent = customStatus.state;
         } else {
-          activityEl.textContent = 'ESCUR';
+          activityEl.textContent = statusInfo.text;
         }
       } catch (err) {
         console.log('Ошибка загрузки статуса Discord:', err);
