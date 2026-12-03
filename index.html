@@ -632,7 +632,7 @@
     document.querySelectorAll('a, button').forEach(item => {
       item.addEventListener('mouseenter', playClickSound);
     });
-    // 5. Автоматический статус и игра из Discord (Lanyard API)
+    // 5. Мгновенный статус и игра из Discord (гонка двух прокси + кэш)
     const DISCORD_ID = '988740247158390864';
     const activityEl = document.getElementById('discord-activity');
     const statusDotEl = document.getElementById('discord-status');
@@ -644,36 +644,54 @@
       offline: { color: '#71717a', text: 'Не в сети' }
     };
 
+    function renderDiscordData(data) {
+      const statusInfo = statusColors[data.discord_status] || statusColors.offline;
+
+      if (statusDotEl) {
+        statusDotEl.style.backgroundColor = statusInfo.color;
+        statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`;
+        statusDotEl.title = statusInfo.text;
+      }
+
+      const activity = data.activities.find(act => act.type !== 4);
+      const customStatus = data.activities.find(act => act.type === 4);
+
+      if (activity) {
+        activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
+      } else if (data.listening_to_spotify && data.spotify) {
+        activityEl.textContent = `Слушает ${data.spotify.song}`;
+      } else if (customStatus && customStatus.state) {
+        activityEl.textContent = customStatus.state;
+      } else {
+        activityEl.textContent = statusInfo.text;
+      }
+    }
+
+    const cachedDiscord = localStorage.getItem('escur_discord_cache');
+    if (cachedDiscord) {
+      try { renderDiscordData(JSON.parse(cachedDiscord)); } catch (e) {}
+    }
+
+    async function fetchFromProxy(proxyUrl) {
+      const res = await fetch(proxyUrl);
+      if (!res.ok) throw new Error('Proxy error');
+      const json = await res.json();
+      if (!json.success) throw new Error('API error');
+      return json.data;
+    }
+
     async function updateDiscordStatus() {
+      const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID;
+      const proxy1 = 'https://' + 'corsproxy.io/?' + encodeURIComponent(targetUrl);
+      const proxy2 = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl) + '&t=' + Date.now();
+
       try {
-        const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID;
-        const proxyUrl = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl);
-        const res = await fetch(proxyUrl);
-        
-        const json = await res.json();
-        if (!json.success) return;
-        
-        const data = json.data;
-        const statusInfo = statusColors[data.discord_status] || statusColors.offline;
-
-        if (statusDotEl) {
-          statusDotEl.style.backgroundColor = statusInfo.color;
-          statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`;
-          statusDotEl.title = statusInfo.text;
-        }
-
-        const activity = data.activities.find(act => act.type !== 4);
-        const customStatus = data.activities.find(act => act.type === 4);
-
-        if (activity) {
-          activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
-        } else if (data.listening_to_spotify && data.spotify) {
-          activityEl.textContent = `Слушает ${data.spotify.song}`;
-        } else if (customStatus && customStatus.state) {
-          activityEl.textContent = customStatus.state;
-        } else {
-          activityEl.textContent = statusInfo.text;
-        }
+        const data = await Promise.any([
+          fetchFromProxy(proxy1),
+          fetchFromProxy(proxy2)
+        ]);
+        renderDiscordData(data);
+        localStorage.setItem('escur_discord_cache', JSON.stringify(data));
       } catch (err) {
         console.log('Ошибка загрузки статуса Discord:', err);
       }
