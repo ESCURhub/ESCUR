@@ -6,7 +6,6 @@
   <title>ESCUR - профиль</title>
   <style>
     :root {
-      /* 1. Чистая чёрная (Obsidian — по умолчанию) */
       --bg-grad: linear-gradient(135deg, #070709 0%, #111115 100%);
       --card-bg: rgba(16, 16, 20, 0.82);
       --card-border: rgba(255, 255, 255, 0.1);
@@ -18,9 +17,9 @@
       --btn-hover: rgba(255, 255, 255, 0.12);
       --status-border: #101014;
       --aura-color: rgba(255, 255, 255, 0.08);
+      --shape-fill: rgba(255, 255, 255, 0.06);
     }
 
-    /* 2. Холодный графит / Серебро (Slate Mist) */
     body.theme-slate {
       --bg-grad: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
       --card-bg: rgba(22, 27, 34, 0.82);
@@ -33,9 +32,8 @@
       --btn-hover: rgba(148, 163, 184, 0.15);
       --status-border: #161b22;
       --aura-color: rgba(148, 163, 184, 0.16);
+      --shape-fill: rgba(148, 163, 184, 0.09);
     }
-
-    /* 3. Глубокий ночной сапфир (Midnight Blue) */
     body.theme-midnight {
       --bg-grad: linear-gradient(135deg, #080d18 0%, #0f192d 100%);
       --card-bg: rgba(14, 23, 41, 0.82);
@@ -48,9 +46,9 @@
       --btn-hover: rgba(56, 189, 248, 0.15);
       --status-border: #0e1729;
       --aura-color: rgba(56, 189, 248, 0.18);
+      --shape-fill: rgba(56, 189, 248, 0.1);
     }
 
-    /* 4. Тёмный изумруд (Radiant Forest) */
     body.theme-emerald {
       --bg-grad: linear-gradient(135deg, #07110e 0%, #0d211b 100%);
       --card-bg: rgba(12, 28, 23, 0.82);
@@ -63,8 +61,9 @@
       --btn-hover: rgba(52, 211, 153, 0.15);
       --status-border: #0c1c17;
       --aura-color: rgba(16, 185, 129, 0.18);
+      --shape-fill: rgba(52, 211, 153, 0.1);
     }
-    /* 5. Тёмный аметист (Aghanim Violet) */
+
     body.theme-amethyst {
       --bg-grad: linear-gradient(135deg, #0e0a18 0%, #19112b 100%);
       --card-bg: rgba(21, 15, 36, 0.82);
@@ -77,9 +76,8 @@
       --btn-hover: rgba(167, 139, 250, 0.15);
       --status-border: #150f24;
       --aura-color: rgba(139, 92, 246, 0.18);
+      --shape-fill: rgba(167, 139, 250, 0.1);
     }
-
-    /* 6. Тёмный рубин (Dire Crimson) */
     body.theme-crimson {
       --bg-grad: linear-gradient(135deg, #13090b 0%, #221014 100%);
       --card-bg: rgba(28, 13, 17, 0.82);
@@ -92,9 +90,9 @@
       --btn-hover: rgba(251, 113, 133, 0.15);
       --status-border: #1c0d11;
       --aura-color: rgba(244, 63, 94, 0.18);
+      --shape-fill: rgba(251, 113, 133, 0.1);
     }
 
-    /* 7. Тёплый янтарь (Immortal Amber) */
     body.theme-amber {
       --bg-grad: linear-gradient(135deg, #120e07 0%, #21190c 100%);
       --card-bg: rgba(28, 21, 11, 0.82);
@@ -107,9 +105,9 @@
       --btn-hover: rgba(251, 191, 36, 0.15);
       --status-border: #1c150b;
       --aura-color: rgba(245, 158, 11, 0.18);
+      --shape-fill: rgba(251, 191, 36, 0.1);
     }
 
-    /* 8. Тёмный шоколад / Мокко (Espresso) */
     body.theme-mocha {
       --bg-grad: linear-gradient(135deg, #100c0a 0%, #1d1613 100%);
       --card-bg: rgba(24, 19, 16, 0.82);
@@ -122,6 +120,7 @@
       --btn-hover: rgba(214, 180, 156, 0.15);
       --status-border: #181310;
       --aura-color: rgba(214, 180, 156, 0.16);
+      --shape-fill: rgba(214, 180, 156, 0.09);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -134,6 +133,49 @@
       user-select: none;
       transition: background 0.5s ease, color 0.4s ease;
     }
+
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+    body.winter-mode .bg-shapes { opacity: 0; }
+    .shape-bottom-left {
+      position: absolute;
+      bottom: -170px;
+      left: -150px;
+      width: 620px;
+      height: 620px;
+      animation: spinSlow 60s linear infinite;
+    }
+    .shape-top-right {
+      position: absolute;
+      top: -150px;
+      right: -130px;
+      width: 580px;
+      height: 580px;
+      animation: spinReverse 70s linear infinite;
+    }
+    .bg-shapes path, .bg-shapes circle {
+      fill: var(--shape-fill);
+      transition: fill 0.5s ease;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    .garland-wrap, .drift-decor {
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    body:not(.winter-mode) .garland-wrap,
+    body:not(.winter-mode) .drift-decor {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
     .hero-section {
       position: relative;
       min-height: 100vh;
@@ -179,7 +221,6 @@
       transition: opacity 0.2s ease;
     }
     .terms-link:hover { opacity: 0.75; }
-
     .screen-dimmer {
       position: fixed;
       inset: 0;
@@ -191,6 +232,7 @@
       transition: opacity 0.35s ease;
     }
     body.dimmed .screen-dimmer { opacity: 1; }
+
     .time-pill {
       position: fixed;
       top: 20px;
@@ -219,13 +261,44 @@
       animation: pulseTime 2s infinite;
     }
     @keyframes pulseTime { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .theme-switcher {
+
+    .top-right-controls {
       position: fixed;
       top: 20px;
       right: 20px;
       z-index: 30;
       display: flex;
       align-items: center;
+      gap: 8px;
+    }
+    .season-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 13px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    .season-btn:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      height: 40px;
       padding: 7px 10px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -251,10 +324,8 @@
       pointer-events: none;
       transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
                   margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.25s ease,
-                  border-width 0.25s ease,
-                  transform 0.2s ease,
-                  box-shadow 0.2s ease;
+                  opacity 0.25s ease, border-width 0.25s ease,
+                  transform 0.2s ease, box-shadow 0.2s ease;
     }
     .theme-dot.active {
       width: 18px;
@@ -273,16 +344,14 @@
     .theme-switcher:hover .theme-dot:last-child { margin-right: 0; }
     .theme-switcher:hover .theme-dot:hover { transform: scale(1.18); }
     .theme-switcher:hover .theme-dot.active { transform: scale(1.2); }
-    .switcher-divider {
-      width: 0;
+    .switcher-divider.sound-divider {
+      width: 1px;
       height: 16px;
-      margin: 0;
-      opacity: 0;
+      margin: 0 7px;
+      opacity: 1;
       background: var(--btn-border);
-      transition: width 0.3s ease, margin 0.3s ease, opacity 0.25s ease, background 0.4s ease;
+      transition: background 0.4s ease;
     }
-    .theme-switcher:hover .switcher-divider { width: 1px; margin: 0 7px; opacity: 1; }
-    .switcher-divider.sound-divider { width: 1px; margin: 0 7px; opacity: 1; }
 
     .mute-btn {
       width: 24px;
@@ -299,7 +368,8 @@
     }
     .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
     .mute-btn.muted { opacity: 0.5; }
-    #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+    #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
     .garland-wrap { position: absolute; top: 0; left: 0; width: 100%; height: 100px; pointer-events: none; z-index: 10; overflow: hidden; }
     #garland-wire { position: absolute; top: 0; left: 0; width: 100%; height: 100px; }
     .bulb { position: absolute; width: 11px; height: 17px; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%; transform-origin: top center; animation: glow 1.7s infinite alternate; }
@@ -309,7 +379,6 @@
     .bulb:nth-child(4n+3) { background: #1e90ff; box-shadow: 0 3px 14px #1e90ff; animation-delay: 0.9s; }
     .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 3px 14px #ffa502; animation-delay: 1.35s; }
     @keyframes glow { 0% { opacity: 0.35; filter: brightness(0.8); } 100% { opacity: 1; filter: brightness(1.2); } }
-
     .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 310px; }
     .card-aura {
       position: absolute;
@@ -378,7 +447,7 @@
       bottom: 22px;
       z-index: 5;
       cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease, visibility 0.4s ease;
     }
     .drift-decor:hover { transform: translateY(-6px) scale(1.06); }
     .decor-left { left: 10%; }
@@ -388,46 +457,67 @@
       .decor-left { left: 4%; transform: scale(0.8); }
       .decor-right { right: 4%; transform: scale(0.8); }
       .time-pill { padding: 6px 11px; font-size: 12px; }
+      .season-btn { padding: 0 10px; height: 36px; }
+      .theme-switcher { height: 36px; }
+      .shape-bottom-left { width: 300px; height: 300px; bottom: -80px; left: -80px; }
+      .shape-top-right { width: 340px; height: 340px; top: -90px; right: -90px; }
     }
   </style>
 </head>
 <body>
   <div class="screen-dimmer"></div>
 
+  <div class="bg-shapes">
+    <svg class="shape-bottom-left" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="185" />
+    </svg>
+    <svg class="shape-top-right" viewBox="0 0 400 400">
+      <path d="M200,35 C235,35 255,68 288,82 C321,96 362,92 376,125 C390,158 362,190 362,225 C362,260 392,292 376,324 C360,356 318,350 285,364 C252,378 235,400 200,400 C165,400 148,378 115,364 C82,350 40,356 24,324 C8,292 38,260 38,225 C38,190 10,158 24,125 C38,92 79,96 112,82 C145,68 165,35 200,35 Z" />
+    </svg>
+  </div>
+
   <div class="time-pill" title="Местное время (Екатеринбург)">
     <span class="time-dot"></span>
     <span id="ekb-time">--:--</span>
   </div>
-  <div class="theme-switcher" id="theme-switcher">
-    <div class="theme-dots-list">
-      <button class="theme-dot active" data-theme="default" style="background: #09090b;" title="Чёрная (Obsidian)" aria-label="Чёрная"></button>
-      <button class="theme-dot" data-theme="theme-slate" style="background: #64748b;" title="Холодный графит" aria-label="Графит"></button>
-      <button class="theme-dot" data-theme="theme-midnight" style="background: #0284c7;" title="Ночной сапфир" aria-label="Сапфир"></button>
-      <button class="theme-dot" data-theme="theme-emerald" style="background: #059669;" title="Тёмный изумруд" aria-label="Изумруд"></button>
-      <button class="theme-dot" data-theme="theme-amethyst" style="background: #7c3aed;" title="Тёмный аметист" aria-label="Аметист"></button>
-      <button class="theme-dot" data-theme="theme-crimson" style="background: #e11d48;" title="Тёмный рубин" aria-label="Рубин"></button>
-      <button class="theme-dot" data-theme="theme-amber" style="background: #d97706;" title="Тёплый янтарь" aria-label="Янтарь"></button>
-      <button class="theme-dot" data-theme="theme-mocha" style="background: #8c6249;" title="Тёмный мокко" aria-label="Мокко"></button>
-    </div>
 
-    <div class="switcher-divider sound-divider"></div>
-
-    <button id="mute-btn" class="mute-btn" title="Включить/выключить звук" aria-label="Звук">
-      <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-      </svg>
-      <svg id="sound-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
+  <div class="top-right-controls">
+    <button id="season-btn" class="season-btn" title="Переключить режим оформления" aria-label="Режим оформления">
+      <span id="season-icon">☀️</span>
+      <span id="season-label">Обычная</span>
     </button>
-  </div>
 
+    <div class="theme-switcher" id="theme-switcher">
+      <div class="theme-dots-list">
+        <button class="theme-dot active" data-theme="default" style="background: #09090b;" title="Чёрная (Obsidian)" aria-label="Чёрная"></button>
+        <button class="theme-dot" data-theme="theme-slate" style="background: #64748b;" title="Холодный графит" aria-label="Графит"></button>
+        <button class="theme-dot" data-theme="theme-midnight" style="background: #0284c7;" title="Ночной сапфир" aria-label="Сапфир"></button>
+        <button class="theme-dot" data-theme="theme-emerald" style="background: #059669;" title="Тёмный изумруд" aria-label="Изумруд"></button>
+        <button class="theme-dot" data-theme="theme-amethyst" style="background: #7c3aed;" title="Тёмный аметист" aria-label="Аметист"></button>
+        <button class="theme-dot" data-theme="theme-crimson" style="background: #e11d48;" title="Тёмный рубин" aria-label="Рубин"></button>
+        <button class="theme-dot" data-theme="theme-amber" style="background: #d97706;" title="Тёплый янтарь" aria-label="Янтарь"></button>
+        <button class="theme-dot" data-theme="theme-mocha" style="background: #8c6249;" title="Тёмный мокко" aria-label="Мокко"></button>
+      </div>
+
+      <div class="switcher-divider sound-divider"></div>
+
+      <button id="mute-btn" class="mute-btn" title="Включить/выключить звук" aria-label="Звук">
+        <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg id="sound-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
   <div class="garland-wrap" id="garland-wrap"><svg id="garland-wire"></svg></div>
   <canvas id="snow-canvas"></canvas>
+
   <section class="hero-section">
     <div class="card-wrapper">
       <div class="card-aura"></div>
@@ -470,19 +560,15 @@
             <stop offset="100%" stop-color="#091412"/>
           </linearGradient>
         </defs>
-
         <rect x="75" y="84" width="6" height="10" rx="2" fill="#271c19"/>
         <path d="M78 30L62 56H70L57 74H67L54 88H102L89 74H99L86 56H94L78 30Z" fill="url(#treeSmall)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" stroke-linejoin="round"/>
         <path d="M78 30L71 42C74 44 82 44 85 42L78 30Z" fill="rgba(240,248,255,0.85)"/>
         <path d="M62 56C66 59 71 58 75 56M81 56C85 59 90 58 94 56" stroke="rgba(240,248,255,0.75)" stroke-width="2" stroke-linecap="round"/>
-
         <rect x="30" y="82" width="8" height="12" rx="2.5" fill="#2d1f1b"/>
         <path d="M34 10L15 40H24L10 62H21L6 84H62L47 62H58L44 40H53L34 10Z" fill="url(#treeDark)" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linejoin="round"/>
-
         <path d="M34 10L25 25C29 27.5 39 27.5 43 25L34 10Z" fill="#f8fafc"/>
         <path d="M15 40C20 43.5 26 42.5 30 40M38 40C42 43.5 48 42.5 53 40" stroke="#f1f5f9" stroke-width="2.4" stroke-linecap="round"/>
         <path d="M10 62C16 66 23 65 28 62M40 62C45 65 52 66 58 62" stroke="#e2e8f0" stroke-width="2.4" stroke-linecap="round"/>
-
         <circle cx="31" cy="28" r="2.2" fill="#ff4757"/>
         <circle cx="39" cy="34" r="2.2" fill="#2ed573"/>
         <circle cx="24" cy="48" r="2.3" fill="#1e90ff"/>
@@ -491,7 +577,6 @@
         <circle cx="19" cy="70" r="2.4" fill="#2ed573"/>
         <circle cx="31" cy="74" r="2.4" fill="#1e90ff"/>
         <circle cx="46" cy="72" r="2.4" fill="#ffa502"/>
-
         <circle cx="34" cy="8" r="3" fill="#fde047"/>
       </svg>
     </div>
@@ -530,24 +615,42 @@
   <script>
     const switcher = document.getElementById('theme-switcher');
     const dots = document.querySelectorAll('.theme-dot');
+    const seasonBtn = document.getElementById('season-btn');
+    const seasonIcon = document.getElementById('season-icon');
+    const seasonLabel = document.getElementById('season-label');
+
+    let isWinter = localStorage.getItem('escur_winter') === 'true';
+
+    function updateSeasonUI(save = true) {
+      document.body.classList.toggle('winter-mode', isWinter);
+      seasonIcon.textContent = isWinter ? '❄️' : '☀️';
+      seasonLabel.textContent = isWinter ? 'Зимняя' : 'Обычная';
+      if (save) localStorage.setItem('escur_winter', isWinter);
+    }
+
+    seasonBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isWinter = !isWinter;
+      updateSeasonUI(true);
+    });
 
     switcher.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
     switcher.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
 
     function applyTheme(themeName, save = true) {
       const isDimmed = document.body.classList.contains('dimmed');
-      document.body.className = themeName === 'default' ? '' : themeName;
+      document.body.className = '';
+      if (themeName !== 'default') document.body.classList.add(themeName);
+      if (isWinter) document.body.classList.add('winter-mode');
       if (isDimmed) document.body.classList.add('dimmed');
+
       dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
       if (save) localStorage.setItem('escur_theme', themeName);
     }
 
-    const savedTheme = localStorage.getItem('escur_theme');
-    if (savedTheme) {
-      applyTheme(savedTheme, false);
-    } else {
-      applyTheme('default', false);
-    }
+    const savedTheme = localStorage.getItem('escur_theme') || 'default';
+    applyTheme(savedTheme, false);
+    updateSeasonUI(false);
 
     dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
 
@@ -585,7 +688,6 @@
       wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>`;
     }
     buildGarland();
-
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
@@ -607,13 +709,13 @@
       opacity: Math.random() * 0.6 + 0.3,
       groundOffset: 0
     }));
-    const snowballs = [], splashes = [], splats = [];
+    const projectiles = [], splashes = [], splats = [];
 
     window.addEventListener('pointerdown', (e) => {
       if (
         e.target.closest('.social-btn') ||
-        e.target.closest('.theme-switcher') ||
-        e.target.closest('.drift-decor') ||
+        e.target.closest('.top-right-controls') ||
+        (isWinter && e.target.closest('.drift-decor')) ||
         e.target.closest('.time-pill') ||
         e.target.closest('.terms-section')
       ) return;
@@ -622,10 +724,18 @@
       const targetX = e.clientX;
       const targetY = e.clientY;
       const frames = 22;
-      snowballs.push({ x: startX, y: startY, vx: (targetX - startX) / frames, vy: (targetY - startY) / frames, targetX, targetY, life: frames, maxLife: frames });
+      projectiles.push({
+        x: startX, y: startY,
+        vx: (targetX - startX) / frames,
+        vy: (targetY - startY) / frames,
+        targetX, targetY,
+        life: frames, maxLife: frames,
+        winter: isWinter
+      });
     });
 
-    function createSplash(x, y) {
+    function createSplash(x, y, winterShot) {
+      const rgb = winterShot ? '255, 255, 255' : '115, 70, 35';
       for (let i = 0; i < 22; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 4.5 + 1.5;
@@ -634,7 +744,8 @@
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
           r: Math.random() * 2.5 + 1,
-          alpha: 1
+          alpha: 1,
+          rgb
         });
       }
 
@@ -658,12 +769,10 @@
         });
       }
 
-      splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85 });
+      splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
     }
-
     function animate() {
       ctx.clearRect(0, 0, width, height);
-
       const currentScroll = window.scrollY;
       const scrollDelta = currentScroll - lastScrollY;
       lastScrollY = currentScroll;
@@ -671,27 +780,20 @@
       for (let i = splats.length - 1; i >= 0; i--) {
         const sp = splats[i];
         sp.y -= scrollDelta;
-        if (sp.hold > 0) {
-          sp.hold--;
-        } else {
-          sp.alpha -= 0.012;
-        }
+        if (sp.hold > 0) sp.hold--;
+        else sp.alpha -= 0.012;
         if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
 
         ctx.save();
         ctx.translate(sp.x, sp.y);
-        ctx.fillStyle = `rgba(255, 255, 255, ${sp.alpha})`;
-
+        ctx.fillStyle = `rgba(${sp.rgb}, ${sp.alpha})`;
         ctx.beginPath();
         for (let k = 0; k < sp.points.length; k++) {
           const p1 = sp.points[k];
           const p2 = sp.points[(k + 1) % sp.points.length];
-          const x1 = Math.cos(p1.angle) * p1.r;
-          const y1 = Math.sin(p1.angle) * p1.r;
-          const x2 = Math.cos(p2.angle) * p2.r;
-          const y2 = Math.sin(p2.angle) * p2.r;
-          const midX = (x1 + x2) / 2;
-          const midY = (y1 + y2) / 2;
+          const x1 = Math.cos(p1.angle) * p1.r, y1 = Math.sin(p1.angle) * p1.r;
+          const x2 = Math.cos(p2.angle) * p2.r, y2 = Math.sin(p2.angle) * p2.r;
+          const midX = (x1 + x2) / 2, midY = (y1 + y2) / 2;
           if (k === 0) ctx.moveTo(midX, midY);
           else ctx.quadraticCurveTo(x1, y1, midX, midY);
         }
@@ -706,48 +808,60 @@
         ctx.restore();
       }
 
-      for (const f of flakes) {
-        if (!f.groundOffset) f.groundOffset = Math.random() * 25 + 15;
-        f.y += f.speedY - scrollDelta * 0.4;
-        f.x += f.speedX;
+      if (isWinter) {
+        for (const f of flakes) {
+          if (!f.groundOffset) f.groundOffset = Math.random() * 25 + 15;
+          f.y += f.speedY - scrollDelta * 0.4;
+          f.x += f.speedX;
+          const currentSnowLine = height - f.groundOffset - currentScroll;
 
-        const currentSnowLine = height - f.groundOffset - currentScroll;
+          if (f.y > currentSnowLine || f.y < -currentScroll - 20) {
+            f.y = -currentScroll - 5;
+            f.x = Math.random() * width;
+            f.groundOffset = Math.random() * 25 + 15;
+          }
+          if (f.x > width) f.x = 0;
+          if (f.x < 0) f.x = width;
 
-        if (f.y > currentSnowLine || f.y < -currentScroll - 20) {
-          f.y = -currentScroll - 5;
-          f.x = Math.random() * width;
-          f.groundOffset = Math.random() * 25 + 15;
-        }
-        if (f.x > width) f.x = 0;
-        if (f.x < 0) f.x = width;
+          const distToGround = currentSnowLine - f.y;
+          const fadeMultiplier = distToGround < 35 ? Math.max(0, distToGround / 35) : 1;
 
-        const distToGround = currentSnowLine - f.y;
-        const fadeMultiplier = distToGround < 35 ? Math.max(0, distToGround / 35) : 1;
-
-        if (f.y <= currentSnowLine && f.y >= -10 && fadeMultiplier > 0) {
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity * fadeMultiplier})`;
-          ctx.fill();
+          if (f.y <= currentSnowLine && f.y >= -10 && fadeMultiplier > 0) {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity * fadeMultiplier})`;
+            ctx.fill();
+          }
         }
       }
 
-      for (let i = snowballs.length - 1; i >= 0; i--) {
-        const b = snowballs[i];
+      for (let i = projectiles.length - 1; i >= 0; i--) {
+        const b = projectiles[i];
         b.x += b.vx;
         b.y += b.vy;
         b.life--;
         const scale = 0.4 + (b.life / b.maxLife) * 0.8;
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2);
-        ctx.fillStyle = '#ffffff';
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = 'rgba(255,255,255,0.8)';
-        ctx.fill();
-        ctx.shadowBlur = 0;
+
+        if (b.winter) {
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = 'rgba(255,255,255,0.8)';
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        } else {
+          ctx.save();
+          ctx.font = `${Math.round(28 * scale)}px "Apple Color Emoji", "Segoe UI Emoji", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('💩', b.x, b.y);
+          ctx.restore();
+        }
+
         if (b.life <= 0) {
-          createSplash(b.targetX, b.targetY);
-          snowballs.splice(i, 1);
+          createSplash(b.targetX, b.targetY, b.winter);
+          projectiles.splice(i, 1);
         }
       }
 
@@ -760,13 +874,12 @@
         if (s.alpha <= 0) { splashes.splice(i, 1); continue; }
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+        ctx.fillStyle = `rgba(${s.rgb}, ${s.alpha})`;
         ctx.fill();
       }
       requestAnimationFrame(animate);
     }
     animate();
-
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
 
@@ -818,7 +931,6 @@
 
     function renderDiscordData(data) {
       const statusInfo = statusColors[data.discord_status] || statusColors.offline;
-
       if (statusDotEl) {
         statusDotEl.style.backgroundColor = statusInfo.color;
         statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`;
@@ -860,10 +972,7 @@
       const proxy2 = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl) + '&t=' + Date.now();
 
       try {
-        const data = await Promise.any([
-          fetchFromProxy(proxy1),
-          fetchFromProxy(proxy2)
-        ]);
+        const data = await Promise.any([fetchFromProxy(proxy1), fetchFromProxy(proxy2)]);
         renderDiscordData(data);
         localStorage.setItem('escur_discord_cache', JSON.stringify(data));
       } catch (err) {
