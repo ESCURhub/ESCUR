@@ -291,28 +291,46 @@
       align-items: center;
       gap: 8px;
     }
-    .season-btn {
+    .season-switcher {
       display: flex;
       align-items: center;
-      gap: 6px;
       height: 40px;
-      padding: 0 13px;
+      padding: 0 11px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 99px;
       backdrop-filter: blur(12px);
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
+    }
+    .season-switcher.open { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .season-option {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: none;
+      border: none;
       color: var(--text-main);
       font-family: inherit;
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-      transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+      max-width: 0;
+      opacity: 0;
+      overflow: hidden;
+      padding: 0;
+      white-space: nowrap;
+      transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin 0.32s ease;
     }
-    .season-btn:hover {
-      background: var(--btn-hover);
-      transform: translateY(-1px);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    .season-option.active {
+      max-width: 24px;
+      opacity: 1;
+    }
+    .season-switcher.open .season-option {
+      max-width: 90px;
+      opacity: 1;
+      margin: 0 5px;
     }
 
     .theme-switcher {
@@ -324,10 +342,11 @@
       border: 1px solid var(--card-border);
       border-radius: 99px;
       backdrop-filter: blur(12px);
+      cursor: pointer;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
       transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
     }
-    .theme-switcher:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .theme-switcher.open { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
     .theme-dots-list { display: flex; align-items: center; }
 
     .theme-dot {
@@ -354,16 +373,16 @@
       pointer-events: auto;
       box-shadow: 0 0 0 2px var(--text-main);
     }
-    .theme-switcher:hover .theme-dot {
+    .theme-switcher.open .theme-dot {
       width: 18px;
       margin-right: 7px;
       opacity: 1;
       border-width: 2px;
       pointer-events: auto;
     }
-    .theme-switcher:hover .theme-dot:last-child { margin-right: 0; }
-    .theme-switcher:hover .theme-dot:hover { transform: scale(1.18); }
-    .theme-switcher:hover .theme-dot.active { transform: scale(1.2); }
+    .theme-switcher.open .theme-dot:last-child { margin-right: 0; }
+    .theme-switcher.open .theme-dot:hover { transform: scale(1.18); }
+    .theme-switcher.open .theme-dot.active { transform: scale(1.2); }
     .switcher-divider.sound-divider {
       width: 1px;
       height: 16px;
@@ -383,8 +402,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;    .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 310px; }
-    .card-aura {
+      cursor: pointer;
+    }
+    .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 310px; }
       position: absolute;
       inset: -35px;
       background: radial-gradient(circle, var(--aura-color) 0%, transparent 70%);
@@ -650,27 +670,63 @@
   <script>
     const switcher = document.getElementById('theme-switcher');
     const dots = document.querySelectorAll('.theme-dot');
-    const seasonBtn = document.getElementById('season-btn');
-    const seasonIcon = document.getElementById('season-icon');
-    const seasonLabel = document.getElementById('season-label');
+    const seasonSwitcher = document.getElementById('season-switcher');
+    const seasonOptions = document.querySelectorAll('.season-option');
 
     let isWinter = localStorage.getItem('escur_winter') === 'true';
 
+    function updateDimmer() {
+      const anyOpen = switcher.classList.contains('open') || seasonSwitcher.classList.contains('open');
+      document.body.classList.toggle('dimmed', anyOpen);
+    }
+
     function updateSeasonUI(save = true) {
       document.body.classList.toggle('winter-mode', isWinter);
-      seasonIcon.textContent = isWinter ? '❄️' : '☀️';
-      seasonLabel.textContent = isWinter ? 'Зимняя' : 'Летняя';
+      seasonOptions.forEach(opt => {
+        const active = (opt.dataset.season === 'winter') === isWinter;
+        opt.classList.toggle('active', active);
+      });
       if (save) localStorage.setItem('escur_winter', isWinter);
     }
 
-    seasonBtn.addEventListener('click', (e) => {
+    seasonSwitcher.addEventListener('click', (e) => {
       e.stopPropagation();
-      isWinter = !isWinter;
-      updateSeasonUI(true);
+      const isOpen = seasonSwitcher.classList.contains('open');
+      const clickedOption = e.target.closest('.season-option');
+
+      if (isOpen && clickedOption) {
+        isWinter = clickedOption.dataset.season === 'winter';
+        updateSeasonUI(true);
+        seasonSwitcher.classList.remove('open');
+      } else {
+        switcher.classList.remove('open');
+        seasonSwitcher.classList.toggle('open');
+      }
+      updateDimmer();
     });
 
-    switcher.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
-    switcher.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
+    switcher.addEventListener('click', (e) => {
+      if (e.target.closest('#mute-btn')) return;
+      e.stopPropagation();
+
+      const isOpen = switcher.classList.contains('open');
+      const clickedDot = e.target.closest('.theme-dot');
+
+      if (isOpen && clickedDot) {
+        applyTheme(clickedDot.dataset.theme, true);
+        switcher.classList.remove('open');
+      } else {
+        seasonSwitcher.classList.remove('open');
+        switcher.classList.toggle('open');
+      }
+      updateDimmer();
+    });
+
+    document.addEventListener('click', () => {
+      switcher.classList.remove('open');
+      seasonSwitcher.classList.remove('open');
+      updateDimmer();
+    });
 
     function applyTheme(themeName, save = true) {
       const isDimmed = document.body.classList.contains('dimmed');
@@ -686,8 +742,6 @@
     const savedTheme = localStorage.getItem('escur_theme') || 'default';
     applyTheme(savedTheme, false);
     updateSeasonUI(false);
-
-    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
 
     const garlandWrap = document.getElementById('garland-wrap');
     const wireSvg = document.getElementById('garland-wire');
