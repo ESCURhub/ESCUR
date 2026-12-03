@@ -643,31 +643,47 @@
     });
 
     function createSplash(x, y) {
-      for (let i = 0; i < 28; i++) {
+      for (let i = 0; i < 22; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 5.5 + 1.5;
+        const speed = Math.random() * 5 + 1.5;
         splashes.push({
           x, y,
           vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 0.6,
-          r: Math.random() * 2 + 0.8,
+          vy: Math.sin(angle) * speed - 0.5,
+          r: Math.random() * 2 + 0.7,
           alpha: 1
         });
       }
 
-      const grains = [];
-      for (let j = 0; j < 55; j++) {
-        const angle = Math.random() * Math.PI * 2;
-        const dist = Math.pow(Math.random(), 1.6) * 20;
-        grains.push({
-          dx: Math.cos(angle) * dist,
-          dy: Math.sin(angle) * dist,
-          r: Math.random() * 1.8 + 0.7,
-          op: Math.random() * 0.45 + 0.45
+      const shards = [];
+      const corePts = [];
+      const sides = 14;
+      for (let i = 0; i < sides; i++) {
+        const a = (i / sides) * Math.PI * 2;
+        const rad = 7 + Math.random() * 7;
+        corePts.push({ x: Math.cos(a) * rad, y: Math.sin(a) * rad });
+      }
+      shards.push({ pts: corePts, op: 0.92, isCore: true });
+
+      for (let j = 0; j < 18; j++) {
+        const a = Math.random() * Math.PI * 2;
+        const dist = 10 + Math.random() * 14;
+        const cx = Math.cos(a) * dist;
+        const cy = Math.sin(a) * dist;
+        const s = 1.5 + Math.random() * 2.5;
+        const rot = Math.random() * Math.PI;
+        shards.push({
+          pts: [
+            { x: cx + Math.cos(rot) * s, y: cy + Math.sin(rot) * s },
+            { x: cx + Math.cos(rot + 2.1) * s * 0.8, y: cy + Math.sin(rot + 2.1) * s * 0.8 },
+            { x: cx + Math.cos(rot + 4.2) * s * 1.1, y: cy + Math.sin(rot + 4.2) * s * 1.1 }
+          ],
+          op: 0.5 + Math.random() * 0.4,
+          isCore: false
         });
       }
 
-      splats.push({ x, y, grains, alpha: 1, hold: 75 });
+      splats.push({ x, y, shards, alpha: 1, hold: 80 });
     }
 
     function animate() {
@@ -682,10 +698,22 @@
         }
         if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
 
-        for (const g of sp.grains) {
-          ctx.fillStyle = `rgba(240, 248, 255, ${g.op * sp.alpha})`;
+        for (const sh of sp.shards) {
           ctx.beginPath();
-          ctx.arc(sp.x + g.dx, sp.y + g.dy, g.r, 0, Math.PI * 2);
+          sh.pts.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(sp.x + p.x, sp.y + p.y);
+            else ctx.lineTo(sp.x + p.x, sp.y + p.y);
+          });
+          ctx.closePath();
+
+          if (sh.isCore) {
+            const grad = ctx.createLinearGradient(sp.x - 10, sp.y - 10, sp.x + 12, sp.y + 12);
+            grad.addColorStop(0, `rgba(255, 255, 255, ${sh.op * sp.alpha})`);
+            grad.addColorStop(1, `rgba(195, 215, 235, ${sh.op * sp.alpha})`);
+            ctx.fillStyle = grad;
+          } else {
+            ctx.fillStyle = `rgba(235, 245, 255, ${sh.op * sp.alpha})`;
+          }
           ctx.fill();
         }
       }
