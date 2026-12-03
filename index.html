@@ -322,10 +322,6 @@
       requestAnimationFrame(animate);
     }
     animate();
-  </script>
-<footer id="custom-footer">
-  <a href="terms.html">Пользовательское соглашение</a>
-</footer>
 <footer id="custom-footer">
   <a href="terms.html">Пользовательское соглашение</a>
 </footer>
@@ -333,7 +329,24 @@
 <style>
   html, body {
     overflow-y: auto !important;
-    min-height: 115vh !important;
+  }
+
+  /* Возвращаем карточку профиля ровно по центру экрана, чтобы не съезжала вниз */
+  .card {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    margin: 0 !important;
+  }
+
+  /* Растягиваем страницу вниз только ради скролла, не двигая карточку */
+  body::after {
+    content: "";
+    display: block;
+    height: 115vh;
+    width: 1px;
+    pointer-events: none;
   }
 
   #custom-footer {
