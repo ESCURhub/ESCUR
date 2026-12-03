@@ -9,65 +9,132 @@
       --bg-grad: linear-gradient(135deg, #0f0f13 0%, #1a1a24 100%);
       --card-bg: rgba(20, 20, 28, 0.72);
       --card-border: rgba(255, 255, 255, 0.12);
+      --avatar-bg: #0b0b0f;
       --text-main: #ffffff;
       --text-sub: #a0a0b0;
       --btn-bg: rgba(255, 255, 255, 0.04);
       --btn-border: rgba(255, 255, 255, 0.08);
       --btn-hover: rgba(255, 255, 255, 0.12);
       --status-border: #181822;
-      --snow-color: 255, 255, 255;
     }
 
+    /* Тёмные темы с акцентами (как на D2PFX) */
+    body.theme-dark-emerald {
+      --bg-grad: linear-gradient(135deg, #0b1411 0%, #12241e 100%);
+      --card-bg: rgba(16, 30, 25, 0.78);
+      --card-border: rgba(52, 211, 153, 0.25);
+      --avatar-bg: #08120e;
+      --text-main: #ecfdf5;
+      --text-sub: #6ee7b7;
+      --btn-bg: rgba(52, 211, 153, 0.08);
+      --btn-border: rgba(52, 211, 153, 0.18);
+      --btn-hover: rgba(52, 211, 153, 0.16);
+      --status-border: #0e1c17;
+    }
+
+    body.theme-dark-amethyst {
+      --bg-grad: linear-gradient(135deg, #120d1d 0%, #1f1633 100%);
+      --card-bg: rgba(26, 19, 43, 0.78);
+      --card-border: rgba(167, 139, 250, 0.25);
+      --avatar-bg: #0d0917;
+      --text-main: #f5f3ff;
+      --text-sub: #c4b5fd;
+      --btn-bg: rgba(167, 139, 250, 0.08);
+      --btn-border: rgba(167, 139, 250, 0.18);
+      --btn-hover: rgba(167, 139, 250, 0.16);
+      --status-border: #161024;
+    }
+
+    body.theme-dark-crimson {
+      --bg-grad: linear-gradient(135deg, #170b0e 0%, #291218 100%);
+      --card-bg: rgba(34, 15, 20, 0.78);
+      --card-border: rgba(251, 113, 133, 0.25);
+      --avatar-bg: #12070a;
+      --text-main: #fff1f2;
+      --text-sub: #fda4af;
+      --btn-bg: rgba(251, 113, 133, 0.08);
+      --btn-border: rgba(251, 113, 133, 0.18);
+      --btn-hover: rgba(251, 113, 133, 0.16);
+      --status-border: #1f0d12;
+    }
+
+    body.theme-dark-amber {
+      --bg-grad: linear-gradient(135deg, #17120a 0%, #291f10 100%);
+      --card-bg: rgba(34, 26, 14, 0.78);
+      --card-border: rgba(251, 191, 36, 0.25);
+      --avatar-bg: #120d06;
+      --text-main: #fffbeb;
+      --text-sub: #fcd34d;
+      --btn-bg: rgba(251, 191, 36, 0.08);
+      --btn-border: rgba(251, 191, 36, 0.18);
+      --btn-hover: rgba(251, 191, 36, 0.16);
+      --status-border: #1f170b;
+    }
+
+    /* Светлые пастельные темы */
     body.theme-lavender {
       --bg-grad: linear-gradient(135deg, #e6e0f8 0%, #d4c6f5 100%);
       --card-bg: rgba(255, 255, 255, 0.65);
       --card-border: rgba(124, 93, 250, 0.2);
+      --avatar-bg: #dcd2f7;
       --text-main: #2d264b;
       --text-sub: #675e8c;
       --btn-bg: rgba(124, 93, 250, 0.08);
       --btn-border: rgba(124, 93, 250, 0.18);
       --btn-hover: rgba(124, 93, 250, 0.16);
       --status-border: #f3effd;
-      --snow-color: 255, 255, 255;
     }
 
     body.theme-mint {
       --bg-grad: linear-gradient(135deg, #dff5ee 0%, #c4ebe0 100%);
       --card-bg: rgba(255, 255, 255, 0.68);
       --card-border: rgba(45, 168, 136, 0.22);
+      --avatar-bg: #cdeee4;
       --text-main: #1b3d34;
       --text-sub: #527a6f;
       --btn-bg: rgba(45, 168, 136, 0.08);
       --btn-border: rgba(45, 168, 136, 0.18);
       --btn-hover: rgba(45, 168, 136, 0.16);
       --status-border: #eefaf6;
-      --snow-color: 255, 255, 255;
     }
 
     body.theme-peach {
       --bg-grad: linear-gradient(135deg, #fbe8df 0%, #f7d3c4 100%);
       --card-bg: rgba(255, 255, 255, 0.68);
       --card-border: rgba(232, 122, 93, 0.22);
+      --avatar-bg: #f8dcd0;
       --text-main: #4a2820;
       --text-sub: #875c51;
       --btn-bg: rgba(232, 122, 93, 0.08);
       --btn-border: rgba(232, 122, 93, 0.18);
       --btn-hover: rgba(232, 122, 93, 0.16);
       --status-border: #fdf3ef;
-      --snow-color: 255, 255, 255;
     }
 
     body.theme-sky {
       --bg-grad: linear-gradient(135deg, #e0f0fc 0%, #c6e2f8 100%);
       --card-bg: rgba(255, 255, 255, 0.68);
       --card-border: rgba(74, 154, 232, 0.22);
+      --avatar-bg: #cfe6f9;
       --text-main: #1c3652;
       --text-sub: #537191;
       --btn-bg: rgba(74, 154, 232, 0.08);
       --btn-border: rgba(74, 154, 232, 0.18);
       --btn-hover: rgba(74, 154, 232, 0.16);
       --status-border: #eff7fd;
-      --snow-color: 255, 255, 255;
+    }
+
+    body.theme-sakura {
+      --bg-grad: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+      --card-bg: rgba(255, 255, 255, 0.68);
+      --card-border: rgba(236, 72, 153, 0.22);
+      --avatar-bg: #fbd5e9;
+      --text-main: #501836;
+      --text-sub: #8c4b6e;
+      --btn-bg: rgba(236, 72, 153, 0.08);
+      --btn-border: rgba(236, 72, 153, 0.18);
+      --btn-hover: rgba(236, 72, 153, 0.16);
+      --status-border: #fdf2f8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -92,7 +159,8 @@
       z-index: 30;
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 7px;
       padding: 8px 12px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -103,15 +171,15 @@
     }
 
     .theme-dot {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.7);
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .theme-dot:hover { transform: scale(1.18); }
-    .theme-dot.active { transform: scale(1.2); box-shadow: 0 0 0 2px var(--text-main); }
+    .theme-dot.active { transform: scale(1.22); box-shadow: 0 0 0 2px var(--text-main); }
 
     .switcher-divider {
       width: 1px;
@@ -163,7 +231,21 @@
       transition: background 0.4s ease, border-color 0.4s ease;
     }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
-    .avatar { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: linear-gradient(45deg, #6c5ce7, #a29bfe); border: 2px solid var(--card-border); display: flex; align-items: center; justify-content: center; font-size: 36px; font-weight: bold; color: #ffffff; }
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--avatar-bg);
+      border: 2px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: bold;
+      color: var(--text-main);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .status { position: absolute; bottom: 4px; right: 4px; width: 18px; height: 18px; background-color: #22c55e; border: 3px solid var(--status-border); border-radius: 50%; box-shadow: 0 0 8px rgba(34, 197, 94, 0.6); transition: border-color 0.4s ease; }
     h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
@@ -176,18 +258,34 @@
     .steam { color: #132E62; } .steam:hover { border-color: #132E62; box-shadow: 0 4px 15px rgba(102, 192, 244, 0.25); }
     .soundcloud { color: #FF5500; } .soundcloud:hover { border-color: #FF5500; box-shadow: 0 4px 15px rgba(255, 85, 0, 0.25); }
     .discord { color: #5865F2; } .discord:hover { border-color: #5865F2; box-shadow: 0 4px 15px rgba(88, 101, 242, 0.25); }
-  </style>
-</head>
+    
+---
+
+### Часть 2 из 3 (Тело страницы `<body>` — палитра из 10 цветов и карточка)
+*Вставляй сразу после `</head>`.*
+
+```html
 <body>
   <div class="theme-switcher" title="Сменить тему">
-    <button class="theme-dot active" data-theme="default" style="background: #1a1a24;" aria-label="Темная тема"></button>
-    <button class="theme-dot" data-theme="theme-lavender" style="background: #d4c6f5;" aria-label="Пастельная лаванда"></button>
-    <button class="theme-dot" data-theme="theme-mint" style="background: #c4ebe0;" aria-label="Пастельная мята"></button>
-    <button class="theme-dot" data-theme="theme-peach" style="background: #f7d3c4;" aria-label="Пастельный персик"></button>
-    <button class="theme-dot" data-theme="theme-sky" style="background: #c6e2f8;" aria-label="Пастельное небо"></button>
+    <!-- Тёмные темы -->
+    <button class="theme-dot active" data-theme="default" style="background: #14141c;" aria-label="Тёмная"></button>
+    <button class="theme-dot" data-theme="theme-dark-emerald" style="background: #10b981;" aria-label="Изумрудная ночь"></button>
+    <button class="theme-dot" data-theme="theme-dark-amethyst" style="background: #8b5cf6;" aria-label="Аметистовая ночь"></button>
+    <button class="theme-dot" data-theme="theme-dark-crimson" style="background: #f43f5e;" aria-label="Малиновая ночь"></button>
+    <button class="theme-dot" data-theme="theme-dark-amber" style="background: #f59e0b;" aria-label="Золотая ночь"></button>
+
+    <div class="switcher-divider"></div>
+
+    <!-- Светлые темы -->
+    <button class="theme-dot" data-theme="theme-lavender" style="background: #d4c6f5;" aria-label="Лаванда"></button>
+    <button class="theme-dot" data-theme="theme-mint" style="background: #c4ebe0;" aria-label="Мята"></button>
+    <button class="theme-dot" data-theme="theme-peach" style="background: #f7d3c4;" aria-label="Персик"></button>
+    <button class="theme-dot" data-theme="theme-sky" style="background: #c6e2f8;" aria-label="Небо"></button>
+    <button class="theme-dot" data-theme="theme-sakura" style="background: #fbcfe8;" aria-label="Сакура"></button>
     
     <div class="switcher-divider"></div>
     
+    <!-- Кнопка звука -->
     <button id="mute-btn" class="mute-btn" title="Включить/выключить звук" aria-label="Звук">
       <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -220,10 +318,10 @@
       <a href="https://youtube.com/@ESCUR13" class="social-btn youtube" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
       </a>
-      <a href="https://steamcommunity.com" class="social-btn steam" aria-label="Steam" target="_blank" rel="noopener noreferrer">
+      <a href="https://steamcommunity.com/profiles/76561199411686982/" class="social-btn steam" aria-label="Steam" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
       </a>
-      <a href="https://soundcloud.com" class="social-btn soundcloud" aria-label="SoundCloud" target="_blank" rel="noopener noreferrer">
+      <a href="https://soundcloud.com/escur" class="social-btn soundcloud" aria-label="SoundCloud" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M1.175 12.222c-.148 0-.27.122-.27.27v3.495c0 .148.122.27.27.27.148 0 .27-.122.27-.27v-3.495c0-.148-.122-.27-.27-.27zm1.588-1.033c-.166 0-.3.135-.3.3v4.498c0 .166.134.3.3.3.165 0 .3-.134.3-.3v-4.498c0-.165-.135-.3-.3-.3zm1.61-.585c-.182 0-.33.148-.33.33v5.053c0 .182.148.33.33.33s.33-.148.33-.33v-5.053c0-.182-.148-.33-.33-.33zm1.635.33c-.199 0-.36.161-.36.36v4.693c0 .199.161.36.36.36s.36-.161.36-.36v-4.693c0-.199-.161-.36-.36-.36zm1.658-1.54c-.216 0-.39.175-.39.39v6.203c0 .216.174.39.39.39.215 0 .39-.174.39-.39V9.784c0-.215-.175-.39-.39-.39zm1.683-.72c-.232 0-.42.188-.42.42v6.893c0 .232.188.42.42.42.232 0 .42-.188.42-.42V9.094c0-.232-.188-.42-.42-.42zm1.706-.33c-.249 0-.45.202-.45.45v7.193c0 .249.201.45.45.45.248 0 .45-.201.45-.45V8.794c0-.248-.202-.45-.45-.45zm1.732.15c-.265 0-.48.215-.48.48v7.013c0 .265.215.48.48.48.265 0 .48-.215.48-.48V8.974c0-.265-.215-.48-.48-.48zm7.49 2.13c-.33 0-.646.065-.935.182-.21-2.29-2.132-4.087-4.477-4.087-.595 0-1.163.116-1.683.326-.198.08-.252.163-.252.323v7.932c0 .168.133.306.298.313h7.049c1.503 0 2.722-1.22 2.722-2.723 0-1.503-1.219-2.723-2.722-2.723z"/></svg>
       </a>
       <a href="discord://-/users/988740247158390864" class="social-btn discord" aria-label="Discord" target="_blank" rel="noopener noreferrer">
@@ -231,8 +329,8 @@
       </a>
     </div>
   </div>
-  <script>
-    // 1. Логика переключения и сохранения пастельных тем
+      <script>
+    // 1. Логика переключения и сохранения тем
     const dots = document.querySelectorAll('.theme-dot');
     function applyTheme(themeName) {
       document.body.className = themeName === 'default' ? '' : themeName;
