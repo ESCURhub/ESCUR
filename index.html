@@ -718,18 +718,21 @@
         }
       }
 
-      for (const f of flakes) {
-        f.y += f.speedY; f.x += f.speedX;
-        if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
-        if (f.x > width) f.x = 0; if (f.x < 0) f.x = width;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`; ctx.fill();
-      }
-
-      for (let i = snowballs.length - 1; i >= 0; i--) {
-        const b = snowballs[i]; b.x += b.vx; b.y += b.vy; b.life--;
-        const scale = 0.4 + (b.life / b.maxLife) * 0.8;
-        ctx.beginPath(); ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.shadowBlur = 10; ctx.shadowColor = 'rgba(255,255,255,0.8)'; ctx.fill(); ctx.shadowBlur = 0;
-        if (b.life <= 0) { createSplash(b.targetX, b.targetY); snowballs.splice(i, 1); }
+        for (const f of flakes) {
+        if (!f.groundY) f.groundY = height - (Math.random() * 48 + 18);
+        f.y += f.speedY;
+        f.x += f.speedX;
+        if (f.y > f.groundY) {
+          f.y = -5;
+          f.x = Math.random() * width;
+          f.groundY = height - (Math.random() * 48 + 18);
+        }
+        if (f.x > width) f.x = 0;
+        if (f.x < 0) f.x = width;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+        ctx.fill();
       }
 
       for (let i = splashes.length - 1; i >= 0; i--) {
