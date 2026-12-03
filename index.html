@@ -305,7 +305,7 @@
         ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`; ctx.fill();
       }
 
-      // Летящие снежки
+// Летящие снежки
       for (let i = snowballs.length - 1; i >= 0; i--) {
         const b = snowballs[i]; b.x += b.vx; b.y += b.vy; b.life--;
         const scale = 0.4 + (b.life / b.maxLife) * 0.8;
@@ -322,8 +322,9 @@
       requestAnimationFrame(animate);
     }
     animate();
-  </script>
-   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    // Звук щелчка при наведении
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
     function playClickSound() {
       if (audioCtx.state === 'suspended') {
