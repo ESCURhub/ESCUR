@@ -395,23 +395,36 @@
     </div>
   </div>
   <script>
-    // 1. Темы и затемнение экрана при наведении на палитру
+        // 1. Темы, автоопределение темы браузера и затемнение экрана
     const switcher = document.getElementById('theme-switcher');
     const dots = document.querySelectorAll('.theme-dot');
 
     switcher.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
     switcher.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
 
-    function applyTheme(themeName) {
+    function applyTheme(themeName, save = true) {
       const isDimmed = document.body.classList.contains('dimmed');
       document.body.className = themeName === 'default' ? '' : themeName;
       if (isDimmed) document.body.classList.add('dimmed');
       dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
-      localStorage.setItem('escur_theme', themeName);
+      if (save) localStorage.setItem('escur_theme', themeName);
     }
+
     const savedTheme = localStorage.getItem('escur_theme');
-    if (savedTheme) applyTheme(savedTheme);
-    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme)));
+    if (savedTheme) {
+      applyTheme(savedTheme, false);
+    } else {
+      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      applyTheme(prefersLight ? 'theme-light-white' : 'default', false);
+    }
+
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('escur_theme')) {
+        applyTheme(e.matches ? 'theme-light-white' : 'default', false);
+      }
+    });
+
+    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
 
     // 2. Гирлянда
     const garlandWrap = document.getElementById('garland-wrap');
