@@ -575,7 +575,6 @@
     document.querySelectorAll('a, button').forEach(item => {
       item.addEventListener('mouseenter', playClickSound);
     });
-  </script>
     // 5. Автоматический статус и игра из Discord (Lanyard API)
     const DISCORD_ID = '988740247158390864';
     const activityEl = document.getElementById('discord-activity');
@@ -590,8 +589,7 @@
 
     async function updateDiscordStatus() {
       try {
-        const res = await fetch(`https://lanyard.rest{DISCORD_ID}`);
-        const json = await res.json();
+        const res = await fetch('https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID);
         if (!json.success) return;
 
         const data = json.data;
