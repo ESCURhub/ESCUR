@@ -6,117 +6,124 @@
   <title>Пользовательское соглашение — ESCUR</title>
   <style>
     :root {
-      --bg-grad: linear-gradient(135deg, #09090b 0%, #141417 100%);
-      --card-bg: rgba(18, 18, 21, 0.82);
+      /* 1. Чистая чёрная (Obsidian) */
+      --bg-grad: linear-gradient(135deg, #070709 0%, #111115 100%);
+      --card-bg: rgba(16, 16, 20, 0.82);
       --card-border: rgba(255, 255, 255, 0.1);
       --text-main: #f4f4f6;
       --text-sub: #a1a1aa;
-      --btn-bg: rgba(255, 255, 255, 0.05);
-      --btn-border: rgba(255, 255, 255, 0.1);
-      --btn-hover: rgba(255, 255, 255, 0.13);
+      --btn-bg: rgba(255, 255, 255, 0.04);
+      --btn-border: rgba(255, 255, 255, 0.08);
+      --btn-hover: rgba(255, 255, 255, 0.12);
+      --shape-fill: rgba(255, 255, 255, 0.03);
+      --shape-stroke: rgba(255, 255, 255, 0.14);
+      --shape-glow: rgba(255, 255, 255, 0.08);
     }
 
-    /* === ТЁМНЫЕ ТЕМЫ === */
-    body.theme-dark-yellow {
-      --bg-grad: linear-gradient(135deg, #171408 0%, #2b240c 100%);
-      --card-bg: rgba(34, 29, 12, 0.82);
-      --card-border: rgba(250, 204, 21, 0.25);
-      --text-main: #fefce8;
-      --text-sub: #fde047;
-      --btn-bg: rgba(250, 204, 21, 0.08);
-      --btn-border: rgba(250, 204, 21, 0.18);
-      --btn-hover: rgba(250, 204, 21, 0.16);
+    /* 2. Холодный графит (Slate Mist) */
+    body.theme-slate {
+      --bg-grad: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+      --card-bg: rgba(22, 27, 34, 0.82);
+      --card-border: rgba(148, 163, 184, 0.22);
+      --text-main: #f1f5f9;
+      --text-sub: #94a3b8;
+      --btn-bg: rgba(148, 163, 184, 0.07);
+      --btn-border: rgba(148, 163, 184, 0.16);
+      --btn-hover: rgba(148, 163, 184, 0.15);
+      --shape-fill: rgba(148, 163, 184, 0.05);
+      --shape-stroke: rgba(148, 163, 184, 0.24);
+      --shape-glow: rgba(148, 163, 184, 0.14);
     }
 
-    body.theme-dark-red {
-      --bg-grad: linear-gradient(135deg, #170b0e 0%, #291218 100%);
-      --card-bg: rgba(34, 15, 20, 0.82);
-      --card-border: rgba(251, 113, 133, 0.25);
-      --text-main: #fff1f2;
-      --text-sub: #fda4af;
-      --btn-bg: rgba(251, 113, 133, 0.08);
-      --btn-border: rgba(251, 113, 133, 0.18);
-      --btn-hover: rgba(251, 113, 133, 0.16);
+    /* 3. Ночной сапфир (Midnight Blue) */
+    body.theme-midnight {
+      --bg-grad: linear-gradient(135deg, #080d18 0%, #0f192d 100%);
+      --card-bg: rgba(14, 23, 41, 0.82);
+      --card-border: rgba(56, 189, 248, 0.22);
+      --text-main: #f0f9ff;
+      --text-sub: #7dd3fc;
+      --btn-bg: rgba(56, 189, 248, 0.07);
+      --btn-border: rgba(56, 189, 248, 0.16);
+      --btn-hover: rgba(56, 189, 248, 0.15);
+      --shape-fill: rgba(56, 189, 248, 0.05);
+      --shape-stroke: rgba(56, 189, 248, 0.26);
+      --shape-glow: rgba(56, 189, 248, 0.16);
     }
 
-    body.theme-dark-purple {
-      --bg-grad: linear-gradient(135deg, #120d1d 0%, #1f1633 100%);
-      --card-bg: rgba(26, 19, 43, 0.82);
-      --card-border: rgba(167, 139, 250, 0.25);
-      --text-main: #f5f3ff;
-      --text-sub: #c4b5fd;
-      --btn-bg: rgba(167, 139, 250, 0.08);
-      --btn-border: rgba(167, 139, 250, 0.18);
-      --btn-hover: rgba(167, 139, 250, 0.16);
-    }
-
-    body.theme-dark-green {
-      --bg-grad: linear-gradient(135deg, #0b1411 0%, #12241e 100%);
-      --card-bg: rgba(16, 30, 25, 0.82);
-      --card-border: rgba(52, 211, 153, 0.25);
+    /* 4. Тёмный изумруд (Radiant Forest) */
+    body.theme-emerald {
+      --bg-grad: linear-gradient(135deg, #07110e 0%, #0d211b 100%);
+      --card-bg: rgba(12, 28, 23, 0.82);
+      --card-border: rgba(52, 211, 153, 0.22);
       --text-main: #ecfdf5;
       --text-sub: #6ee7b7;
-      --btn-bg: rgba(52, 211, 153, 0.08);
-      --btn-border: rgba(52, 211, 153, 0.18);
-      --btn-hover: rgba(52, 211, 153, 0.16);
+      --btn-bg: rgba(52, 211, 153, 0.07);
+      --btn-border: rgba(52, 211, 153, 0.16);
+      --btn-hover: rgba(52, 211, 153, 0.15);
+      --shape-fill: rgba(16, 185, 129, 0.05);
+      --shape-stroke: rgba(52, 211, 153, 0.26);
+      --shape-glow: rgba(16, 185, 129, 0.16);
     }
 
-    /* === СВЕТЛЫЕ ТЕМЫ === */
-    body.theme-light-white {
-      --bg-grad: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-      --card-bg: rgba(255, 255, 255, 0.82);
-      --card-border: rgba(100, 116, 139, 0.22);
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --btn-bg: rgba(15, 23, 42, 0.05);
-      --btn-border: rgba(15, 23, 42, 0.12);
-      --btn-hover: rgba(15, 23, 42, 0.1);
+    /* 5. Тёмный аметист (Aghanim Violet) */
+    body.theme-amethyst {
+      --bg-grad: linear-gradient(135deg, #0e0a18 0%, #19112b 100%);
+      --card-bg: rgba(21, 15, 36, 0.82);
+      --card-border: rgba(167, 139, 250, 0.22);
+      --text-main: #f5f3ff;
+      --text-sub: #c4b5fd;
+      --btn-bg: rgba(167, 139, 250, 0.07);
+      --btn-border: rgba(167, 139, 250, 0.16);
+      --btn-hover: rgba(167, 139, 250, 0.15);
+      --shape-fill: rgba(139, 92, 246, 0.05);
+      --shape-stroke: rgba(167, 139, 250, 0.26);
+      --shape-glow: rgba(139, 92, 246, 0.16);
     }
 
-    body.theme-light-yellow {
-      --bg-grad: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
-      --card-bg: rgba(255, 255, 255, 0.8);
-      --card-border: rgba(202, 138, 4, 0.25);
-      --text-main: #422006;
-      --text-sub: #854d0e;
-      --btn-bg: rgba(202, 138, 4, 0.08);
-      --btn-border: rgba(202, 138, 4, 0.2);
-      --btn-hover: rgba(202, 138, 4, 0.16);
+    /* 6. Тёмный рубин (Dire Crimson) */
+    body.theme-crimson {
+      --bg-grad: linear-gradient(135deg, #13090b 0%, #221014 100%);
+      --card-bg: rgba(28, 13, 17, 0.82);
+      --card-border: rgba(251, 113, 133, 0.22);
+      --text-main: #fff1f2;
+      --text-sub: #fda4af;
+      --btn-bg: rgba(251, 113, 133, 0.07);
+      --btn-border: rgba(251, 113, 133, 0.16);
+      --btn-hover: rgba(251, 113, 133, 0.15);
+      --shape-fill: rgba(244, 63, 94, 0.05);
+      --shape-stroke: rgba(251, 113, 133, 0.26);
+      --shape-glow: rgba(244, 63, 94, 0.16);
     }
 
-    body.theme-light-red {
-      --bg-grad: linear-gradient(135deg, #fff1f2 0%, #fecdd3 100%);
-      --card-bg: rgba(255, 255, 255, 0.8);
-      --card-border: rgba(225, 29, 72, 0.22);
-      --text-main: #4c0519;
-      --text-sub: #9f1239;
-      --btn-bg: rgba(225, 29, 72, 0.08);
-      --btn-border: rgba(225, 29, 72, 0.18);
-      --btn-hover: rgba(225, 29, 72, 0.16);
+    /* 7. Тёплый янтарь (Immortal Amber) */
+    body.theme-amber {
+      --bg-grad: linear-gradient(135deg, #120e07 0%, #21190c 100%);
+      --card-bg: rgba(28, 21, 11, 0.82);
+      --card-border: rgba(251, 191, 36, 0.22);
+      --text-main: #fffbeb;
+      --text-sub: #fcd34d;
+      --btn-bg: rgba(251, 191, 36, 0.07);
+      --btn-border: rgba(251, 191, 36, 0.16);
+      --btn-hover: rgba(251, 191, 36, 0.15);
+      --shape-fill: rgba(245, 158, 11, 0.05);
+      --shape-stroke: rgba(251, 191, 36, 0.26);
+      --shape-glow: rgba(245, 158, 11, 0.16);
     }
 
-    body.theme-light-purple {
-      --bg-grad: linear-gradient(135deg, #f5f3ff 0%, #ddd6fe 100%);
-      --card-bg: rgba(255, 255, 255, 0.8);
-      --card-border: rgba(124, 58, 237, 0.22);
-      --text-main: #2e1065;
-      --text-sub: #5b21b6;
-      --btn-bg: rgba(124, 58, 237, 0.08);
-      --btn-border: rgba(124, 58, 237, 0.18);
-      --btn-hover: rgba(124, 58, 237, 0.16);
+    /* 8. Тёмный мокко (Espresso) */
+    body.theme-mocha {
+      --bg-grad: linear-gradient(135deg, #100c0a 0%, #1d1613 100%);
+      --card-bg: rgba(24, 19, 16, 0.82);
+      --card-border: rgba(214, 180, 156, 0.22);
+      --text-main: #faf6f3;
+      --text-sub: #d6b49c;
+      --btn-bg: rgba(214, 180, 156, 0.07);
+      --btn-border: rgba(214, 180, 156, 0.16);
+      --btn-hover: rgba(214, 180, 156, 0.15);
+      --shape-fill: rgba(214, 180, 156, 0.05);
+      --shape-stroke: rgba(214, 180, 156, 0.24);
+      --shape-glow: rgba(214, 180, 156, 0.14);
     }
-
-    body.theme-light-green {
-      --bg-grad: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 100%);
-      --card-bg: rgba(255, 255, 255, 0.8);
-      --card-border: rgba(5, 150, 105, 0.22);
-      --text-main: #064e3b;
-      --text-sub: #047857;
-      --btn-bg: rgba(5, 150, 105, 0.08);
-      --btn-border: rgba(5, 150, 105, 0.18);
-      --btn-hover: rgba(5, 150, 105, 0.16);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -126,9 +133,61 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 72px 20px 32px;
+      padding: 76px 20px 36px;
       line-height: 1.65;
+      overflow-x: hidden;
       transition: background 0.5s ease, color 0.4s ease;
+    }
+
+    /* Крупные декоративные фигуры по бокам экрана */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* Большой круг справа сверху */
+    .shape-circle {
+      position: absolute;
+      top: -110px;
+      right: -110px;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--shape-glow) 0%, var(--shape-fill) 60%, transparent 100%);
+      border: 1.5px solid var(--shape-stroke);
+      box-shadow: 0 0 80px var(--shape-glow), inset 0 0 50px var(--shape-fill);
+      animation: floatCircle 14s ease-in-out infinite alternate;
+      transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    /* Большой многоугольник слева снизу */
+    .shape-polygon {
+      position: absolute;
+      bottom: -120px;
+      left: -110px;
+      width: 460px;
+      height: 460px;
+      filter: drop-shadow(0 0 45px var(--shape-glow));
+      animation: floatPolygon 18s ease-in-out infinite alternate;
+      transition: filter 0.5s ease;
+    }
+    .shape-polygon polygon {
+      fill: var(--shape-fill);
+      stroke: var(--shape-stroke);
+      stroke-width: 1.5;
+      transition: fill 0.5s ease, stroke 0.5s ease;
+    }
+
+    @keyframes floatCircle {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-18px, 22px) scale(1.04); }
+    }
+    @keyframes floatPolygon {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      100% { transform: translate(20px, -18px) rotate(12deg); }
     }
 
     .screen-dimmer {
@@ -155,10 +214,10 @@
       border: 1px solid var(--card-border);
       border-radius: 99px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
       transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
     }
-    .theme-switcher:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .theme-switcher:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
     .theme-dots-list { display: flex; align-items: center; }
 
     .theme-dot {
@@ -198,16 +257,14 @@
     .theme-switcher:hover .theme-dot:hover { transform: scale(1.18); }
     .theme-switcher:hover .theme-dot.active { transform: scale(1.2); }
 
-    .switcher-divider {
-      width: 0;
+    .switcher-divider.sound-divider {
+      width: 1px;
       height: 16px;
-      margin: 0;
-      opacity: 0;
+      margin: 0 7px;
+      opacity: 1;
       background: var(--btn-border);
-      transition: width 0.3s ease, margin 0.3s ease, opacity 0.25s ease, background 0.4s ease;
+      transition: background 0.4s ease;
     }
-    .theme-switcher:hover .switcher-divider { width: 1px; margin: 0 7px; opacity: 1; }
-    .switcher-divider.sound-divider { width: 1px; margin: 0 7px; opacity: 1; }
 
     .mute-btn {
       width: 24px;
@@ -225,53 +282,24 @@
     .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
     .mute-btn.muted { opacity: 0.5; }
     .container {
+      position: relative;
+      z-index: 10;
       width: 100%;
       max-width: 680px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 22px;
       padding: 36px 32px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
       transition: background 0.4s ease, border-color 0.4s ease;
     }
 
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--text-main);
-      transition: color 0.4s ease;
-    }
-
-    .date {
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 26px;
-      transition: color 0.4s ease;
-    }
-
-    h2 {
-      font-size: 16px;
-      font-weight: 600;
-      margin-top: 22px;
-      margin-bottom: 8px;
-      color: var(--text-main);
-      transition: color 0.4s ease;
-    }
-
-    p, li {
-      font-size: 14px;
-      color: var(--text-sub);
-      margin-bottom: 10px;
-      transition: color 0.4s ease;
-    }
-
-    ul {
-      padding-left: 20px;
-      margin-bottom: 12px;
-    }
-
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; color: var(--text-main); transition: color 0.4s ease; }
+    .date { font-size: 12px; color: var(--text-sub); margin-bottom: 26px; transition: color 0.4s ease; }
+    h2 { font-size: 16px; font-weight: 600; margin-top: 22px; margin-bottom: 8px; color: var(--text-main); transition: color 0.4s ease; }
+    p, li { font-size: 14px; color: var(--text-sub); margin-bottom: 10px; transition: color 0.4s ease; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
     code {
       background: var(--btn-bg);
       border: 1px solid var(--btn-border);
@@ -296,37 +324,37 @@
       font-weight: 500;
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.4s ease;
     }
+    .back-btn:hover { background: var(--btn-hover); border-color: var(--text-sub); transform: translateY(-2px); }
 
-    .back-btn:hover {
-      background: var(--btn-hover);
-      border-color: var(--text-sub);
-      transform: translateY(-2px);
-    }
-
-    @media (max-width: 520px) {
+    @media (max-width: 600px) {
       .container { padding: 26px 20px; }
       h1 { font-size: 20px; }
+      .shape-circle { width: 260px; height: 260px; top: -70px; right: -70px; }
+      .shape-polygon { width: 280px; height: 280px; bottom: -80px; left: -80px; }
     }
   </style>
 </head>
 <body>
   <div class="screen-dimmer"></div>
 
+  <!-- Большой круг справа сверху и многоугольник слева снизу -->
+  <div class="bg-shapes">
+    <div class="shape-circle"></div>
+    <svg class="shape-polygon" viewBox="0 0 400 400">
+      <polygon points="200,20 356,110 356,290 200,380 44,290 44,110" />
+    </svg>
+  </div>
+
   <div class="theme-switcher" id="theme-switcher">
     <div class="theme-dots-list">
-      <button class="theme-dot active" data-theme="default" style="background: #121215;" aria-label="Чёрная"></button>
-      <button class="theme-dot" data-theme="theme-dark-yellow" style="background: #eab308;" aria-label="Тёмно-жёлтая"></button>
-      <button class="theme-dot" data-theme="theme-dark-red" style="background: #e11d48;" aria-label="Тёмно-красная"></button>
-      <button class="theme-dot" data-theme="theme-dark-purple" style="background: #7c3aed;" aria-label="Тёмно-фиолетовая"></button>
-      <button class="theme-dot" data-theme="theme-dark-green" style="background: #059669;" aria-label="Тёмно-зелёная"></button>
-
-      <div class="switcher-divider"></div>
-
-      <button class="theme-dot" data-theme="theme-light-white" style="background: #ffffff;" aria-label="Белая"></button>
-      <button class="theme-dot" data-theme="theme-light-yellow" style="background: #fef08a;" aria-label="Светло-жёлтая"></button>
-      <button class="theme-dot" data-theme="theme-light-red" style="background: #fecdd3;" aria-label="Светло-красная"></button>
-      <button class="theme-dot" data-theme="theme-light-purple" style="background: #ddd6fe;" aria-label="Светло-фиолетовая"></button>
-      <button class="theme-dot" data-theme="theme-light-green" style="background: #a7f3d0;" aria-label="Светло-зелёная"></button>
+      <button class="theme-dot active" data-theme="default" style="background: #09090b;" title="Чёрная (Obsidian)" aria-label="Чёрная"></button>
+      <button class="theme-dot" data-theme="theme-slate" style="background: #64748b;" title="Холодный графит" aria-label="Графит"></button>
+      <button class="theme-dot" data-theme="theme-midnight" style="background: #0284c7;" title="Ночной сапфир" aria-label="Сапфир"></button>
+      <button class="theme-dot" data-theme="theme-emerald" style="background: #059669;" title="Тёмный изумруд" aria-label="Изумруд"></button>
+      <button class="theme-dot" data-theme="theme-amethyst" style="background: #7c3aed;" title="Тёмный аметист" aria-label="Аметист"></button>
+      <button class="theme-dot" data-theme="theme-crimson" style="background: #e11d48;" title="Тёмный рубин" aria-label="Рубин"></button>
+      <button class="theme-dot" data-theme="theme-amber" style="background: #d97706;" title="Тёплый янтарь" aria-label="Янтарь"></button>
+      <button class="theme-dot" data-theme="theme-mocha" style="background: #8c6249;" title="Тёмный мокко" aria-label="Мокко"></button>
     </div>
 
     <div class="switcher-divider sound-divider"></div>
@@ -344,7 +372,6 @@
       </svg>
     </button>
   </div>
-
   <div class="container">
     <h1>Пользовательское соглашение</h1>
     <div class="date">Актуальная редакция от 3 декабря 2026 г.</div>
@@ -369,7 +396,6 @@
   </div>
 
   <script>
-    // 1. Темы, автоопределение темы браузера и затемнение экрана
     const switcher = document.getElementById('theme-switcher');
     const dots = document.querySelectorAll('.theme-dot');
 
@@ -388,19 +414,11 @@
     if (savedTheme) {
       applyTheme(savedTheme, false);
     } else {
-      const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-      applyTheme(prefersLight ? 'theme-light-white' : 'default', false);
+      applyTheme('default', false);
     }
-
-    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
-      if (!localStorage.getItem('escur_theme')) {
-        applyTheme(e.matches ? 'theme-light-white' : 'default', false);
-      }
-    });
 
     dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
 
-    // 2. Звук щелчка при наведении на кнопки и кружочки
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
 
