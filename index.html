@@ -747,18 +747,22 @@
         f.y += f.speedY;
         f.x += f.speedX;
 
-        // Граница сугробов на экране с учётом прокрутки вниз
+      // Падающий снег (опускается глубже в сугробы, но не заходит на блок соглашения)
+      for (const f of flakes) {
+        if (!f.groundOffset) f.groundOffset = Math.random() * 25 + 15;
+        f.y += f.speedY;
+        f.x += f.speedX;
+
         const currentSnowLine = height - f.groundOffset - window.scrollY;
 
         if (f.y > currentSnowLine) {
           f.y = -5;
           f.x = Math.random() * width;
-          f.groundOffset = Math.random() * 35 + 65;
+          f.groundOffset = Math.random() * 25 + 15;
         }
         if (f.x > width) f.x = 0;
         if (f.x < 0) f.x = width;
 
-        // Рисуем снежинку, только если она выше сугробов
         if (f.y <= currentSnowLine) {
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
