@@ -322,53 +322,6 @@
       requestAnimationFrame(animate);
     }
     animate();
-<footer id="custom-footer">
-  <a href="terms.html">Пользовательское соглашение</a>
-</footer>
-
-<style>
-  html, body {
-    overflow-y: auto !important;
-  }
-
-  /* Возвращаем карточку профиля ровно по центру экрана, чтобы не съезжала вниз */
-  .card {
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    transform: translate(-50%, -50%) !important;
-    margin: 0 !important;
-  }
-
-  /* Растягиваем страницу вниз только ради скролла, не двигая карточку */
-  body::after {
-    content: "";
-    display: block;
-    height: 115vh;
-    width: 1px;
-    pointer-events: none;
-  }
-
-  #custom-footer {
-    position: absolute;
-    top: 105vh;
-    left: 0;
-    width: 100%;
-    padding: 25px 0;
-    text-align: center;
-    font-size: 12px;
-    z-index: 9999;
-  }
-
-  #custom-footer a {
-    color: #666;
-    text-decoration: none;
-    border-bottom: 1px dotted #666;
-  }
-
-  #custom-footer a:hover {
-    color: #fff;
-  }
-</style>
+  </script>
 </body>
 </html>
