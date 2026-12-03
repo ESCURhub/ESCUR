@@ -21,7 +21,6 @@
       --footer-bg: #0c0c0f;
       --shot-rgb: 212, 212, 216;
     }
-
     body.theme-slate {
       --bg-grad: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
       --card-bg: rgba(22, 27, 34, 0.82);
@@ -38,6 +37,7 @@
       --footer-bg: #11161d;
       --shot-rgb: 148, 163, 184;
     }
+
     body.theme-midnight {
       --bg-grad: linear-gradient(135deg, #080d18 0%, #0f192d 100%);
       --card-bg: rgba(14, 23, 41, 0.82);
@@ -54,7 +54,6 @@
       --footer-bg: #0b1322;
       --shot-rgb: 56, 189, 248;
     }
-
     body.theme-emerald {
       --bg-grad: linear-gradient(135deg, #07110e 0%, #0d211b 100%);
       --card-bg: rgba(12, 28, 23, 0.82);
@@ -71,6 +70,7 @@
       --footer-bg: #0a1814;
       --shot-rgb: 52, 211, 153;
     }
+
     body.theme-amethyst {
       --bg-grad: linear-gradient(135deg, #0e0a18 0%, #19112b 100%);
       --card-bg: rgba(21, 15, 36, 0.82);
@@ -87,7 +87,6 @@
       --footer-bg: #130d21;
       --shot-rgb: 167, 139, 250;
     }
-
     body.theme-crimson {
       --bg-grad: linear-gradient(135deg, #13090b 0%, #221014 100%);
       --card-bg: rgba(28, 13, 17, 0.82);
@@ -104,6 +103,7 @@
       --footer-bg: #190b0e;
       --shot-rgb: 251, 113, 133;
     }
+
     body.theme-amber {
       --bg-grad: linear-gradient(135deg, #120e07 0%, #21190c 100%);
       --card-bg: rgba(28, 21, 11, 0.82);
@@ -120,7 +120,6 @@
       --footer-bg: #18130a;
       --shot-rgb: 251, 191, 36;
     }
-
     body.theme-mocha {
       --bg-grad: linear-gradient(135deg, #100c0a 0%, #1d1613 100%);
       --card-bg: rgba(24, 19, 16, 0.82);
@@ -137,6 +136,7 @@
       --footer-bg: #15100d;
       --shot-rgb: 214, 180, 156;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
@@ -148,8 +148,6 @@
       user-select: none;
       transition: background 0.5s ease, color 0.4s ease;
     }
-
-    /* Видимость элементов в зависимости от выбранного режима */
     .garland-wrap, .snow-drifts, .winter-decor,
     .summer-leaves, .summer-sun, .ocean-waves, .summer-decor,
     .bg-shapes, .default-waves {
@@ -173,8 +171,6 @@
     body:not(.mode-default) .default-waves {
       opacity: 0; visibility: hidden; pointer-events: none;
     }
-
-    /* Вращающиеся фигуры для обычной темы */
     .bg-shapes {
       position: fixed;
       inset: 0;
@@ -182,52 +178,15 @@
       z-index: 1;
       overflow: hidden;
     }
-    .shape-bottom-left {
-      position: absolute;
-      bottom: -170px;
-      left: -150px;
-      width: 620px;
-      height: 620px;
-      animation: spinSlow 60s linear infinite;
-    }
-    .shape-top-right {
-      position: absolute;
-      top: -150px;
-      right: -130px;
-      width: 580px;
-      height: 580px;
-      animation: spinReverse 70s linear infinite;
-    }
-    .shape-top-left {
-      position: absolute;
-      top: 12%;
-      left: 6%;
-      width: 240px;
-      height: 240px;
-      animation: spinSlow 45s linear infinite;
-    }
-    .shape-bottom-right {
-      position: absolute;
-      bottom: 8%;
-      right: 7%;
-      width: 310px;
-      height: 310px;
-      animation: spinReverse 52s linear infinite;
-    }
-    .shape-mid-left {
-      position: absolute;
-      top: 52%;
-      left: 14%;
-      width: 150px;
-      height: 150px;
-      animation: spinReverse 38s linear infinite;
-    }
-    .bg-shapes path, .bg-shapes circle, .bg-shapes rect {
-      fill: var(--shape-fill);
-      transition: fill 0.5s ease;
-    }
+    .shape-bottom-left { position: absolute; bottom: -170px; left: -150px; width: 620px; height: 620px; animation: spinSlow 60s linear infinite; }
+    .shape-top-right { position: absolute; top: -150px; right: -130px; width: 580px; height: 580px; animation: spinReverse 70s linear infinite; }
+    .shape-top-left { position: absolute; top: 12%; left: 6%; width: 240px; height: 240px; animation: spinSlow 45s linear infinite; }
+    .shape-bottom-right { position: absolute; bottom: 8%; right: 7%; width: 310px; height: 310px; animation: spinReverse 52s linear infinite; }
+    .shape-mid-left { position: absolute; top: 52%; left: 14%; width: 150px; height: 150px; animation: spinReverse 38s linear infinite; }
+    .bg-shapes path, .bg-shapes circle, .bg-shapes rect { fill: var(--shape-fill); transition: fill 0.5s ease; }
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+
     .hero-section {
       position: relative;
       min-height: 100vh;
@@ -236,8 +195,7 @@
       align-items: center;
       padding: 20px 20px 90px;
     }
-
-    .snow-drifts, .ocean-waves {
+    .snow-drifts, .ocean-waves, .default-waves {
       position: absolute;
       bottom: -2px;
       left: 0;
@@ -247,24 +205,22 @@
       z-index: 4;
       overflow: hidden;
     }
-    .snow-drifts svg, .ocean-waves svg { width: 100%; height: 100%; display: block; }
+    .snow-drifts svg, .ocean-waves svg, .default-waves svg { width: 100%; height: 100%; display: block; }
 
-.snow-drifts, .ocean-waves, .default-waves {
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 120px;
-  pointer-events: none;
-  z-index: 4;
-  overflow: hidden;
-}
-.snow-drifts svg, .ocean-waves svg, .default-waves svg { width: 100%; height: 100%; display: block; }
-
-    @keyframes sunPulse {
-      0% { transform: scale(1); opacity: 0.88; }
-      100% { transform: scale(1.08); opacity: 1; }
+    .summer-sun {
+      position: fixed;
+      top: 76px;
+      left: 11%;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, rgba(245, 158, 11, 0) 100%);
+      box-shadow: 0 0 55px rgba(251, 191, 36, 0.55);
+      pointer-events: none;
+      z-index: 1;
+      animation: sunPulse 5s ease-in-out infinite alternate;
     }
+    @keyframes sunPulse { 0% { transform: scale(1); opacity: 0.88; } 100% { transform: scale(1.08); opacity: 1; } }
 
     .summer-leaves {
       position: absolute;
@@ -277,7 +233,6 @@
       overflow: hidden;
     }
     .summer-leaves svg { width: 100%; height: 100%; display: block; }
-    /* Нижний блок соглашения подстраивается под все 3 режима */
     .terms-section {
       position: relative;
       z-index: 6;
@@ -285,8 +240,8 @@
       color: var(--text-main);
       padding: 48px 20px 60px;
       text-align: center;
-      border-top: 1px solid var(--card-border);
-      transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
+      border-top: none;
+      transition: background 0.45s ease, color 0.45s ease;
     }
     .terms-box { max-width: 640px; margin: 0 auto; }
     .terms-box h2 { font-size: 20px; margin-bottom: 14px; color: var(--text-main); }
@@ -304,22 +259,12 @@
     }
     .terms-link:hover { opacity: 0.75; }
 
-    /* Зимний футер (белый сугроб) */
-    body.mode-winter .terms-section {
-      background: rgba(255, 255, 255, 0.94);
-      color: #18181b;
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
-    }
+    body.mode-winter .terms-section { background: rgba(255, 255, 255, 0.94); color: #18181b; }
     body.mode-winter .terms-box h2 { color: #09090b; }
     body.mode-winter .terms-box p { color: #52525b; }
     body.mode-winter .terms-link { color: #2563eb; border-bottom-color: #2563eb; }
 
-    /* Летний футер (океан) */
-    body.mode-summer .terms-section {
-      background: #0284c7;
-      color: #f0f9ff;
-      border-top: none;
-    }
+    body.mode-summer .terms-section { background: #0284c7; color: #f0f9ff; }
     body.mode-summer .terms-box h2 { color: #ffffff; }
     body.mode-summer .terms-box p { color: #e0f2fe; }
     body.mode-summer .terms-link { color: #fef08a; border-bottom-color: #fef08a; }
@@ -354,14 +299,7 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
       transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
     }
-    .time-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-      animation: pulseTime 2s infinite;
-    }
+    .time-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: pulseTime 2s infinite; }
     @keyframes pulseTime { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
     .top-right-controls {
@@ -374,8 +312,6 @@
       align-items: flex-end;
       gap: 8px;
     }
-
-    /* Капсула переключения режимов (Обычная / Летняя / Зимняя) с таким же раскрытием и затемнением */
     .mode-switcher, .theme-switcher {
       display: flex;
       align-items: center;
@@ -388,9 +324,8 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
       transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
     }
-    .mode-switcher:hover, .theme-switcher:hover {
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-    }
+    .mode-switcher:hover, .theme-switcher:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+
     .mode-option {
       width: 0;
       height: 24px;
@@ -420,18 +355,9 @@
       background: var(--btn-hover);
       box-shadow: 0 0 0 1.5px var(--text-main);
     }
-    .mode-switcher:hover .mode-option {
-      width: 26px;
-      margin-right: 6px;
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .mode-switcher:hover .mode-option { width: 26px; margin-right: 6px; opacity: 1; pointer-events: auto; }
     .mode-switcher:hover .mode-option:last-child { margin-right: 0; }
-    .mode-switcher:hover .mode-option:hover {
-      background: var(--btn-hover);
-      transform: scale(1.12);
-    }
-
+    .mode-switcher:hover .mode-option:hover { background: var(--btn-hover); transform: scale(1.12); }
     .theme-dots-list { display: flex; align-items: center; }
 
     .theme-dot {
@@ -451,31 +377,13 @@
                   opacity 0.25s ease, border-width 0.25s ease,
                   transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .theme-dot.active {
-      width: 18px;
-      opacity: 1;
-      border-width: 2px;
-      pointer-events: auto;
-      box-shadow: 0 0 0 2px var(--text-main);
-    }
-    .theme-switcher:hover .theme-dot {
-      width: 18px;
-      margin-right: 7px;
-      opacity: 1;
-      border-width: 2px;
-      pointer-events: auto;
-    }
+    .theme-dot.active { width: 18px; opacity: 1; border-width: 2px; pointer-events: auto; box-shadow: 0 0 0 2px var(--text-main); }
+    .theme-switcher:hover .theme-dot { width: 18px; margin-right: 7px; opacity: 1; border-width: 2px; pointer-events: auto; }
     .theme-switcher:hover .theme-dot:last-child { margin-right: 0; }
     .theme-switcher:hover .theme-dot:hover { transform: scale(1.18); }
     .theme-switcher:hover .theme-dot.active { transform: scale(1.2); }
-    .switcher-divider.sound-divider {
-      width: 1px;
-      height: 16px;
-      margin: 0 7px;
-      opacity: 1;
-      background: var(--btn-border);
-      transition: background 0.4s ease;
-    }
+
+    .switcher-divider.sound-divider { width: 1px; height: 16px; margin: 0 7px; opacity: 1; background: var(--btn-border); transition: background 0.4s ease; }
 
     .mute-btn {
       width: 24px;
@@ -492,7 +400,6 @@
     }
     .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
     .mute-btn.muted { opacity: 0.5; }
-
     #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
     .garland-wrap { position: absolute; top: 0; left: 0; width: 100%; height: 100px; pointer-events: none; z-index: 10; overflow: hidden; }
     #garland-wire { position: absolute; top: 0; left: 0; width: 100%; height: 100px; }
@@ -503,16 +410,9 @@
     .bulb:nth-child(4n+3) { background: #1e90ff; box-shadow: 0 3px 14px #1e90ff; animation-delay: 0.9s; }
     .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 3px 14px #ffa502; animation-delay: 1.35s; }
     @keyframes glow { 0% { opacity: 0.35; filter: brightness(0.8); } 100% { opacity: 1; filter: brightness(1.2); } }
+
     .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 310px; }
-    .card-aura {
-      position: absolute;
-      inset: -35px;
-      background: radial-gradient(circle, var(--aura-color) 0%, transparent 70%);
-      filter: blur(28px);
-      z-index: -1;
-      pointer-events: none;
-      transition: background 0.5s ease;
-    }
+    .card-aura { position: absolute; inset: -35px; background: radial-gradient(circle, var(--aura-color) 0%, transparent 70%); filter: blur(28px); z-index: -1; pointer-events: none; transition: background 0.5s ease; }
 
     .card {
       position: relative;
@@ -591,26 +491,14 @@
 <body>
   <div class="screen-dimmer"></div>
 
-  <!-- 5 вращающихся фигур для обычной темы -->
   <div class="bg-shapes">
-    <svg class="shape-bottom-left" viewBox="0 0 400 400">
-      <circle cx="200" cy="200" r="185" />
-    </svg>
-    <svg class="shape-top-right" viewBox="0 0 400 400">
-      <path d="M200,35 C235,35 255,68 288,82 C321,96 362,92 376,125 C390,158 362,190 362,225 C362,260 392,292 376,324 C360,356 318,350 285,364 C252,378 235,400 200,400 C165,400 148,378 115,364 C82,350 40,356 24,324 C8,292 38,260 38,225 C38,190 10,158 24,125 C38,92 79,96 112,82 C145,68 165,35 200,35 Z" />
-    </svg>
-    <svg class="shape-top-left" viewBox="0 0 200 200">
-      <rect x="25" y="25" width="150" height="150" rx="44" />
-    </svg>
-    <svg class="shape-bottom-right" viewBox="0 0 300 300">
-      <path d="M150,25 C185,25 215,52 245,78 C275,104 285,145 272,182 C259,219 225,248 188,265 C151,282 105,275 72,248 C39,221 20,178 28,138 C36,98 68,65 102,44 C122,32 135,25 150,25 Z" />
-    </svg>
-    <svg class="shape-mid-left" viewBox="0 0 160 160">
-      <path d="M80,12 C98,12 108,32 124,42 C140,52 152,68 148,86 C144,104 128,116 114,128 C100,140 82,150 64,144 C46,138 36,120 24,104 C12,88 10,68 20,52 C30,36 48,26 64,18 C70,15 75,12 80,12 Z" />
-    </svg>
+    <svg class="shape-bottom-left" viewBox="0 0 400 400"><circle cx="200" cy="200" r="185" /></svg>
+    <svg class="shape-top-right" viewBox="0 0 400 400"><path d="M200,35 C235,35 255,68 288,82 C321,96 362,92 376,125 C390,158 362,190 362,225 C362,260 392,292 376,324 C360,356 318,350 285,364 C252,378 235,400 200,400 C165,400 148,378 115,364 C82,350 40,356 24,324 C8,292 38,260 38,225 C38,190 10,158 24,125 C38,92 79,96 112,82 C145,68 165,35 200,35 Z" /></svg>
+    <svg class="shape-top-left" viewBox="0 0 200 200"><rect x="25" y="25" width="150" height="150" rx="44" /></svg>
+    <svg class="shape-bottom-right" viewBox="0 0 300 300"><path d="M150,25 C185,25 215,52 245,78 C275,104 285,145 272,182 C259,219 225,248 188,265 C151,282 105,275 72,248 C39,221 20,178 28,138 C36,98 68,65 102,44 C122,32 135,25 150,25 Z" /></svg>
+    <svg class="shape-mid-left" viewBox="0 0 160 160"><path d="M80,12 C98,12 108,32 124,42 C140,52 152,68 148,86 C144,104 128,116 114,128 C100,140 82,150 64,144 C46,138 36,120 24,104 C12,88 10,68 20,52 C30,36 48,26 64,18 C70,15 75,12 80,12 Z" /></svg>
   </div>
 
-  <!-- Летнее солнце и листья сверху -->
   <div class="summer-sun"></div>
   <div class="summer-leaves">
     <svg viewBox="0 0 1440 115" preserveAspectRatio="none">
@@ -627,7 +515,6 @@
     <span class="time-dot"></span>
     <span id="ekb-time">--:--</span>
   </div>
-
   <div class="top-right-controls">
     <div class="theme-switcher" id="theme-switcher">
       <div class="theme-dots-list">
@@ -663,45 +550,9 @@
       <button class="mode-option" data-mode="mode-winter" title="Зимняя тема" aria-label="Зимняя">❄️</button>
     </div>
   </div>
-  
-    <!-- Раскрывающийся переключатель режимов (Обычная / Летняя / Зимняя) -->
-    <div class="mode-switcher" id="mode-switcher">
-      <button class="mode-option active" data-mode="mode-default" title="Обычная тема" aria-label="Обычная">✨</button>
-      <button class="mode-option" data-mode="mode-summer" title="Летняя тема" aria-label="Летняя">☀️</button>
-      <button class="mode-option" data-mode="mode-winter" title="Зимняя тема" aria-label="Зимняя">❄️</button>
-    </div>
-    
-    <div class="theme-switcher" id="theme-switcher">
-      <div class="theme-dots-list">
-        <button class="theme-dot active" data-theme="default" style="background: #09090b;" title="Чёрная (Obsidian)" aria-label="Чёрная"></button>
-        <button class="theme-dot" data-theme="theme-slate" style="background: #64748b;" title="Холодный графит" aria-label="Графит"></button>
-        <button class="theme-dot" data-theme="theme-midnight" style="background: #0284c7;" title="Ночной сапфир" aria-label="Сапфир"></button>
-        <button class="theme-dot" data-theme="theme-emerald" style="background: #059669;" title="Тёмный изумруд" aria-label="Изумруд"></button>
-        <button class="theme-dot" data-theme="theme-amethyst" style="background: #7c3aed;" title="Тёмный аметист" aria-label="Аметист"></button>
-        <button class="theme-dot" data-theme="theme-crimson" style="background: #e11d48;" title="Тёмный рубин" aria-label="Рубин"></button>
-        <button class="theme-dot" data-theme="theme-amber" style="background: #d97706;" title="Тёплый янтарь" aria-label="Янтарь"></button>
-        <button class="theme-dot" data-theme="theme-mocha" style="background: #8c6249;" title="Тёмный мокко" aria-label="Мокко"></button>
-      </div>
 
-      <div class="switcher-divider sound-divider"></div>
-
-      <button id="mute-btn" class="mute-btn" title="Включить/выключить звук" aria-label="Звук">
-        <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <svg id="sound-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-      </button>
-    </div>
-  </div>
   <div class="garland-wrap" id="garland-wrap"><svg id="garland-wire"></svg></div>
   <canvas id="snow-canvas"></canvas>
-
   <section class="hero-section">
     <div class="card-wrapper">
       <div class="card-aura"></div>
@@ -732,16 +583,11 @@
         </div>
       </div>
     </div>
-    <!-- Зимний декор (Ёлка и Снеговик) -->
     <div class="drift-decor decor-left winter-decor interact-sound" title="С Новым годом!">
       <svg width="110" height="104" viewBox="0 0 110 104" fill="none">
         <defs>
-          <linearGradient id="treeDark" x1="34" y1="10" x2="34" y2="86" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#1e3a34"/><stop offset="100%" stop-color="#0d1b18"/>
-          </linearGradient>
-          <linearGradient id="treeSmall" x1="78" y1="30" x2="78" y2="88" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#172e29"/><stop offset="100%" stop-color="#091412"/>
-          </linearGradient>
+          <linearGradient id="treeDark" x1="34" y1="10" x2="34" y2="86" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1e3a34"/><stop offset="100%" stop-color="#0d1b18"/></linearGradient>
+          <linearGradient id="treeSmall" x1="78" y1="30" x2="78" y2="88" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#172e29"/><stop offset="100%" stop-color="#091412"/></linearGradient>
         </defs>
         <rect x="75" y="84" width="6" height="10" rx="2" fill="#271c19"/>
         <path d="M78 30L62 56H70L57 74H67L54 88H102L89 74H99L86 56H94L78 30Z" fill="url(#treeSmall)" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" stroke-linejoin="round"/>
@@ -771,7 +617,6 @@
       </svg>
     </div>
 
-    <!-- Летний декор (Остров с пальмами и Сёрфер) -->
     <div class="drift-decor decor-left summer-decor interact-sound" title="Тропический остров">
       <svg width="135" height="112" viewBox="0 0 135 112" fill="none">
         <path d="M12,96 C32,76 98,76 122,96 Z" fill="#facc15"/>
@@ -798,7 +643,6 @@
       </svg>
     </div>
 
-    <!-- Зимние сугробы -->
     <div class="snow-drifts">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path d="M0,65 C220,25 380,95 620,55 C860,15 1120,85 1440,45 L1440,120 L0,120 Z" fill="rgba(220, 232, 245, 0.45)"></path>
@@ -807,12 +651,19 @@
       </svg>
     </div>
 
-    <!-- Летние волны -->
     <div class="ocean-waves">
       <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
         <path d="M0,62 Q180,35 360,62 T720,62 T1080,62 T1440,62 L1440,120 L0,120 Z" fill="rgba(56, 189, 248, 0.45)"></path>
         <path d="M0,78 Q240,105 480,78 T960,78 T1440,78 L1440,120 L0,120 Z" fill="rgba(14, 165, 233, 0.75)"></path>
         <path d="M0,92 Q180,72 360,92 T720,92 T1080,92 T1440,92 L1440,120 L0,120 Z" fill="#0284c7"></path>
+      </svg>
+    </div>
+
+    <div class="default-waves">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,65 C220,25 380,95 620,55 C860,15 1120,85 1440,45 L1440,120 L0,120 Z" fill="var(--shape-fill)"></path>
+        <path d="M0,80 C180,45 420,105 720,65 C1020,25 1240,95 1440,60 L1440,120 L0,120 Z" fill="var(--card-border)"></path>
+        <path d="M0,92 C280,115 520,58 840,88 C1100,112 1280,72 1440,85 L1440,120 L0,120 Z" fill="var(--footer-bg)"></path>
       </svg>
     </div>
   </section>
@@ -837,158 +688,132 @@
     [switcher, modeSwitcher].forEach(el => {
       el.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
       el.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
-    });
-
-    function updateBodyClasses() {
-      const isDimmed = document.body.classList.contains('dimmed');
-      document.body.className = '';
-      if (currentTheme !== 'default') document.body.classList.add(currentTheme);
-      document.body.classList.add(currentMode);
-      if (isDimmed) document.body.classList.add('dimmed');
-    }
-
-    function applyMode(modeName, save = true) {
-      currentMode = modeName;
-      updateBodyClasses();
-      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === modeName));
-      if (save) localStorage.setItem('escur_mode', modeName);
-    }
-
-    function applyTheme(themeName, save = true) {
-      currentTheme = themeName;
-      updateBodyClasses();
-      dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
-      if (save) localStorage.setItem('escur_theme', themeName);
-    }
-
-    applyTheme(currentTheme, false);
-    applyMode(currentMode, false);
-
-    modeBtns.forEach(btn => btn.addEventListener('click', () => applyMode(btn.dataset.mode, true)));
-    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
-
-    const garlandWrap = document.getElementById('garland-wrap');
-    const wireSvg = document.getElementById('garland-wire');
-    const sagPattern = new Array(22, 46, 28, 54, 18, 40);
-    const spanPattern = new Array(170, 230, 190, 250, 150, 210);
-
-    function buildGarland() {
-      garlandWrap.querySelectorAll('.bulb').forEach(b => b.remove());
-      const screenW = window.innerWidth;
-      let curX = -10, idx = 0, pathD = '';
-      while (curX < screenW + 20) {
-        const spanW = spanPattern[idx % spanPattern.length];
-        const sagY = sagPattern[idx % sagPattern.length];
-        const endX = curX + spanW, ctrlX = curX + spanW / 2, ctrlY = sagY * 2;
-        if (idx === 0) pathD += `M ${curX} 2 `;
-        pathD += `Q ${ctrlX} ${ctrlY}, ${endX} 2 `;
-        const bulbsInSpan = Math.max(3, Math.floor(spanW / 42));
-        for (let b = 1; b <= bulbsInSpan; b++) {
-          const t = b / (bulbsInSpan + 1);
-          const bx = (1 - t) * (1 - t) * curX + 2 * (1 - t) * t * ctrlX + t * t * endX;
-          const by = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * ctrlY + t * t * 2;
-          const tilt = (0.5 - t) * 22 + (Math.random() - 0.5) * 8;
-          const bulb = document.createElement('div');
-          bulb.className = 'bulb';
-          bulb.style.left = `${bx - 5.5}px`;
-          bulb.style.top = `${by + 4}px`;
-          bulb.style.transform = `rotate(${tilt}deg)`;
-          garlandWrap.appendChild(bulb);
-        }
-        curX = endX; idx++;
-      }
-      wireSvg.setAttribute('viewBox', `0 0 ${screenW} 100`);
-      wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>`;
-    }
-    buildGarland();
-    const canvas = document.getElementById('snow-canvas');
-    const ctx = canvas.getContext('2d');
-    let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
-    let lastScrollY = window.scrollY;
-
-    window.addEventListener('resize', () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-      buildGarland();
-      flakes.forEach(f => f.groundOffset = 0);
-    });
-
-    const flakes = Array.from({ length: 80 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 3 + 1.2,
-      speedY: Math.random() * 1.2 + 0.5,
-      speedX: (Math.random() - 0.5) * 0.6,
-      opacity: Math.random() * 0.6 + 0.3,
-      groundOffset: 0
-    }));
-    const projectiles = [], splashes = [], splats = [];
-
-    function getShotRgb(mode) {
-      if (mode === 'mode-winter') return '255, 255, 255';
-      if (mode === 'mode-summer') return '230, 198, 130';
-      return getComputedStyle(document.body).getPropertyValue('--shot-rgb').trim() || '212, 212, 216';
-    }
-
-    window.addEventListener('pointerdown', (e) => {
-      if (
-        e.target.closest('.social-btn') ||
-        e.target.closest('.top-right-controls') ||
-        e.target.closest('.drift-decor') ||
-        e.target.closest('.time-pill') ||
-        e.target.closest('.terms-section')
-      ) return;
-      const startX = width / 2 + (Math.random() - 0.5) * 200;
-      const startY = height + 20;
-      const targetX = e.clientX;
-      const targetY = e.clientY;
-      const frames = 22;
-      projectiles.push({
-        x: startX, y: startY,
-        vx: (targetX - startX) / frames,
-        vy: (targetY - startY) / frames,
-        targetX, targetY,
-        life: frames, maxLife: frames,
-        rgb: getShotRgb(currentMode)
-      });
-    });
-
-    function createSplash(x, y, rgb) {
-      for (let i = 0; i < 22; i++) {
-        const angle = Math.random() * Math.PI * 2;
-        const speed = Math.random() * 4.5 + 1.5;
-        splashes.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          r: Math.random() * 2.5 + 1,
-          alpha: 1,
-          rgb
-        });
-      }
-
-      const points = [];
-      const steps = 24;
-      const baseR = Math.random() * 4 + 13;
-      for (let i = 0; i < steps; i++) {
-        const a = (i / steps) * Math.PI * 2;
-        const jitter = (Math.random() - 0.35) * 7;
-        points.push({ angle: a, r: baseR + jitter });
-      }
-
-      const crumbs = [];
-      for (let j = 0; j < 10; j++) {
-        const a = Math.random() * Math.PI * 2;
-        const dist = baseR + Math.random() * 12 + 3;
-        crumbs.push({
-          dx: Math.cos(a) * dist,
-          dy: Math.sin(a) * dist,
-          r: Math.random() * 2.2 + 0.8
-        });
-      }
-
-      splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
-    }
+});
+function updateBodyClasses() {
+const isDimmed = document.body.classList.contains('dimmed');
+document.body.className = '';
+if (currentTheme !== 'default') document.body.classList.add(currentTheme);
+document.body.classList.add(currentMode);
+if (isDimmed) document.body.classList.add('dimmed');
+}
+function applyMode(modeName, save = true) {
+currentMode = modeName;
+updateBodyClasses();
+modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === modeName));
+if (save) localStorage.setItem('escur_mode', modeName);
+}
+function applyTheme(themeName, save = true) {
+currentTheme = themeName;
+updateBodyClasses();
+dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
+if (save) localStorage.setItem('escur_theme', themeName);
+}
+applyTheme(currentTheme, false);
+applyMode(currentMode, false);
+modeBtns.forEach(btn => btn.addEventListener('click', () => applyMode(btn.dataset.mode, true)));
+dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
+const garlandWrap = document.getElementById('garland-wrap');
+const wireSvg = document.getElementById('garland-wire');
+const sagPattern = new Array(22, 46, 28, 54, 18, 40);
+const spanPattern = new Array(170, 230, 190, 250, 150, 210);
+function buildGarland() {
+garlandWrap.querySelectorAll('.bulb').forEach(b => b.remove());
+const screenW = window.innerWidth;
+let curX = -10, idx = 0, pathD = '';
+while (curX < screenW + 20) {
+const spanW = spanPattern[idx % spanPattern.length];
+const sagY = sagPattern[idx % sagPattern.length];
+const endX = curX + spanW, ctrlX = curX + spanW / 2, ctrlY = sagY * 2;
+if (idx === 0) pathD += M ${curX} 2 ;
+pathD += Q ${ctrlX} ${ctrlY}, ${endX} 2 ;
+const bulbsInSpan = Math.max(3, Math.floor(spanW / 42));
+for (let b = 1; b <= bulbsInSpan; b++) {
+const t = b / (bulbsInSpan + 1);
+const bx = (1 - t) * (1 - t) * curX + 2 * (1 - t) * t * ctrlX + t * t * endX;
+const by = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * ctrlY + t * t * 2;
+const tilt = (0.5 - t) * 22 + (Math.random() - 0.5) * 8;
+const bulb = document.createElement('div');
+bulb.className = 'bulb';
+bulb.style.left = ${bx - 5.5}px;
+bulb.style.top = ${by + 4}px;
+bulb.style.transform = rotate(${tilt}deg);
+garlandWrap.appendChild(bulb);
+}
+curX = endX; idx++;
+}
+wireSvg.setAttribute('viewBox', 0 0 ${screenW} 100);
+wireSvg.innerHTML = <path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>;
+}
+buildGarland();
+const canvas = document.getElementById('snow-canvas');
+const ctx = canvas.getContext('2d');
+let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
+let lastScrollY = window.scrollY;
+window.addEventListener('resize', () => {
+width = canvas.width = window.innerWidth;
+height = canvas.height = window.innerHeight;
+buildGarland();
+flakes.forEach(f => f.groundOffset = 0);
+});
+const flakes = Array.from({ length: 80 }, () => ({
+x: Math.random() * width,
+y: Math.random() * height,
+r: Math.random() * 3 + 1.2,
+speedY: Math.random() * 1.2 + 0.5,
+speedX: (Math.random() - 0.5) * 0.6,
+opacity: Math.random() * 0.6 + 0.3,
+groundOffset: 0
+}));
+const projectiles = [], splashes = [], splats = [];
+function getShotRgb(mode) {
+if (mode === 'mode-winter') return '255, 255, 255';
+if (mode === 'mode-summer') return '230, 198, 130';
+return getComputedStyle(document.body).getPropertyValue('--shot-rgb').trim() || '212, 212, 216';
+}
+window.addEventListener('pointerdown', (e) => {
+if (
+e.target.closest('.social-btn') ||
+e.target.closest('.top-right-controls') ||
+e.target.closest('.drift-decor') ||
+e.target.closest('.time-pill') ||
+e.target.closest('.terms-section')
+) return;
+const startX = width / 2 + (Math.random() - 0.5) * 200;
+const startY = height + 20;
+const targetX = e.clientX;
+const targetY = e.clientY;
+const frames = 22;
+projectiles.push({
+x: startX, y: startY,
+vx: (targetX - startX) / frames,
+vy: (targetY - startY) / frames,
+targetX, targetY,
+life: frames, maxLife: frames,
+rgb: getShotRgb(currentMode)
+});
+});
+function createSplash(x, y, rgb) {
+for (let i = 0; i < 22; i++) {
+const angle = Math.random() * Math.PI * 2;
+const speed = Math.random() * 4.5 + 1.5;
+splashes.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: Math.random() * 2.5 + 1, alpha: 1, rgb });
+}
+const points = [];
+const steps = 24;
+const baseR = Math.random() * 4 + 13;
+for (let i = 0; i < steps; i++) {
+const a = (i / steps) * Math.PI * 2;
+const jitter = (Math.random() - 0.35) * 7;
+points.push({ angle: a, r: baseR + jitter });
+}
+const crumbs = [];
+for (let j = 0; j < 10; j++) {
+const a = Math.random() * Math.PI * 2;
+const dist = baseR + Math.random() * 12 + 3;
+crumbs.push({ dx: Math.cos(a) * dist, dy: Math.sin(a) * dist, r: Math.random() * 2.2 + 0.8 });
+}
+splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
+}
     function animate() {
       ctx.clearRect(0, 0, width, height);
       const currentScroll = window.scrollY;
@@ -1032,7 +857,6 @@
           f.y += f.speedY - scrollDelta * 0.4;
           f.x += f.speedX;
           const currentSnowLine = height - f.groundOffset - currentScroll;
-
           if (f.y > currentSnowLine || f.y < -currentScroll - 20) {
             f.y = -currentScroll - 5;
             f.x = Math.random() * width;
@@ -1040,10 +864,8 @@
           }
           if (f.x > width) f.x = 0;
           if (f.x < 0) f.x = width;
-
           const distToGround = currentSnowLine - f.y;
           const fadeMultiplier = distToGround < 35 ? Math.max(0, distToGround / 35) : 1;
-
           if (f.y <= currentSnowLine && f.y >= -10 && fadeMultiplier > 0) {
             ctx.beginPath();
             ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
@@ -1059,7 +881,6 @@
         b.y += b.vy;
         b.life--;
         const scale = 0.4 + (b.life / b.maxLife) * 0.8;
-
         ctx.beginPath();
         ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2);
         ctx.fillStyle = `rgb(${b.rgb})`;
@@ -1067,7 +888,6 @@
         ctx.shadowColor = `rgba(${b.rgb}, 0.8)`;
         ctx.fill();
         ctx.shadowBlur = 0;
-
         if (b.life <= 0) {
           createSplash(b.targetX, b.targetY, b.rgb);
           projectiles.splice(i, 1);
@@ -1092,7 +912,6 @@
 
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
-
     const muteBtn = document.getElementById('mute-btn');
     const iconOn = document.getElementById('sound-on-icon');
     const iconOff = document.getElementById('sound-off-icon');
@@ -1121,17 +940,12 @@
       oscillator.stop(audioCtx.currentTime + 0.04);
     }
 
-    document.querySelectorAll('a, button, .interact-sound').forEach(item => {
-      item.addEventListener('mouseenter', playClickSound);
-    });
-    document.querySelectorAll('.interact-sound').forEach(item => {
-      item.addEventListener('click', playClickSound);
-    });
+    document.querySelectorAll('a, button, .interact-sound').forEach(item => item.addEventListener('mouseenter', playClickSound));
+    document.querySelectorAll('.interact-sound').forEach(item => item.addEventListener('click', playClickSound));
 
     const DISCORD_ID = '988740247158390864';
     const activityEl = document.getElementById('discord-activity');
     const statusDotEl = document.getElementById('discord-status');
-
     const statusColors = {
       online: { color: '#22c55e', text: 'В сети' },
       idle: { color: '#eab308', text: 'Не активен' },
@@ -1146,27 +960,17 @@
         statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`;
         statusDotEl.title = statusInfo.text;
       }
-
       const activity = data.activities.find(act => act.type !== 4);
       const customStatus = data.activities.find(act => act.type === 4);
-
-      if (data.discord_status === 'offline') {
-        activityEl.textContent = 'Не в сети';
-      } else if (activity) {
-        activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
-      } else if (data.listening_to_spotify && data.spotify) {
-        activityEl.textContent = `Слушает ${data.spotify.song}`;
-      } else if (customStatus && customStatus.state) {
-        activityEl.textContent = customStatus.state;
-      } else {
-        activityEl.textContent = statusInfo.text;
-      }
+      if (data.discord_status === 'offline') activityEl.textContent = 'Не в сети';
+      else if (activity) activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
+      else if (data.listening_to_spotify && data.spotify) activityEl.textContent = `Слушает ${data.spotify.song}`;
+      else if (customStatus && customStatus.state) activityEl.textContent = customStatus.state;
+      else activityEl.textContent = statusInfo.text;
     }
 
     const cachedDiscord = localStorage.getItem('escur_discord_cache');
-    if (cachedDiscord) {
-      try { renderDiscordData(JSON.parse(cachedDiscord)); } catch (e) {}
-    }
+    if (cachedDiscord) { try { renderDiscordData(JSON.parse(cachedDiscord)); } catch (e) {} }
 
     async function fetchFromProxy(proxyUrl) {
       const res = await fetch(proxyUrl);
@@ -1180,27 +984,19 @@
       const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID;
       const proxy1 = 'https://' + 'corsproxy.io/?' + encodeURIComponent(targetUrl);
       const proxy2 = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl) + '&t=' + Date.now();
-
       try {
         const data = await Promise.any([fetchFromProxy(proxy1), fetchFromProxy(proxy2)]);
         renderDiscordData(data);
         localStorage.setItem('escur_discord_cache', JSON.stringify(data));
-      } catch (err) {
-        console.log('Ошибка загрузки статуса Discord:', err);
-      }
+      } catch (err) {}
     }
-
     updateDiscordStatus();
     setInterval(updateDiscordStatus, 5000);
 
     const timeEl = document.getElementById('ekb-time');
     function updateLocalTime() {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('ru-RU', {
-        timeZone: 'Asia/Yekaterinburg',
-        hour: '2-digit',
-        minute: '2-digit'
-      });
+      const timeStr = now.toLocaleTimeString('ru-RU', { timeZone: 'Asia/Yekaterinburg', hour: '2-digit', minute: '2-digit' });
       if (timeEl) timeEl.textContent = `${timeStr} ЕКБ`;
     }
     updateLocalTime();
