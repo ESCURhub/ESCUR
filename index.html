@@ -17,6 +17,9 @@
       --btn-hover: rgba(255, 255, 255, 0.12);
       --status-border: #101014;
       --aura-color: rgba(255, 255, 255, 0.08);
+      --shape-fill: rgba(255, 255, 255, 0.06);
+      --footer-bg: #0c0c0f;
+      --shot-rgb: 212, 212, 216;
     }
 
     body.theme-slate {
@@ -31,6 +34,9 @@
       --btn-hover: rgba(148, 163, 184, 0.15);
       --status-border: #161b22;
       --aura-color: rgba(148, 163, 184, 0.16);
+      --shape-fill: rgba(148, 163, 184, 0.09);
+      --footer-bg: #11161d;
+      --shot-rgb: 148, 163, 184;
     }
     body.theme-midnight {
       --bg-grad: linear-gradient(135deg, #080d18 0%, #0f192d 100%);
@@ -44,6 +50,9 @@
       --btn-hover: rgba(56, 189, 248, 0.15);
       --status-border: #0e1729;
       --aura-color: rgba(56, 189, 248, 0.18);
+      --shape-fill: rgba(56, 189, 248, 0.1);
+      --footer-bg: #0b1322;
+      --shot-rgb: 56, 189, 248;
     }
 
     body.theme-emerald {
@@ -58,8 +67,10 @@
       --btn-hover: rgba(52, 211, 153, 0.15);
       --status-border: #0c1c17;
       --aura-color: rgba(16, 185, 129, 0.18);
+      --shape-fill: rgba(52, 211, 153, 0.1);
+      --footer-bg: #0a1814;
+      --shot-rgb: 52, 211, 153;
     }
-
     body.theme-amethyst {
       --bg-grad: linear-gradient(135deg, #0e0a18 0%, #19112b 100%);
       --card-bg: rgba(21, 15, 36, 0.82);
@@ -72,7 +83,11 @@
       --btn-hover: rgba(167, 139, 250, 0.15);
       --status-border: #150f24;
       --aura-color: rgba(139, 92, 246, 0.18);
+      --shape-fill: rgba(167, 139, 250, 0.1);
+      --footer-bg: #130d21;
+      --shot-rgb: 167, 139, 250;
     }
+
     body.theme-crimson {
       --bg-grad: linear-gradient(135deg, #13090b 0%, #221014 100%);
       --card-bg: rgba(28, 13, 17, 0.82);
@@ -85,8 +100,10 @@
       --btn-hover: rgba(251, 113, 133, 0.15);
       --status-border: #1c0d11;
       --aura-color: rgba(244, 63, 94, 0.18);
+      --shape-fill: rgba(251, 113, 133, 0.1);
+      --footer-bg: #190b0e;
+      --shot-rgb: 251, 113, 133;
     }
-
     body.theme-amber {
       --bg-grad: linear-gradient(135deg, #120e07 0%, #21190c 100%);
       --card-bg: rgba(28, 21, 11, 0.82);
@@ -99,6 +116,9 @@
       --btn-hover: rgba(251, 191, 36, 0.15);
       --status-border: #1c150b;
       --aura-color: rgba(245, 158, 11, 0.18);
+      --shape-fill: rgba(251, 191, 36, 0.1);
+      --footer-bg: #18130a;
+      --shot-rgb: 251, 191, 36;
     }
 
     body.theme-mocha {
@@ -113,6 +133,9 @@
       --btn-hover: rgba(214, 180, 156, 0.15);
       --status-border: #181310;
       --aura-color: rgba(214, 180, 156, 0.16);
+      --shape-fill: rgba(214, 180, 156, 0.09);
+      --footer-bg: #15100d;
+      --shot-rgb: 214, 180, 156;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -126,35 +149,83 @@
       transition: background 0.5s ease, color 0.4s ease;
     }
 
-    .garland-wrap,
-    .snow-drifts,
-    .winter-decor,
-    .summer-leaves,
-    .summer-sun,
-    .ocean-waves,
-    .summer-decor {
+    /* Видимость элементов в зависимости от выбранного режима */
+    .garland-wrap, .snow-drifts, .winter-decor,
+    .summer-leaves, .summer-sun, .ocean-waves, .summer-decor,
+    .bg-shapes {
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
-    /* Скрываем зимнее в летнем режиме */
-    body:not(.winter-mode) .garland-wrap,
-    body:not(.winter-mode) .snow-drifts,
-    body:not(.winter-mode) .winter-decor {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    body:not(.mode-winter) .garland-wrap,
+    body:not(.mode-winter) .snow-drifts,
+    body:not(.mode-winter) .winter-decor {
+      opacity: 0; visibility: hidden; pointer-events: none;
     }
 
-    /* Скрываем летнее в зимнем режиме */
-    body.winter-mode .summer-leaves,
-    body.winter-mode .summer-sun,
-    body.winter-mode .ocean-waves,
-    body.winter-mode .summer-decor {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
+    body:not(.mode-summer) .summer-leaves,
+    body:not(.mode-summer) .summer-sun,
+    body:not(.mode-summer) .ocean-waves,
+    body:not(.mode-summer) .summer-decor {
+      opacity: 0; visibility: hidden; pointer-events: none;
     }
 
+    body:not(.mode-default) .bg-shapes {
+      opacity: 0; visibility: hidden; pointer-events: none;
+    }
+    /* Вращающиеся фигуры для обычной темы */
+    .bg-shapes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .shape-bottom-left {
+      position: absolute;
+      bottom: -170px;
+      left: -150px;
+      width: 620px;
+      height: 620px;
+      animation: spinSlow 60s linear infinite;
+    }
+    .shape-top-right {
+      position: absolute;
+      top: -150px;
+      right: -130px;
+      width: 580px;
+      height: 580px;
+      animation: spinReverse 70s linear infinite;
+    }
+    .shape-top-left {
+      position: absolute;
+      top: 12%;
+      left: 6%;
+      width: 240px;
+      height: 240px;
+      animation: spinSlow 45s linear infinite;
+    }
+    .shape-bottom-right {
+      position: absolute;
+      bottom: 8%;
+      right: 7%;
+      width: 310px;
+      height: 310px;
+      animation: spinReverse 52s linear infinite;
+    }
+    .shape-mid-left {
+      position: absolute;
+      top: 52%;
+      left: 14%;
+      width: 150px;
+      height: 150px;
+      animation: spinReverse 38s linear infinite;
+    }
+    .bg-shapes path, .bg-shapes circle, .bg-shapes rect {
+      fill: var(--shape-fill);
+      transition: fill 0.5s ease;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
     .hero-section {
       position: relative;
       min-height: 100vh;
@@ -163,6 +234,7 @@
       align-items: center;
       padding: 20px 20px 90px;
     }
+
     .snow-drifts, .ocean-waves {
       position: absolute;
       bottom: -2px;
@@ -176,7 +248,7 @@
     .snow-drifts svg, .ocean-waves svg { width: 100%; height: 100%; display: block; }
 
     .summer-sun {
-      position: absolute;
+      position: fixed;
       top: 76px;
       left: 11%;
       width: 84px;
@@ -204,43 +276,52 @@
       overflow: hidden;
     }
     .summer-leaves svg { width: 100%; height: 100%; display: block; }
-
+    /* Нижний блок соглашения подстраивается под все 3 режима */
     .terms-section {
       position: relative;
       z-index: 6;
-      background: rgba(255, 255, 255, 0.94);
-      color: #18181b;
+      background: var(--footer-bg);
+      color: var(--text-main);
       padding: 48px 20px 60px;
       text-align: center;
-      border-top: 1px solid rgba(0, 0, 0, 0.06);
-      transition: background 0.45s ease, color 0.45s ease;
-    }
-    body:not(.winter-mode) .terms-section {
-      background: #0284c7;
-      color: #f0f9ff;
-      border-top: none;
+      border-top: 1px solid var(--card-border);
+      transition: background 0.45s ease, color 0.45s ease, border-color 0.45s ease;
     }
     .terms-box { max-width: 640px; margin: 0 auto; }
-    .terms-box h2 { font-size: 20px; margin-bottom: 14px; color: #09090b; }
-    body:not(.winter-mode) .terms-box h2 { color: #ffffff; }
-    .terms-box p { font-size: 13px; line-height: 1.65; color: #52525b; margin-bottom: 12px; }
-    body:not(.winter-mode) .terms-box p { color: #e0f2fe; }
+    .terms-box h2 { font-size: 20px; margin-bottom: 14px; color: var(--text-main); }
+    .terms-box p { font-size: 13px; line-height: 1.65; color: var(--text-sub); margin-bottom: 12px; }
     .terms-link {
       display: inline-block;
       margin-top: 8px;
       font-size: 13px;
       font-weight: 600;
-      color: #2563eb;
+      color: var(--text-main);
       text-decoration: none;
-      border-bottom: 1px dashed #2563eb;
+      border-bottom: 1px dashed var(--text-sub);
       padding-bottom: 2px;
       transition: opacity 0.2s ease;
     }
-    body:not(.winter-mode) .terms-link {
-      color: #fef08a;
-      border-bottom-color: #fef08a;
-    }
     .terms-link:hover { opacity: 0.75; }
+
+    /* Зимний футер (белый сугроб) */
+    body.mode-winter .terms-section {
+      background: rgba(255, 255, 255, 0.94);
+      color: #18181b;
+      border-top: 1px solid rgba(0, 0, 0, 0.06);
+    }
+    body.mode-winter .terms-box h2 { color: #09090b; }
+    body.mode-winter .terms-box p { color: #52525b; }
+    body.mode-winter .terms-link { color: #2563eb; border-bottom-color: #2563eb; }
+
+    /* Летний футер (океан) */
+    body.mode-summer .terms-section {
+      background: #0284c7;
+      color: #f0f9ff;
+      border-top: none;
+    }
+    body.mode-summer .terms-box h2 { color: #ffffff; }
+    body.mode-summer .terms-box p { color: #e0f2fe; }
+    body.mode-summer .terms-link { color: #fef08a; border-bottom-color: #fef08a; }
     .screen-dimmer {
       position: fixed;
       inset: 0;
@@ -291,49 +372,9 @@
       align-items: center;
       gap: 8px;
     }
-    .season-switcher {
-      display: flex;
-      align-items: center;
-      height: 40px;
-      padding: 0 11px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 99px;
-      backdrop-filter: blur(12px);
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
-    }
-    .season-switcher.open { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
-    .season-option {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      background: none;
-      border: none;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
-      max-width: 0;
-      opacity: 0;
-      overflow: hidden;
-      padding: 0;
-      white-space: nowrap;
-      transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin 0.32s ease;
-    }
-    .season-option.active {
-      max-width: 24px;
-      opacity: 1;
-    }
-    .season-switcher.open .season-option {
-      max-width: 90px;
-      opacity: 1;
-      margin: 0 5px;
-    }
 
-    .theme-switcher {
+    /* Капсула переключения режимов (Обычная / Летняя / Зимняя) с таким же раскрытием и затемнением */
+    .mode-switcher, .theme-switcher {
       display: flex;
       align-items: center;
       height: 40px;
@@ -342,11 +383,53 @@
       border: 1px solid var(--card-border);
       border-radius: 99px;
       backdrop-filter: blur(12px);
-      cursor: pointer;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
       transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
     }
-    .theme-switcher.open { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
+    .mode-switcher:hover, .theme-switcher:hover {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .mode-option {
+      width: 0;
+      height: 24px;
+      margin-right: 0;
+      opacity: 0;
+      border: none;
+      border-radius: 99px;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      pointer-events: none;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.25s ease,
+                  background 0.2s ease,
+                  transform 0.2s ease;
+    }
+    .mode-option.active {
+      width: 26px;
+      opacity: 1;
+      pointer-events: auto;
+      background: var(--btn-hover);
+      box-shadow: 0 0 0 1.5px var(--text-main);
+    }
+    .mode-switcher:hover .mode-option {
+      width: 26px;
+      margin-right: 6px;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .mode-switcher:hover .mode-option:last-child { margin-right: 0; }
+    .mode-switcher:hover .mode-option:hover {
+      background: var(--btn-hover);
+      transform: scale(1.12);
+    }
+
     .theme-dots-list { display: flex; align-items: center; }
 
     .theme-dot {
@@ -373,16 +456,16 @@
       pointer-events: auto;
       box-shadow: 0 0 0 2px var(--text-main);
     }
-    .theme-switcher.open .theme-dot {
+    .theme-switcher:hover .theme-dot {
       width: 18px;
       margin-right: 7px;
       opacity: 1;
       border-width: 2px;
       pointer-events: auto;
     }
-    .theme-switcher.open .theme-dot:last-child { margin-right: 0; }
-    .theme-switcher.open .theme-dot:hover { transform: scale(1.18); }
-    .theme-switcher.open .theme-dot.active { transform: scale(1.2); }
+    .theme-switcher:hover .theme-dot:last-child { margin-right: 0; }
+    .theme-switcher:hover .theme-dot:hover { transform: scale(1.18); }
+    .theme-switcher:hover .theme-dot.active { transform: scale(1.2); }
     .switcher-divider.sound-divider {
       width: 1px;
       height: 16px;
@@ -403,7 +486,21 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      transition: color 0.4s ease, background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
     }
+    .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
+    .mute-btn.muted { opacity: 0.5; }
+
+    #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+    .garland-wrap { position: absolute; top: 0; left: 0; width: 100%; height: 100px; pointer-events: none; z-index: 10; overflow: hidden; }
+    #garland-wire { position: absolute; top: 0; left: 0; width: 100%; height: 100px; }
+    .bulb { position: absolute; width: 11px; height: 17px; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%; transform-origin: top center; animation: glow 1.7s infinite alternate; }
+    .bulb::before { content: ""; position: absolute; top: -5px; left: 2.5px; width: 6px; height: 6px; background: #23232b; border-radius: 2px; }
+    .bulb:nth-child(4n+1) { background: #ff4757; box-shadow: 0 3px 14px #ff4757; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #2ed573; box-shadow: 0 3px 14px #2ed573; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #1e90ff; box-shadow: 0 3px 14px #1e90ff; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 3px 14px #ffa502; animation-delay: 1.35s; }
+    @keyframes glow { 0% { opacity: 0.35; filter: brightness(0.8); } 100% { opacity: 1; filter: brightness(1.2); } }
     .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 310px; }
     .card-aura {
       position: absolute;
@@ -482,16 +579,37 @@
       .decor-left { left: 4%; transform: scale(0.8); }
       .decor-right { right: 4%; transform: scale(0.8); }
       .time-pill { padding: 6px 11px; font-size: 12px; }
-      .season-switcher { height: 36px; }
-      .theme-switcher { height: 36px; }
+      .mode-switcher, .theme-switcher { height: 36px; }
       .summer-sun { width: 64px; height: 64px; top: 68px; left: 6%; }
+      .shape-bottom-left { width: 300px; height: 300px; bottom: -80px; left: -80px; }
+      .shape-top-right { width: 340px; height: 340px; top: -90px; right: -90px; }
     }
   </style>
 </head>
 <body>
   <div class="screen-dimmer"></div>
-  <div class="summer-sun"></div>
 
+  <!-- 5 вращающихся фигур для обычной темы -->
+  <div class="bg-shapes">
+    <svg class="shape-bottom-left" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="185" />
+    </svg>
+    <svg class="shape-top-right" viewBox="0 0 400 400">
+      <path d="M200,35 C235,35 255,68 288,82 C321,96 362,92 376,125 C390,158 362,190 362,225 C362,260 392,292 376,324 C360,356 318,350 285,364 C252,378 235,400 200,400 C165,400 148,378 115,364 C82,350 40,356 24,324 C8,292 38,260 38,225 C38,190 10,158 24,125 C38,92 79,96 112,82 C145,68 165,35 200,35 Z" />
+    </svg>
+    <svg class="shape-top-left" viewBox="0 0 200 200">
+      <rect x="25" y="25" width="150" height="150" rx="44" />
+    </svg>
+    <svg class="shape-bottom-right" viewBox="0 0 300 300">
+      <path d="M150,25 C185,25 215,52 245,78 C275,104 285,145 272,182 C259,219 225,248 188,265 C151,282 105,275 72,248 C39,221 20,178 28,138 C36,98 68,65 102,44 C122,32 135,25 150,25 Z" />
+    </svg>
+    <svg class="shape-mid-left" viewBox="0 0 160 160">
+      <path d="M80,12 C98,12 108,32 124,42 C140,52 152,68 148,86 C144,104 128,116 114,128 C100,140 82,150 64,144 C46,138 36,120 24,104 C12,88 10,68 20,52 C30,36 48,26 64,18 C70,15 75,12 80,12 Z" />
+    </svg>
+  </div>
+
+  <!-- Летнее солнце и листья сверху -->
+  <div class="summer-sun"></div>
   <div class="summer-leaves">
     <svg viewBox="0 0 1440 115" preserveAspectRatio="none">
       <path d="M0,0 L280,0 C220,38 140,42 75,18 C45,45 15,65 0,85 Z" fill="#15803d" opacity="0.9"/>
@@ -509,10 +627,12 @@
   </div>
 
   <div class="top-right-controls">
-    <button id="season-btn" class="season-btn" title="Переключить летнюю и зимнюю тему" aria-label="Сезонная тема">
-      <span id="season-icon">☀️</span>
-      <span id="season-label">Летняя</span>
-    </button>
+    <!-- Раскрывающийся переключатель режимов (Обычная / Летняя / Зимняя) -->
+    <div class="mode-switcher" id="mode-switcher">
+      <button class="mode-option active" data-mode="mode-default" title="Обычная тема" aria-label="Обычная">✨</button>
+      <button class="mode-option" data-mode="mode-summer" title="Летняя тема" aria-label="Летняя">☀️</button>
+      <button class="mode-option" data-mode="mode-winter" title="Зимняя тема" aria-label="Зимняя">❄️</button>
+    </div>
 
     <div class="theme-switcher" id="theme-switcher">
       <div class="theme-dots-list">
@@ -670,79 +790,45 @@
   </footer>
   <script>
     const switcher = document.getElementById('theme-switcher');
+    const modeSwitcher = document.getElementById('mode-switcher');
     const dots = document.querySelectorAll('.theme-dot');
-    const seasonSwitcher = document.getElementById('season-switcher');
-    const seasonOptions = document.querySelectorAll('.season-option');
+    const modeBtns = document.querySelectorAll('.mode-option');
 
-    let isWinter = localStorage.getItem('escur_winter') === 'true';
+    let currentMode = localStorage.getItem('escur_mode') || 'mode-default';
+    let currentTheme = localStorage.getItem('escur_theme') || 'default';
 
-    function updateDimmer() {
-      const anyOpen = switcher.classList.contains('open') || seasonSwitcher.classList.contains('open');
-      document.body.classList.toggle('dimmed', anyOpen);
-    }
-
-    function updateSeasonUI(save = true) {
-      document.body.classList.toggle('winter-mode', isWinter);
-      seasonOptions.forEach(opt => {
-        const active = (opt.dataset.season === 'winter') === isWinter;
-        opt.classList.toggle('active', active);
-      });
-      if (save) localStorage.setItem('escur_winter', isWinter);
-    }
-
-    seasonSwitcher.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = seasonSwitcher.classList.contains('open');
-      const clickedOption = e.target.closest('.season-option');
-
-      if (isOpen && clickedOption) {
-        isWinter = clickedOption.dataset.season === 'winter';
-        updateSeasonUI(true);
-        seasonSwitcher.classList.remove('open');
-      } else {
-        switcher.classList.remove('open');
-        seasonSwitcher.classList.toggle('open');
-      }
-      updateDimmer();
+    [switcher, modeSwitcher].forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
     });
 
-    switcher.addEventListener('click', (e) => {
-      if (e.target.closest('#mute-btn')) return;
-      e.stopPropagation();
-
-      const isOpen = switcher.classList.contains('open');
-      const clickedDot = e.target.closest('.theme-dot');
-
-      if (isOpen && clickedDot) {
-        applyTheme(clickedDot.dataset.theme, true);
-        switcher.classList.remove('open');
-      } else {
-        seasonSwitcher.classList.remove('open');
-        switcher.classList.toggle('open');
-      }
-      updateDimmer();
-    });
-
-    document.addEventListener('click', () => {
-      switcher.classList.remove('open');
-      seasonSwitcher.classList.remove('open');
-      updateDimmer();
-    });
-
-    function applyTheme(themeName, save = true) {
+    function updateBodyClasses() {
       const isDimmed = document.body.classList.contains('dimmed');
       document.body.className = '';
-      if (themeName !== 'default') document.body.classList.add(themeName);
-      if (isWinter) document.body.classList.add('winter-mode');
+      if (currentTheme !== 'default') document.body.classList.add(currentTheme);
+      document.body.classList.add(currentMode);
       if (isDimmed) document.body.classList.add('dimmed');
+    }
 
+    function applyMode(modeName, save = true) {
+      currentMode = modeName;
+      updateBodyClasses();
+      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === modeName));
+      if (save) localStorage.setItem('escur_mode', modeName);
+    }
+
+    function applyTheme(themeName, save = true) {
+      currentTheme = themeName;
+      updateBodyClasses();
       dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
       if (save) localStorage.setItem('escur_theme', themeName);
     }
 
-    const savedTheme = localStorage.getItem('escur_theme') || 'default';
-    applyTheme(savedTheme, false);
-    updateSeasonUI(false);
+    applyTheme(currentTheme, false);
+    applyMode(currentMode, false);
+
+    modeBtns.forEach(btn => btn.addEventListener('click', () => applyMode(btn.dataset.mode, true)));
+    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
 
     const garlandWrap = document.getElementById('garland-wrap');
     const wireSvg = document.getElementById('garland-wire');
@@ -801,6 +887,12 @@
     }));
     const projectiles = [], splashes = [], splats = [];
 
+    function getShotRgb(mode) {
+      if (mode === 'mode-winter') return '255, 255, 255';
+      if (mode === 'mode-summer') return '230, 198, 130';
+      return getComputedStyle(document.body).getPropertyValue('--shot-rgb').trim() || '212, 212, 216';
+    }
+
     window.addEventListener('pointerdown', (e) => {
       if (
         e.target.closest('.social-btn') ||
@@ -820,12 +912,11 @@
         vy: (targetY - startY) / frames,
         targetX, targetY,
         life: frames, maxLife: frames,
-        winter: isWinter
+        rgb: getShotRgb(currentMode)
       });
     });
 
-    function createSplash(x, y, winterShot) {
-      const rgb = winterShot ? '255, 255, 255' : '230, 198, 130';
+    function createSplash(x, y, rgb) {
       for (let i = 0; i < 22; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 4.5 + 1.5;
@@ -898,7 +989,7 @@
         ctx.restore();
       }
 
-      if (isWinter) {
+      if (currentMode === 'mode-winter') {
         for (const f of flakes) {
           if (!f.groundOffset) f.groundOffset = Math.random() * 25 + 15;
           f.y += f.speedY - scrollDelta * 0.4;
@@ -934,20 +1025,14 @@
 
         ctx.beginPath();
         ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2);
-        if (b.winter) {
-          ctx.fillStyle = '#ffffff';
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = 'rgba(255,255,255,0.8)';
-        } else {
-          ctx.fillStyle = '#e6c682';
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = 'rgba(230,198,130,0.7)';
-        }
+        ctx.fillStyle = `rgb(${b.rgb})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = `rgba(${b.rgb}, 0.8)`;
         ctx.fill();
         ctx.shadowBlur = 0;
 
         if (b.life <= 0) {
-          createSplash(b.targetX, b.targetY, b.winter);
+          createSplash(b.targetX, b.targetY, b.rgb);
           projectiles.splice(i, 1);
         }
       }
@@ -967,6 +1052,7 @@
       requestAnimationFrame(animate);
     }
     animate();
+
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
 
