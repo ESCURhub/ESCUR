@@ -152,7 +152,7 @@
     /* Видимость элементов в зависимости от выбранного режима */
     .garland-wrap, .snow-drifts, .winter-decor,
     .summer-leaves, .summer-sun, .ocean-waves, .summer-decor,
-    .bg-shapes, .default-waves {
+    .bg-shapes {
       transition: opacity 0.45s ease, visibility 0.45s ease;
     }
 
@@ -169,11 +169,9 @@
       opacity: 0; visibility: hidden; pointer-events: none;
     }
 
-    body:not(.mode-default) .bg-shapes,
-    body:not(.mode-default) .default-waves {
+    body:not(.mode-default) .bg-shapes {
       opacity: 0; visibility: hidden; pointer-events: none;
     }
-
     /* Вращающиеся фигуры для обычной темы */
     .bg-shapes {
       position: fixed;
@@ -249,18 +247,19 @@
     }
     .snow-drifts svg, .ocean-waves svg { width: 100%; height: 100%; display: block; }
 
-.snow-drifts, .ocean-waves, .default-waves {
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 120px;
-  pointer-events: none;
-  z-index: 4;
-  overflow: hidden;
-}
-.snow-drifts svg, .ocean-waves svg, .default-waves svg { width: 100%; height: 100%; display: block; }
-
+    .summer-sun {
+      position: fixed;
+      top: 76px;
+      left: 11%;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, rgba(245, 158, 11, 0) 100%);
+      box-shadow: 0 0 55px rgba(251, 191, 36, 0.55);
+      pointer-events: none;
+      z-index: 1;
+      animation: sunPulse 5s ease-in-out infinite alternate;
+    }
     @keyframes sunPulse {
       0% { transform: scale(1); opacity: 0.88; }
       100% { transform: scale(1.08); opacity: 1; }
@@ -370,8 +369,7 @@
       right: 20px;
       z-index: 30;
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
+      align-items: center;
       gap: 8px;
     }
 
@@ -635,7 +633,7 @@
       <button class="mode-option" data-mode="mode-summer" title="Летняя тема" aria-label="Летняя">☀️</button>
       <button class="mode-option" data-mode="mode-winter" title="Зимняя тема" aria-label="Зимняя">❄️</button>
     </div>
-    
+
     <div class="theme-switcher" id="theme-switcher">
       <div class="theme-dots-list">
         <button class="theme-dot active" data-theme="default" style="background: #09090b;" title="Чёрная (Obsidian)" aria-label="Чёрная"></button>
