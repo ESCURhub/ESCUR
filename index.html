@@ -149,6 +149,22 @@
       transition: background 0.5s ease, color 0.4s ease;
     }
 
+    /* Плавное затемнение всего экрана при наведении на палитру */
+    .screen-dimmer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+      transition: opacity 0.35s ease;
+    }
+    body.dimmed .screen-dimmer {
+      opacity: 1;
+    }
+
+    /* Компактная капсула: сначала виден только 1 выбранный кружок */
     .theme-switcher {
       position: fixed;
       top: 20px;
@@ -156,34 +172,89 @@
       z-index: 30;
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 7px;
-      padding: 8px 12px;
+      padding: 7px 10px;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       border-radius: 99px;
       backdrop-filter: blur(12px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-      transition: background 0.4s ease, border-color 0.4s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
+    }
+    .theme-switcher:hover {
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
+    .theme-dots-list {
+      display: flex;
+      align-items: center;
+    }
+
+    /* Скрываем неактивные кружки, пока нет наведения */
     .theme-dot {
-      width: 18px;
+      width: 0;
       height: 18px;
+      margin-right: 0;
+      opacity: 0;
+      border-width: 0;
+      border-style: solid;
+      border-color: rgba(255, 255, 255, 0.7);
       border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.7);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+      pointer-events: none;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.25s ease,
+                  border-width 0.25s ease,
+                  transform 0.2s ease,
+                  box-shadow 0.2s ease;
     }
-    .theme-dot:hover { transform: scale(1.18); }
-    .theme-dot.active { transform: scale(1.22); box-shadow: 0 0 0 2px var(--text-main); }
 
+    /* Активный кружок виден всегда */
+    .theme-dot.active {
+      width: 18px;
+      opacity: 1;
+      border-width: 2px;
+      pointer-events: auto;
+      box-shadow: 0 0 0 2px var(--text-main);
+    }
+
+    /* При наведении на панель выезжают все кружки */
+    .theme-switcher:hover .theme-dot {
+      width: 18px;
+      margin-right: 7px;
+      opacity: 1;
+      border-width: 2px;
+      pointer-events: auto;
+    }
+    .theme-switcher:hover .theme-dot:last-child {
+      margin-right: 0;
+    }
+    .theme-switcher:hover .theme-dot:hover {
+      transform: scale(1.18);
+    }
+    .theme-switcher:hover .theme-dot.active {
+      transform: scale(1.2);
+    }
+
+    /* Разделители между тёмными и светлыми темами тоже плавно выезжают */
     .switcher-divider {
-      width: 1px;
+      width: 0;
       height: 16px;
+      margin: 0;
+      opacity: 0;
       background: var(--btn-border);
-      margin: 0 2px;
-      transition: background 0.4s ease;
+      transition: width 0.3s ease, margin 0.3s ease, opacity 0.25s ease, background 0.4s ease;
+    }
+    .theme-switcher:hover .switcher-divider {
+      width: 1px;
+      margin: 0 7px;
+      opacity: 1;
+    }
+    .switcher-divider.sound-divider {
+      width: 1px;
+      margin: 0 7px;
+      opacity: 1;
     }
 
     .mute-btn {
@@ -258,22 +329,26 @@
   </style>
 </head>
 <body>
-  <div class="theme-switcher" title="Сменить тему">
-    <button class="theme-dot active" data-theme="default" style="background: #14141c;" aria-label="Тёмная"></button>
-    <button class="theme-dot" data-theme="theme-dark-emerald" style="background: #10b981;" aria-label="Изумрудная ночь"></button>
-    <button class="theme-dot" data-theme="theme-dark-amethyst" style="background: #8b5cf6;" aria-label="Аметистовая ночь"></button>
-    <button class="theme-dot" data-theme="theme-dark-crimson" style="background: #f43f5e;" aria-label="Малиновая ночь"></button>
-    <button class="theme-dot" data-theme="theme-dark-amber" style="background: #f59e0b;" aria-label="Золотая ночь"></button>
+  <div class="screen-dimmer"></div>
 
-    <div class="switcher-divider"></div>
+  <div class="theme-switcher" id="theme-switcher" title="Сменить тему">
+    <div class="theme-dots-list">
+      <button class="theme-dot active" data-theme="default" style="background: #14141c;" aria-label="Тёмная"></button>
+      <button class="theme-dot" data-theme="theme-dark-amber" style="background: #f59e0b;" aria-label="Золотая ночь"></button>
+      <button class="theme-dot" data-theme="theme-dark-crimson" style="background: #f43f5e;" aria-label="Малиновая ночь"></button>
+      <button class="theme-dot" data-theme="theme-dark-amethyst" style="background: #8b5cf6;" aria-label="Аметистовая ночь"></button>
+      <button class="theme-dot" data-theme="theme-dark-emerald" style="background: #10b981;" aria-label="Изумрудная ночь"></button>
 
-    <button class="theme-dot" data-theme="theme-lavender" style="background: #d4c6f5;" aria-label="Лаванда"></button>
-    <button class="theme-dot" data-theme="theme-mint" style="background: #c4ebe0;" aria-label="Мята"></button>
-    <button class="theme-dot" data-theme="theme-peach" style="background: #f7d3c4;" aria-label="Персик"></button>
-    <button class="theme-dot" data-theme="theme-sky" style="background: #c6e2f8;" aria-label="Небо"></button>
-    <button class="theme-dot" data-theme="theme-sakura" style="background: #fbcfe8;" aria-label="Сакура"></button>
+      <div class="switcher-divider"></div>
+
+      <button class="theme-dot" data-theme="theme-peach" style="background: #f7d3c4;" aria-label="Персик"></button>
+      <button class="theme-dot" data-theme="theme-sakura" style="background: #fbcfe8;" aria-label="Сакура"></button>
+      <button class="theme-dot" data-theme="theme-lavender" style="background: #d4c6f5;" aria-label="Лаванда"></button>
+      <button class="theme-dot" data-theme="theme-sky" style="background: #c6e2f8;" aria-label="Небо"></button>
+      <button class="theme-dot" data-theme="theme-mint" style="background: #c4ebe0;" aria-label="Мята"></button>
+    </div>
     
-    <div class="switcher-divider"></div>
+    <div class="switcher-divider sound-divider"></div>
     
     <button id="mute-btn" class="mute-btn" title="Включить/выключить звук" aria-label="Звук">
       <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -319,9 +394,17 @@
     </div>
   </div>
   <script>
+    // 1. Темы и затемнение экрана при наведении на палитру
+    const switcher = document.getElementById('theme-switcher');
     const dots = document.querySelectorAll('.theme-dot');
+
+    switcher.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
+    switcher.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
+
     function applyTheme(themeName) {
+      const isDimmed = document.body.classList.contains('dimmed');
       document.body.className = themeName === 'default' ? '' : themeName;
+      if (isDimmed) document.body.classList.add('dimmed');
       dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
       localStorage.setItem('escur_theme', themeName);
     }
@@ -329,6 +412,7 @@
     if (savedTheme) applyTheme(savedTheme);
     dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme)));
 
+    // 2. Гирлянда
     const garlandWrap = document.getElementById('garland-wrap');
     const wireSvg = document.getElementById('garland-wire');
     const sagPattern = new Array(22, 46, 28, 54, 18, 40);
@@ -364,6 +448,7 @@
     }
     buildGarland();
 
+    // 3. Снег, снежки и тающие следы
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
@@ -434,6 +519,7 @@
     }
     animate();
 
+    // 4. Звук щелчка при наведении и кнопка отключения звука
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
 
