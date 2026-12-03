@@ -171,13 +171,7 @@
     body:not(.mode-default) .default-waves {
       opacity: 0; visibility: hidden; pointer-events: none;
     }
-    .bg-shapes {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
+    .bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
     .shape-bottom-left { position: absolute; bottom: -170px; left: -150px; width: 620px; height: 620px; animation: spinSlow 60s linear infinite; }
     .shape-top-right { position: absolute; top: -150px; right: -130px; width: 580px; height: 580px; animation: spinReverse 70s linear infinite; }
     .shape-top-left { position: absolute; top: 12%; left: 6%; width: 240px; height: 240px; animation: spinSlow 45s linear infinite; }
@@ -187,75 +181,32 @@
     @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
 
-    .hero-section {
-      position: relative;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px 20px 90px;
-    }
+    .hero-section { position: relative; min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px 20px 90px; }
     .snow-drifts, .ocean-waves, .default-waves {
-      position: absolute;
-      bottom: -2px;
-      left: 0;
-      width: 100%;
-      height: 120px;
-      pointer-events: none;
-      z-index: 4;
-      overflow: hidden;
+      position: absolute; bottom: -2px; left: 0; width: 100%; height: 120px; pointer-events: none; z-index: 4; overflow: hidden;
     }
     .snow-drifts svg, .ocean-waves svg, .default-waves svg { width: 100%; height: 100%; display: block; }
 
     .summer-sun {
-      position: fixed;
-      top: 76px;
-      left: 11%;
-      width: 84px;
-      height: 84px;
-      border-radius: 50%;
+      position: fixed; top: 76px; left: 11%; width: 84px; height: 84px; border-radius: 50%;
       background: radial-gradient(circle, #fef08a 0%, #f59e0b 65%, rgba(245, 158, 11, 0) 100%);
-      box-shadow: 0 0 55px rgba(251, 191, 36, 0.55);
-      pointer-events: none;
-      z-index: 1;
+      box-shadow: 0 0 55px rgba(251, 191, 36, 0.55); pointer-events: none; z-index: 1;
       animation: sunPulse 5s ease-in-out infinite alternate;
     }
     @keyframes sunPulse { 0% { transform: scale(1); opacity: 0.88; } 100% { transform: scale(1.08); opacity: 1; } }
 
-    .summer-leaves {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 115px;
-      pointer-events: none;
-      z-index: 10;
-      overflow: hidden;
-    }
+    .summer-leaves { position: absolute; top: 0; left: 0; width: 100%; height: 115px; pointer-events: none; z-index: 10; overflow: hidden; }
     .summer-leaves svg { width: 100%; height: 100%; display: block; }
     .terms-section {
-      position: relative;
-      z-index: 6;
-      background: var(--footer-bg);
-      color: var(--text-main);
-      padding: 48px 20px 60px;
-      text-align: center;
-      border-top: none;
-      transition: background 0.45s ease, color 0.45s ease;
+      position: relative; z-index: 6; background: var(--footer-bg); color: var(--text-main);
+      padding: 48px 20px 60px; text-align: center; border-top: none; transition: background 0.45s ease, color 0.45s ease;
     }
     .terms-box { max-width: 640px; margin: 0 auto; }
     .terms-box h2 { font-size: 20px; margin-bottom: 14px; color: var(--text-main); }
     .terms-box p { font-size: 13px; line-height: 1.65; color: var(--text-sub); margin-bottom: 12px; }
     .terms-link {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      text-decoration: none;
-      border-bottom: 1px dashed var(--text-sub);
-      padding-bottom: 2px;
-      transition: opacity 0.2s ease;
+      display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--text-main);
+      text-decoration: none; border-bottom: 1px dashed var(--text-sub); padding-bottom: 2px; transition: opacity 0.2s ease;
     }
     .terms-link:hover { opacity: 0.75; }
 
@@ -269,113 +220,49 @@
     body.mode-summer .terms-box p { color: #e0f2fe; }
     body.mode-summer .terms-link { color: #fef08a; border-bottom-color: #fef08a; }
     .screen-dimmer {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(4px);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 25;
-      transition: opacity 0.35s ease;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; z-index: 25; transition: opacity 0.35s ease;
     }
     body.dimmed .screen-dimmer { opacity: 1; }
 
     .time-pill {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 99px;
-      backdrop-filter: blur(12px);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-main);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
-      transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+      position: fixed; top: 20px; left: 20px; z-index: 30; display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
+      backdrop-filter: blur(12px); font-size: 13px; font-weight: 500; color: var(--text-main);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); transition: background 0.4s ease, border-color 0.4s ease, color 0.4s ease;
     }
     .time-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: pulseTime 2s infinite; }
     @keyframes pulseTime { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
     .top-right-controls {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 30;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 8px;
+      position: fixed; top: 20px; right: 20px; z-index: 30;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
     }
     .mode-switcher, .theme-switcher {
-      display: flex;
-      align-items: center;
-      height: 40px;
-      padding: 7px 10px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 99px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+      display: flex; align-items: center; height: 40px; padding: 7px 10px;
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
+      backdrop-filter: blur(12px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
       transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
     }
     .mode-switcher:hover, .theme-switcher:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
 
     .mode-option {
-      width: 0;
-      height: 24px;
-      margin-right: 0;
-      opacity: 0;
-      border: none;
-      border-radius: 99px;
-      background: transparent;
-      color: var(--text-main);
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-      pointer-events: none;
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.25s ease,
-                  background 0.2s ease,
-                  transform 0.2s ease;
+      width: 0; height: 24px; margin-right: 0; opacity: 0; border: none; border-radius: 99px;
+      background: transparent; color: var(--text-main); font-size: 14px;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; pointer-events: none;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
     }
-    .mode-option.active {
-      width: 26px;
-      opacity: 1;
-      pointer-events: auto;
-      background: var(--btn-hover);
-      box-shadow: 0 0 0 1.5px var(--text-main);
-    }
+    .mode-option.active { width: 26px; opacity: 1; pointer-events: auto; background: var(--btn-hover); box-shadow: 0 0 0 1.5px var(--text-main); }
     .mode-switcher:hover .mode-option { width: 26px; margin-right: 6px; opacity: 1; pointer-events: auto; }
     .mode-switcher:hover .mode-option:last-child { margin-right: 0; }
     .mode-switcher:hover .mode-option:hover { background: var(--btn-hover); transform: scale(1.12); }
     .theme-dots-list { display: flex; align-items: center; }
-
     .theme-dot {
-      width: 0;
-      height: 18px;
-      margin-right: 0;
-      opacity: 0;
-      border-width: 0;
-      border-style: solid;
-      border-color: rgba(255, 255, 255, 0.7);
-      border-radius: 50%;
-      cursor: pointer;
-      overflow: hidden;
-      pointer-events: none;
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.25s ease, border-width 0.25s ease,
-                  transform 0.2s ease, box-shadow 0.2s ease;
+      width: 0; height: 18px; margin-right: 0; opacity: 0; border-width: 0; border-style: solid;
+      border-color: rgba(255, 255, 255, 0.7); border-radius: 50%; cursor: pointer; overflow: hidden; pointer-events: none;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.25s ease, border-width 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
     .theme-dot.active { width: 18px; opacity: 1; border-width: 2px; pointer-events: auto; box-shadow: 0 0 0 2px var(--text-main); }
     .theme-switcher:hover .theme-dot { width: 18px; margin-right: 7px; opacity: 1; border-width: 2px; pointer-events: auto; }
@@ -386,16 +273,8 @@
     .switcher-divider.sound-divider { width: 1px; height: 16px; margin: 0 7px; opacity: 1; background: var(--btn-border); transition: background 0.4s ease; }
 
     .mute-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 24px; height: 24px; border-radius: 50%; border: none; background: transparent; color: var(--text-main);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
       transition: color 0.4s ease, background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
     }
     .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
@@ -410,54 +289,28 @@
     .bulb:nth-child(4n+3) { background: #1e90ff; box-shadow: 0 3px 14px #1e90ff; animation-delay: 0.9s; }
     .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 3px 14px #ffa502; animation-delay: 1.35s; }
     @keyframes glow { 0% { opacity: 0.35; filter: brightness(0.8); } 100% { opacity: 1; filter: brightness(1.2); } }
-
     .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 310px; }
     .card-aura { position: absolute; inset: -35px; background: radial-gradient(circle, var(--aura-color) 0%, transparent 70%); filter: blur(28px); z-index: -1; pointer-events: none; transition: background 0.5s ease; }
 
     .card {
-      position: relative;
-      width: 100%;
-      text-align: center;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 36px 24px 28px;
-      backdrop-filter: blur(14px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-      transition: background 0.4s ease, border-color 0.4s ease;
+      position: relative; width: 100%; text-align: center; background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 20px; padding: 36px 24px 28px; backdrop-filter: blur(14px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2); transition: background 0.4s ease, border-color 0.4s ease;
     }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
     .avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      overflow: hidden;
-      background: var(--avatar-bg);
-      border: 2px solid var(--card-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      font-weight: bold;
-      color: var(--text-main);
-      transition: background 0.4s ease, border-color 0.4s ease;
+      width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--avatar-bg);
+      border: 2px solid var(--card-border); display: flex; align-items: center; justify-content: center;
+      font-size: 36px; font-weight: bold; color: var(--text-main); transition: background 0.4s ease, border-color 0.4s ease;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .status {
-      position: absolute;
-      bottom: 4px;
-      right: 4px;
-      width: 18px;
-      height: 18px;
-      background-color: #71717a;
-      border: 3px solid var(--status-border);
-      border-radius: 50%;
-      box-shadow: 0 0 8px rgba(113, 113, 122, 0.5);
+      position: absolute; bottom: 4px; right: 4px; width: 18px; height: 18px; background-color: #71717a;
+      border: 3px solid var(--status-border); border-radius: 50%; box-shadow: 0 0 8px rgba(113, 113, 122, 0.5);
       transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
     }
     h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
     p { font-size: 13px; color: var(--text-sub); margin-bottom: 24px; transition: color 0.4s ease; }
-
     .socials { display: flex; justify-content: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--btn-border); }
     .social-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--btn-bg); border: 1px solid var(--btn-border); text-decoration: none; transition: all 0.2s ease; }
     .social-btn:hover { transform: translateY(-3px); background: var(--btn-hover); }
@@ -467,10 +320,7 @@
     .discord { color: #5865F2; } .discord:hover { border-color: #5865F2; box-shadow: 0 4px 15px rgba(88, 101, 242, 0.25); }
 
     .drift-decor {
-      position: absolute;
-      bottom: 22px;
-      z-index: 5;
-      cursor: pointer;
+      position: absolute; bottom: 22px; z-index: 5; cursor: pointer;
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease, visibility 0.45s ease;
     }
     .drift-decor:hover { transform: translateY(-6px) scale(1.06); }
@@ -616,7 +466,6 @@
         <path d="M38 42L41 51" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
     </div>
-
     <div class="drift-decor decor-left summer-decor interact-sound" title="Тропический остров">
       <svg width="135" height="112" viewBox="0 0 135 112" fill="none">
         <path d="M12,96 C32,76 98,76 122,96 Z" fill="#facc15"/>
@@ -688,223 +537,172 @@
     [switcher, modeSwitcher].forEach(el => {
       el.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
       el.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
-});
-function updateBodyClasses() {
-const isDimmed = document.body.classList.contains('dimmed');
-document.body.className = '';
-if (currentTheme !== 'default') document.body.classList.add(currentTheme);
-document.body.classList.add(currentMode);
-if (isDimmed) document.body.classList.add('dimmed');
-}
-function applyMode(modeName, save = true) {
-currentMode = modeName;
-updateBodyClasses();
-modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === modeName));
-if (save) localStorage.setItem('escur_mode', modeName);
-}
-function applyTheme(themeName, save = true) {
-currentTheme = themeName;
-updateBodyClasses();
-dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
-if (save) localStorage.setItem('escur_theme', themeName);
-}
-applyTheme(currentTheme, false);
-applyMode(currentMode, false);
-modeBtns.forEach(btn => btn.addEventListener('click', () => applyMode(btn.dataset.mode, true)));
-dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
-const garlandWrap = document.getElementById('garland-wrap');
-const wireSvg = document.getElementById('garland-wire');
-const sagPattern = new Array(22, 46, 28, 54, 18, 40);
-const spanPattern = new Array(170, 230, 190, 250, 150, 210);
-function buildGarland() {
-garlandWrap.querySelectorAll('.bulb').forEach(b => b.remove());
-const screenW = window.innerWidth;
-let curX = -10, idx = 0, pathD = '';
-while (curX < screenW + 20) {
-const spanW = spanPattern[idx % spanPattern.length];
-const sagY = sagPattern[idx % sagPattern.length];
-const endX = curX + spanW, ctrlX = curX + spanW / 2, ctrlY = sagY * 2;
-if (idx === 0) pathD += M ${curX} 2 ;
-pathD += Q ${ctrlX} ${ctrlY}, ${endX} 2 ;
-const bulbsInSpan = Math.max(3, Math.floor(spanW / 42));
-for (let b = 1; b <= bulbsInSpan; b++) {
-const t = b / (bulbsInSpan + 1);
-const bx = (1 - t) * (1 - t) * curX + 2 * (1 - t) * t * ctrlX + t * t * endX;
-const by = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * ctrlY + t * t * 2;
-const tilt = (0.5 - t) * 22 + (Math.random() - 0.5) * 8;
-const bulb = document.createElement('div');
-bulb.className = 'bulb';
-bulb.style.left = ${bx - 5.5}px;
-bulb.style.top = ${by + 4}px;
-bulb.style.transform = rotate(${tilt}deg);
-garlandWrap.appendChild(bulb);
-}
-curX = endX; idx++;
-}
-wireSvg.setAttribute('viewBox', 0 0 ${screenW} 100);
-wireSvg.innerHTML = <path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>;
-}
-buildGarland();
-const canvas = document.getElementById('snow-canvas');
-const ctx = canvas.getContext('2d');
-let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
-let lastScrollY = window.scrollY;
-window.addEventListener('resize', () => {
-width = canvas.width = window.innerWidth;
-height = canvas.height = window.innerHeight;
-buildGarland();
-flakes.forEach(f => f.groundOffset = 0);
-});
-const flakes = Array.from({ length: 80 }, () => ({
-x: Math.random() * width,
-y: Math.random() * height,
-r: Math.random() * 3 + 1.2,
-speedY: Math.random() * 1.2 + 0.5,
-speedX: (Math.random() - 0.5) * 0.6,
-opacity: Math.random() * 0.6 + 0.3,
-groundOffset: 0
-}));
-const projectiles = [], splashes = [], splats = [];
-function getShotRgb(mode) {
-if (mode === 'mode-winter') return '255, 255, 255';
-if (mode === 'mode-summer') return '230, 198, 130';
-return getComputedStyle(document.body).getPropertyValue('--shot-rgb').trim() || '212, 212, 216';
-}
-window.addEventListener('pointerdown', (e) => {
-if (
-e.target.closest('.social-btn') ||
-e.target.closest('.top-right-controls') ||
-e.target.closest('.drift-decor') ||
-e.target.closest('.time-pill') ||
-e.target.closest('.terms-section')
-) return;
-const startX = width / 2 + (Math.random() - 0.5) * 200;
-const startY = height + 20;
-const targetX = e.clientX;
-const targetY = e.clientY;
-const frames = 22;
-projectiles.push({
-x: startX, y: startY,
-vx: (targetX - startX) / frames,
-vy: (targetY - startY) / frames,
-targetX, targetY,
-life: frames, maxLife: frames,
-rgb: getShotRgb(currentMode)
-});
-});
-function createSplash(x, y, rgb) {
-for (let i = 0; i < 22; i++) {
-const angle = Math.random() * Math.PI * 2;
-const speed = Math.random() * 4.5 + 1.5;
-splashes.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: Math.random() * 2.5 + 1, alpha: 1, rgb });
-}
-const points = [];
-const steps = 24;
-const baseR = Math.random() * 4 + 13;
-for (let i = 0; i < steps; i++) {
-const a = (i / steps) * Math.PI * 2;
-const jitter = (Math.random() - 0.35) * 7;
-points.push({ angle: a, r: baseR + jitter });
-}
-const crumbs = [];
-for (let j = 0; j < 10; j++) {
-const a = Math.random() * Math.PI * 2;
-const dist = baseR + Math.random() * 12 + 3;
-crumbs.push({ dx: Math.cos(a) * dist, dy: Math.sin(a) * dist, r: Math.random() * 2.2 + 0.8 });
-}
-splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
-}
+    });
+
+    function updateBodyClasses() {
+      const isDimmed = document.body.classList.contains('dimmed');
+      document.body.className = '';
+      if (currentTheme !== 'default') document.body.classList.add(currentTheme);
+      document.body.classList.add(currentMode);
+      if (isDimmed) document.body.classList.add('dimmed');
+    }
+
+    function applyMode(modeName, save = true) {
+      currentMode = modeName;
+      updateBodyClasses();
+      modeBtns.forEach(b => b.classList.toggle('active', b.dataset.mode === modeName));
+      if (save) localStorage.setItem('escur_mode', modeName);
+    }
+
+    function applyTheme(themeName, save = true) {
+      currentTheme = themeName;
+      updateBodyClasses();
+      dots.forEach(d => d.classList.toggle('active', d.dataset.theme === themeName));
+      if (save) localStorage.setItem('escur_theme', themeName);
+    }
+
+    applyTheme(currentTheme, false);
+    applyMode(currentMode, false);
+
+    modeBtns.forEach(btn => btn.addEventListener('click', () => applyMode(btn.dataset.mode, true)));
+    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
+    const garlandWrap = document.getElementById('garland-wrap');
+    const wireSvg = document.getElementById('garland-wire');
+    const sagPattern = new Array(22, 46, 28, 54, 18, 40);
+    const spanPattern = new Array(170, 230, 190, 250, 150, 210);
+
+    function buildGarland() {
+      garlandWrap.querySelectorAll('.bulb').forEach(b => b.remove());
+      const screenW = window.innerWidth;
+      let curX = -10, idx = 0, pathD = '';
+      while (curX < screenW + 20) {
+        const spanW = spanPattern[idx % spanPattern.length];
+        const sagY = sagPattern[idx % sagPattern.length];
+        const endX = curX + spanW, ctrlX = curX + spanW / 2, ctrlY = sagY * 2;
+        if (idx === 0) pathD += `M ${curX} 2 `;
+        pathD += `Q ${ctrlX} ${ctrlY}, ${endX} 2 `;
+        const bulbsInSpan = Math.max(3, Math.floor(spanW / 42));
+        for (let b = 1; b <= bulbsInSpan; b++) {
+          const t = b / (bulbsInSpan + 1);
+          const bx = (1 - t) * (1 - t) * curX + 2 * (1 - t) * t * ctrlX + t * t * endX;
+          const by = (1 - t) * (1 - t) * 2 + 2 * (1 - t) * t * ctrlY + t * t * 2;
+          const tilt = (0.5 - t) * 22 + (Math.random() - 0.5) * 8;
+          const bulb = document.createElement('div');
+          bulb.className = 'bulb';
+          bulb.style.left = `${bx - 5.5}px`;
+          bulb.style.top = `${by + 4}px`;
+          bulb.style.transform = `rotate(${tilt}deg)`;
+          garlandWrap.appendChild(bulb);
+        }
+        curX = endX; idx++;
+      }
+      wireSvg.setAttribute('viewBox', `0 0 ${screenW} 100`);
+      wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>`;
+    }
+    buildGarland();
+
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      buildGarland();
+      flakes.forEach(f => f.groundOffset = 0);
+    });
+
+    const flakes = Array.from({ length: 80 }, () => ({
+      x: Math.random() * width, y: Math.random() * height, r: Math.random() * 3 + 1.2,
+      speedY: Math.random() * 1.2 + 0.5, speedX: (Math.random() - 0.5) * 0.6,
+      opacity: Math.random() * 0.6 + 0.3, groundOffset: 0
+    }));
+    const projectiles = [], splashes = [], splats = [];
+    function getShotRgb(mode) {
+      if (mode === 'mode-winter') return '255, 255, 255';
+      if (mode === 'mode-summer') return '230, 198, 130';
+      return getComputedStyle(document.body).getPropertyValue('--shot-rgb').trim() || '212, 212, 216';
+    }
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.social-btn') || e.target.closest('.top-right-controls') || e.target.closest('.drift-decor') || e.target.closest('.time-pill') || e.target.closest('.terms-section')) return;
+      const startX = width / 2 + (Math.random() - 0.5) * 200, startY = height + 20;
+      const targetX = e.clientX, targetY = e.clientY, frames = 22;
+      projectiles.push({ x: startX, y: startY, vx: (targetX - startX) / frames, vy: (targetY - startY) / frames, targetX, targetY, life: frames, maxLife: frames, rgb: getShotRgb(currentMode) });
+    });
+
+    function createSplash(x, y, rgb) {
+      for (let i = 0; i < 22; i++) {
+        const angle = Math.random() * Math.PI * 2, speed = Math.random() * 4.5 + 1.5;
+        splashes.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: Math.random() * 2.5 + 1, alpha: 1, rgb });
+      }
+      const points = [], steps = 24, baseR = Math.random() * 4 + 13;
+      for (let i = 0; i < steps; i++) {
+        const a = (i / steps) * Math.PI * 2, jitter = (Math.random() - 0.35) * 7;
+        points.push({ angle: a, r: baseR + jitter });
+      }
+      const crumbs = [];
+      for (let j = 0; j < 10; j++) {
+        const a = Math.random() * Math.PI * 2, dist = baseR + Math.random() * 12 + 3;
+        crumbs.push({ dx: Math.cos(a) * dist, dy: Math.sin(a) * dist, r: Math.random() * 2.2 + 0.8 });
+      }
+      splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
+    }
+
     function animate() {
       ctx.clearRect(0, 0, width, height);
-      const currentScroll = window.scrollY;
-      const scrollDelta = currentScroll - lastScrollY;
+      const currentScroll = window.scrollY, scrollDelta = currentScroll - lastScrollY;
       lastScrollY = currentScroll;
 
       for (let i = splats.length - 1; i >= 0; i--) {
         const sp = splats[i];
         sp.y -= scrollDelta;
-        if (sp.hold > 0) sp.hold--;
-        else sp.alpha -= 0.012;
+        if (sp.hold > 0) sp.hold--; else sp.alpha -= 0.012;
         if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
-
-        ctx.save();
-        ctx.translate(sp.x, sp.y);
-        ctx.fillStyle = `rgba(${sp.rgb}, ${sp.alpha})`;
+        ctx.save(); ctx.translate(sp.x, sp.y); ctx.fillStyle = `rgba(${sp.rgb}, ${sp.alpha})`;
         ctx.beginPath();
         for (let k = 0; k < sp.points.length; k++) {
-          const p1 = sp.points[k];
-          const p2 = sp.points[(k + 1) % sp.points.length];
+          const p1 = sp.points[k], p2 = sp.points[(k + 1) % sp.points.length];
           const x1 = Math.cos(p1.angle) * p1.r, y1 = Math.sin(p1.angle) * p1.r;
           const x2 = Math.cos(p2.angle) * p2.r, y2 = Math.sin(p2.angle) * p2.r;
           const midX = (x1 + x2) / 2, midY = (y1 + y2) / 2;
-          if (k === 0) ctx.moveTo(midX, midY);
-          else ctx.quadraticCurveTo(x1, y1, midX, midY);
+          if (k === 0) ctx.moveTo(midX, midY); else ctx.quadraticCurveTo(x1, y1, midX, midY);
         }
-        ctx.closePath();
-        ctx.fill();
-
-        for (const c of sp.crumbs) {
-          ctx.beginPath();
-          ctx.arc(c.dx, c.dy, c.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.closePath(); ctx.fill();
+        for (const c of sp.crumbs) { ctx.beginPath(); ctx.arc(c.dx, c.dy, c.r, 0, Math.PI * 2); ctx.fill(); }
         ctx.restore();
       }
-
       if (currentMode === 'mode-winter') {
         for (const f of flakes) {
           if (!f.groundOffset) f.groundOffset = Math.random() * 25 + 15;
-          f.y += f.speedY - scrollDelta * 0.4;
-          f.x += f.speedX;
+          f.y += f.speedY - scrollDelta * 0.4; f.x += f.speedX;
           const currentSnowLine = height - f.groundOffset - currentScroll;
-          if (f.y > currentSnowLine || f.y < -currentScroll - 20) {
-            f.y = -currentScroll - 5;
-            f.x = Math.random() * width;
-            f.groundOffset = Math.random() * 25 + 15;
-          }
-          if (f.x > width) f.x = 0;
-          if (f.x < 0) f.x = width;
-          const distToGround = currentSnowLine - f.y;
-          const fadeMultiplier = distToGround < 35 ? Math.max(0, distToGround / 35) : 1;
+          if (f.y > currentSnowLine || f.y < -currentScroll - 20) { f.y = -currentScroll - 5; f.x = Math.random() * width; f.groundOffset = Math.random() * 25 + 15; }
+          if (f.x > width) f.x = 0; if (f.x < 0) f.x = width;
+          const distToGround = currentSnowLine - f.y, fadeMultiplier = distToGround < 35 ? Math.max(0, distToGround / 35) : 1;
           if (f.y <= currentSnowLine && f.y >= -10 && fadeMultiplier > 0) {
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity * fadeMultiplier})`;
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity * fadeMultiplier})`; ctx.fill();
           }
         }
       }
 
       for (let i = projectiles.length - 1; i >= 0; i--) {
         const b = projectiles[i];
-        b.x += b.vx;
-        b.y += b.vy;
-        b.life--;
+        b.x += b.vx; b.y += b.vy; b.life--;
         const scale = 0.4 + (b.life / b.maxLife) * 0.8;
-        ctx.beginPath();
-        ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2);
-        ctx.fillStyle = `rgb(${b.rgb})`;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = `rgba(${b.rgb}, 0.8)`;
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        if (b.life <= 0) {
-          createSplash(b.targetX, b.targetY, b.rgb);
-          projectiles.splice(i, 1);
-        }
+        ctx.beginPath(); ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2);
+        ctx.fillStyle = `rgb(${b.rgb})`; ctx.shadowBlur = 10; ctx.shadowColor = `rgba(${b.rgb}, 0.8)`; ctx.fill(); ctx.shadowBlur = 0;
+        if (b.life <= 0) { createSplash(b.targetX, b.targetY, b.rgb); projectiles.splice(i, 1); }
       }
 
       for (let i = splashes.length - 1; i >= 0; i--) {
         const s = splashes[i];
-        s.x += s.vx;
-        s.y += s.vy - scrollDelta;
-        s.vy += 0.12;
-        s.alpha -= 0.03;
+        s.x += s.vx; s.y += s.vy - scrollDelta; s.vy += 0.12; s.alpha -= 0.03;
         if (s.alpha <= 0) { splashes.splice(i, 1); continue; }
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${s.rgb}, ${s.alpha})`;
-        ctx.fill();
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${s.rgb}, ${s.alpha})`; ctx.fill();
       }
       requestAnimationFrame(animate);
     }
@@ -912,56 +710,33 @@ splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
 
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
-    const muteBtn = document.getElementById('mute-btn');
-    const iconOn = document.getElementById('sound-on-icon');
-    const iconOff = document.getElementById('sound-off-icon');
-
+    const muteBtn = document.getElementById('mute-btn'), iconOn = document.getElementById('sound-on-icon'), iconOff = document.getElementById('sound-off-icon');
     muteBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      isMuted = !isMuted;
-      iconOn.style.display = isMuted ? 'none' : 'block';
-      iconOff.style.display = isMuted ? 'block' : 'none';
+      e.stopPropagation(); isMuted = !isMuted;
+      iconOn.style.display = isMuted ? 'none' : 'block'; iconOff.style.display = isMuted ? 'block' : 'none';
       muteBtn.classList.toggle('muted', isMuted);
     });
 
     function playClickSound() {
       if (isMuted) return;
       if (audioCtx.state === 'suspended') audioCtx.resume();
-      const oscillator = audioCtx.createOscillator();
-      const gainNode = audioCtx.createGain();
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+      const oscillator = audioCtx.createOscillator(), gainNode = audioCtx.createGain();
+      oscillator.type = 'sine'; oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
       oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
-      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-      oscillator.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
-      oscillator.start();
-      oscillator.stop(audioCtx.currentTime + 0.04);
+      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime); gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+      oscillator.connect(gainNode); gainNode.connect(audioCtx.destination);
+      oscillator.start(); oscillator.stop(audioCtx.currentTime + 0.04);
     }
-
     document.querySelectorAll('a, button, .interact-sound').forEach(item => item.addEventListener('mouseenter', playClickSound));
     document.querySelectorAll('.interact-sound').forEach(item => item.addEventListener('click', playClickSound));
 
-    const DISCORD_ID = '988740247158390864';
-    const activityEl = document.getElementById('discord-activity');
-    const statusDotEl = document.getElementById('discord-status');
-    const statusColors = {
-      online: { color: '#22c55e', text: 'В сети' },
-      idle: { color: '#eab308', text: 'Не активен' },
-      dnd: { color: '#ef4444', text: 'Не беспокоить' },
-      offline: { color: '#71717a', text: 'Не в сети' }
-    };
+    const DISCORD_ID = '988740247158390864', activityEl = document.getElementById('discord-activity'), statusDotEl = document.getElementById('discord-status');
+    const statusColors = { online: { color: '#22c55e', text: 'В сети' }, idle: { color: '#eab308', text: 'Не активен' }, dnd: { color: '#ef4444', text: 'Не беспокоить' }, offline: { color: '#71717a', text: 'Не в сети' } };
 
     function renderDiscordData(data) {
       const statusInfo = statusColors[data.discord_status] || statusColors.offline;
-      if (statusDotEl) {
-        statusDotEl.style.backgroundColor = statusInfo.color;
-        statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`;
-        statusDotEl.title = statusInfo.text;
-      }
-      const activity = data.activities.find(act => act.type !== 4);
-      const customStatus = data.activities.find(act => act.type === 4);
+      if (statusDotEl) { statusDotEl.style.backgroundColor = statusInfo.color; statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`; statusDotEl.title = statusInfo.text; }
+      const activity = data.activities.find(act => act.type !== 4), customStatus = data.activities.find(act => act.type === 4);
       if (data.discord_status === 'offline') activityEl.textContent = 'Не в сети';
       else if (activity) activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
       else if (data.listening_to_spotify && data.spotify) activityEl.textContent = `Слушает ${data.spotify.song}`;
@@ -973,10 +748,8 @@ splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
     if (cachedDiscord) { try { renderDiscordData(JSON.parse(cachedDiscord)); } catch (e) {} }
 
     async function fetchFromProxy(proxyUrl) {
-      const res = await fetch(proxyUrl);
-      if (!res.ok) throw new Error('Proxy error');
-      const json = await res.json();
-      if (!json.success) throw new Error('API error');
+      const res = await fetch(proxyUrl); if (!res.ok) throw new Error('Proxy error');
+      const json = await res.json(); if (!json.success) throw new Error('API error');
       return json.data;
     }
 
@@ -984,14 +757,9 @@ splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
       const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + DISCORD_ID;
       const proxy1 = 'https://' + 'corsproxy.io/?' + encodeURIComponent(targetUrl);
       const proxy2 = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl) + '&t=' + Date.now();
-      try {
-        const data = await Promise.any([fetchFromProxy(proxy1), fetchFromProxy(proxy2)]);
-        renderDiscordData(data);
-        localStorage.setItem('escur_discord_cache', JSON.stringify(data));
-      } catch (err) {}
+      try { const data = await Promise.any([fetchFromProxy(proxy1), fetchFromProxy(proxy2)]); renderDiscordData(data); localStorage.setItem('escur_discord_cache', JSON.stringify(data)); } catch (err) {}
     }
-    updateDiscordStatus();
-    setInterval(updateDiscordStatus, 5000);
+    updateDiscordStatus(); setInterval(updateDiscordStatus, 5000);
 
     const timeEl = document.getElementById('ekb-time');
     function updateLocalTime() {
@@ -999,8 +767,7 @@ splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
       const timeStr = now.toLocaleTimeString('ru-RU', { timeZone: 'Asia/Yekaterinburg', hour: '2-digit', minute: '2-digit' });
       if (timeEl) timeEl.textContent = `${timeStr} ЕКБ`;
     }
-    updateLocalTime();
-    setInterval(updateLocalTime, 10000);
+    updateLocalTime(); setInterval(updateLocalTime, 10000);
   </script>
 </body>
 </html>
