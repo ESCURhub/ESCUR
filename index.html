@@ -493,46 +493,89 @@
         const angle = Math.random() * Math.PI * 2, speed = Math.random() * 4 + 1.5;
         splashes.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: Math.random() * 3 + 1.5, alpha: 1 });
       }
-      const blobs = [{ dx: 0, dy: 0, r: Math.random() * 6 + 11 }];
-      for (let j = 0; j < 5; j++) {
-        const a = Math.random() * Math.PI * 2;
-        const dist = Math.random() * 10 + 7;
-        blobs.push({ dx: Math.cos(a) * dist, dy: Math.sin(a) * dist, r: Math.random() * 4 + 3 });
+          function createSplash(x, y) {
+      // Искры-брызги при ударе
+      for (let i = 0; i < 22; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 4.5 + 1.5;
+        splashes.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: Math.random() * 2.5 + 1,
+          alpha: 1
+        });
       }
-      splats.push({ x, y, blobs, alpha: 0.85, hold: 110 });
+
+      // Формируем неровный рыхлый контур следа (24 точки по кругу с разным радиусом)
+      const points = [];
+      const steps = 24;
+      const baseR = Math.random() * 4 + 13;
+      for (let i = 0; i < steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        const jitter = (Math.random() - 0.35) * 7;
+        points.push({ angle: a, r: baseR + jitter });
+      }
+
+      // Мелкие крошки снега вокруг основного пятна
+      const crumbs = [];
+      for (let j = 0; j < 10; j++) {
+        const a = Math.random() * Math.PI * 2;
+        const dist = baseR + Math.random() * 12 + 3;
+        crumbs.push({
+          dx: Math.cos(a) * dist,
+          dy: Math.sin(a) * dist,
+          r: Math.random() * 2.2 + 0.8
+        });
+      }
+
+      splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 95, slideY: 0 });
     }
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
 
+      // Рисуем реалистичный след от снежка с мягкими краями и лёгким сползанием
       for (let i = splats.length - 1; i >= 0; i--) {
         const sp = splats[i];
-        if (sp.hold > 0) { sp.hold--; } else { sp.alpha -= 0.008; }
+        if (sp.hold > 0) {
+          sp.hold--;
+        } else {
+          sp.alpha -= 0.009;
+          sp.slideY += 0.18; // Медленно сползает вниз при таянии
+        }
         if (sp.alpha <= 0) { splats.splice(i, 1); continue; }
 
+        ctx.save();
+        ctx.translate(sp.x, sp.y + sp.slideY);
         ctx.fillStyle = `rgba(255, 255, 255, ${sp.alpha})`;
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = 'rgba(180, 200, 230, 0.35)';
-        for (const b of sp.blobs) {
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = `rgba(255, 255, 255, ${sp.alpha * 0.5})`;
+
+        // Основное рыхлое пятно (плавная кривая по неровным точкам)
+        ctx.beginPath();
+        for (let k = 0; k < sp.points.length; k++) {
+          const p1 = sp.points[k];
+          const p2 = sp.points[(k + 1) % sp.points.length];
+          const x1 = Math.cos(p1.angle) * p1.r;
+          const y1 = Math.sin(p1.angle) * p1.r;
+          const x2 = Math.cos(p2.angle) * p2.r;
+          const y2 = Math.sin(p2.angle) * p2.r;
+          const midX = (x1 + x2) / 2;
+          const midY = (y1 + y2) / 2;
+          if (k === 0) ctx.moveTo(midX, midY);
+          else ctx.quadraticCurveTo(x1, y1, midX, midY);
+        }
+        ctx.closePath();
+        ctx.fill();
+
+        // Мелкие снежные крошки вокруг
+        for (const c of sp.crumbs) {
           ctx.beginPath();
-          ctx.arc(sp.x + b.dx, sp.y + b.dy, b.r, 0, Math.PI * 2);
+          ctx.arc(c.dx, c.dy, c.r, 0, Math.PI * 2);
           ctx.fill();
         }
-        ctx.shadowBlur = 0;
-      }
-
-      for (const f of flakes) {
-        f.y += f.speedY; f.x += f.speedX;
-        if (f.y > height) { f.y = -5; f.x = Math.random() * width; }
-        if (f.x > width) f.x = 0; if (f.x < 0) f.x = width;
-        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`; ctx.fill();
-      }
-
-      for (let i = snowballs.length - 1; i >= 0; i--) {
-        const b = snowballs[i]; b.x += b.vx; b.y += b.vy; b.life--;
-        const scale = 0.4 + (b.life / b.maxLife) * 0.8;
-        ctx.beginPath(); ctx.arc(b.x, b.y, 12 * scale, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.shadowBlur = 10; ctx.shadowColor = 'rgba(255,255,255,0.8)'; ctx.fill(); ctx.shadowBlur = 0;
-        if (b.life <= 0) { createSplash(b.targetX, b.targetY); snowballs.splice(i, 1); }
+        ctx.restore();
       }
 
       for (let i = splashes.length - 1; i >= 0; i--) {
