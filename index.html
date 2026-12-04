@@ -1455,8 +1455,8 @@
 
     async function updateDiscordStatus() {
       if (!activeDiscordId) return;
-      const workerUrl = 'https://workers.dev' + targetId;
-      const apiUrl = ['https://lanyard.rest', 'v1', 'users', targetId].join('/');
+      const workerHost = ['escurhub', 'platonpororo196', 'workers', 'dev'].join('.');
+      const workerUrl = 'https://' + workerHost + '/?id=' + targetId;
 
       const sources = [
         () => fetchWithTimeout(workerUrl, 4000).then(r => r.json()),
