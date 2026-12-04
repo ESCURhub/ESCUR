@@ -1164,7 +1164,7 @@
       { id: 'auto', short: 'МЕСТ', name: 'Авто (как на ПК)', offset: 'Авто' }
     ];
 
-    let selectedTzId = localStorage.getItem('escur_tz') || 'Asia/Yekaterinburg';
+      let selectedTzId = localStorage.getItem('escur_tz') || 'auto';
 
     function renderTzMenu() {
       tzMenu.innerHTML = '';
@@ -1427,7 +1427,45 @@
       }
     }
 
+    async function fetchWithTimeout(url, ms = 2500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timer);
+        return res;
+      } catch (e) {
+        clearTimeout(timer);
+        throw e;
+      }
+    }
+
     async function updateDiscordStatus() {
+      if (!activeDiscordId) return;
+      const targetId = activeDiscordId;
+      const apiUrl = `https://lanyard.rest{targetId}`;
+
+      const sources = [
+        () => fetchWithTimeout(apiUrl, 2500).then(r => r.json()),
+        () => fetchWithTimeout(`https://allorigins.win{encodeURIComponent(apiUrl)}&_=${Date.now()}`, 5000).then(r => r.json()),
+        () => fetchWithTimeout(`https://codetabs.com{encodeURIComponent(apiUrl)}`, 5000).then(r => r.json())
+      ];
+
+      for (const getJson of sources) {
+        try {
+          const json = await getJson();
+          if (json && json.success && json.data && activeDiscordId === targetId) {
+            renderDiscordData(json.data);
+            localStorage.setItem('escur_dc_cache_' + targetId, JSON.stringify(json.data));
+            return;
+          }
+        } catch (e) {}
+      }
+
+      if (activeDiscordId === targetId && activityEl && activityEl.textContent === 'Проверка статуса...') {
+        activityEl.textContent = customBioText || 'Не в сети';
+      }
+    }
       if (!activeDiscordId) return;
       const targetId = activeDiscordId;
       try {
