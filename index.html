@@ -451,7 +451,7 @@
                   opacity 0.25s ease, border-width 0.25s ease,
                   transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .theme-dot.active {
+    .theme-dot.active
       width: 18px;
       opacity: 1;
       border-width: 2px;
@@ -629,12 +629,6 @@
   </div>
 
   <div class="top-right-controls">
-    <!-- Раскрывающийся переключатель режимов (Обычная / Летняя / Зимняя) -->
-    <div class="mode-switcher" id="mode-switcher">
-      <button class="mode-option active" data-mode="mode-default" title="Обычная тема" aria-label="Обычная">✨</button>
-      <button class="mode-option" data-mode="mode-summer" title="Летняя тема" aria-label="Летняя">☀️</button>
-      <button class="mode-option" data-mode="mode-winter" title="Зимняя тема" aria-label="Зимняя">❄️</button>
-    </div>
 
     <div class="theme-switcher" id="theme-switcher">
       <div class="theme-dots-list">
@@ -663,7 +657,12 @@
         </svg>
       </button>
     </div>
-  </div>
+        <!-- Раскрывающийся переключатель режимов (Обычная / Летняя / Зимняя) -->
+    <div class="mode-switcher" id="mode-switcher">
+      <button class="mode-option active" data-mode="mode-default" title="Обычная тема" aria-label="Обычная">✨</button>
+      <button class="mode-option" data-mode="mode-summer" title="Летняя тема" aria-label="Летняя">☀️</button>
+      <button class="mode-option" data-mode="mode-winter" title="Зимняя тема" aria-label="Зимняя">❄️</button>
+   </div>
   <div class="garland-wrap" id="garland-wrap"><svg id="garland-wire"></svg></div>
   <canvas id="snow-canvas"></canvas>
 
