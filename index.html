@@ -134,15 +134,16 @@
       --shot-rgb: 214, 180, 156;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html {
-      scroll-behavior: smooth;
+       html { 
+      scroll-behavior: smooth; 
       scrollbar-width: thin;
-      scrollbar-color: rgba(var(--shot-rgb), 0.6) var(--footer-bg);
+      scrollbar-color: rgb(var(--shot-rgb)) var(--footer-bg);
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--footer-bg); }
     ::-webkit-scrollbar-thumb { background: rgba(var(--shot-rgb), 0.55); border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: rgb(var(--shot-rgb)); }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-grad); color: var(--text-main);
@@ -331,6 +332,7 @@
       color: var(--text-sub);
       flex-shrink: 0;
     }
+
     @keyframes pulseTime { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
     .top-right-controls {
@@ -375,6 +377,7 @@
     }
     .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
     .mute-btn.muted { opacity: 0.5; }
+
     #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
     .garland-wrap { position: absolute; top: 0; left: 0; width: 100%; height: 100px; pointer-events: none; z-index: 10; overflow: hidden; }
     #garland-wire { position: absolute; top: 0; left: 0; width: 100%; height: 100px; }
@@ -443,6 +446,7 @@
       .shape-top-right { width: 340px; height: 340px; top: -90px; right: -90px; }
       .socials-grid { grid-template-columns: 1fr !important; }
     }
+
     .create-btn {
       display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px;
       background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
@@ -459,8 +463,7 @@
     .creator-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
     .creator-modal {
-      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; overflow-x: hidden;
-      scrollbar-width: thin; scrollbar-color: rgba(var(--shot-rgb), 0.55) transparent;
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
       background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px;
       padding: 24px; color: var(--text-main); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); user-select: text;
     }
@@ -468,13 +471,13 @@
     .creator-header h3 { font-size: 18px; font-weight: 700; }
     .creator-close {
       width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--btn-border);
-      background: var(--btn-bg); color: var(--text-main); cursor: pointer; font-size: 15px; flex-shrink: 0;
+      background: var(--btn-bg); color: var(--text-main); cursor: pointer; font-size: 15px;
     }
 
     .guide-box { margin-bottom: 14px; border-radius: 14px; border: 1px solid var(--btn-border); background: rgba(255, 255, 255, 0.03); text-align: left; }
     .guide-toggle {
       width: 100%; padding: 11px 14px; background: transparent; border: none; color: var(--text-main);
-      font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
     }
     .guide-toggle:hover { background: var(--btn-hover); }
     .guide-content { display: none; padding: 0 14px 14px; font-size: 12px; line-height: 1.6; color: var(--text-sub); }
@@ -484,29 +487,28 @@
     .guide-content a { color: rgb(var(--shot-rgb)); font-weight: 700; text-decoration: underline; }
 
     .profiles-section { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--btn-border); }
-    .profiles-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .profiles-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .profiles-title { font-size: 11px; color: var(--text-sub); font-weight: 600; text-transform: uppercase; }
-    .new-profile-pill { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-size: 11px; font-weight: 600; cursor: pointer; flex-shrink: 0; }
-    #profiles-container { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; overflow-x: hidden; }
+    .new-profile-pill { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-size: 11px; font-weight: 600; cursor: pointer; }
+    #profiles-container { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
     .profile-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 12px; background: var(--btn-bg); border: 1px solid var(--btn-border); }
     .profile-item.active { border-color: rgb(var(--shot-rgb)); background: var(--btn-hover); }
-    .profile-item-name { flex: 1; min-width: 0; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .profile-item-actions { display: flex; gap: 5px; flex-shrink: 0; }
+    .profile-item-name { flex: 1; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-item-actions { display: flex; gap: 5px; }
     .p-mini-btn { padding: 4px 9px; border-radius: 7px; border: 1px solid var(--btn-border); background: rgba(0, 0, 0, 0.3); color: var(--text-main); font-size: 11px; cursor: pointer; }
     .p-mini-btn.del:hover { border-color: #ef4444; color: #fca5a5; }
 
     .form-section-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; text-align: left; }
-    .creator-field { margin-bottom: 10px; text-align: left; min-width: 0; }
+    .creator-field { margin-bottom: 10px; text-align: left; }
     .creator-field label { display: block; font-size: 11px; color: var(--text-sub); margin-bottom: 4px; }
     .creator-field input[type="text"], .creator-field input[type="url"] {
-      width: 100%; min-width: 0; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--btn-border);
+      width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--btn-border);
       background: rgba(0, 0, 0, 0.32); color: var(--text-main); font-size: 13px; outline: none;
     }
-    .socials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-bottom: 10px; }
+    .socials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-bottom: 10px; }
     .socials-grid .creator-field { margin-bottom: 0; }
-    .avatar-row { display: flex; gap: 8px; align-items: center; width: 100%; }
-    .avatar-row input { flex: 1; min-width: 0; }
-    .file-pick-btn { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .avatar-row { display: flex; gap: 8px; align-items: center; }
+    .file-pick-btn { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .creator-actions { display: flex; gap: 8px; margin-top: 14px; }
     .creator-submit { flex: 1; padding: 11px 14px; border-radius: 12px; border: none; background: rgb(var(--shot-rgb)); color: #09090b; font-weight: 700; font-size: 13px; cursor: pointer; }
     .creator-hint { font-size: 12px; color: var(--text-sub); margin-top: 8px; text-align: center; min-height: 16px; }
@@ -615,6 +617,29 @@
             <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.44-.86-.83-1.24-.94-1.46-.94-.3 0-.38.08-.38.49v1.31c0 .35-.11.56-1.04.56-1.54 0-3.25-.93-4.45-2.67-1.81-2.54-2.3-4.45-2.3-4.84 0-.21.08-.41.49-.41h1.46c.37 0 .51.17.65.56.71 2.06 1.91 3.86 2.4 3.86.18 0 .27-.08.27-.55V9.97c-.06-.99-.58-1.07-.58-1.42 0-.17.14-.34.37-.34h2.29c.31 0 .42.17.42.53v2.86c0 .31.14.42.23.42.18 0 .34-.11.68-.45 1.05-1.18 1.8-3 1.8-3 .1-.21.27-.41.64-.41h1.46c.44 0 .53.23.44.53-.18.85-1.95 3.35-1.95 3.35-.15.25-.21.37 0 .65.15.21.66.65 1 1.04.62.71 1.1 1.31 1.23 1.72.13.42-.08.63-.5.63z"/></svg>
           </a>
           <a href="#" class="social-btn github" aria-label="GitHub" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="#" class="social-btn kick" aria-label="Kick" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg>
+          </a>
+          <a href="#" class="social-btn instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="social-btn twitter" aria-label="X" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+          </a>
+          <a href="#" class="social-btn reddit" aria-label="Reddit" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+          </a>
+          <a href="#" class="social-btn roblox" aria-label="Roblox" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M5.164 0L0 18.627 18.836 24 24 5.373 5.164 0zm8.504 14.371l-3.993-1.147 1.132-4.01 3.993 1.147-1.132 4.01z"/></svg>
+          </a>
+          <a href="#" class="social-btn donationalerts" aria-label="DonationAlerts" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm1 14.93V19h-2v-2.07c-1.72-.35-3-1.63-3-3.43h2c0 1.1.9 2 2 2s2-.9 2-2c0-1.1-.9-1.5-2.5-2.1C9.4 10.6 8 9.7 8 7.5c0-1.8 1.28-3.08 3-3.43V2h2v2.07c1.72.35 3 1.63 3 3.43h-2c0-1.1-.9-2-2-2s-2 .9-2 2c0 1.1.9 1.5 2.5 2.1 2.1.8 3.5 1.7 3.5 3.9 0 1.8-1.28 3.08-3 3.43z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
     <div class="drift-decor decor-left winter-decor interact-sound" title="С Новым годом!">
       <svg width="110" height="104" viewBox="0 0 110 104" fill="none">
         <defs>
@@ -728,6 +753,7 @@
           <ol>
             <li><b>Как включить живой статус игры (обязательно!):</b> чтобы сайт видел, во что ты играешь, нужно <b>один раз зайти</b> на сервер Lanyard:
               <br>• <a href="discord://-/invite/UrXF2cfJ7F">Открыть сразу в приложении Discord</a> (если не сработает — нажми в Discord <b>«+» → «Присоединиться к серверу»</b> и введи код <b>UrXF2cfJ7F</b>).
+            </li>
             </li>
           </ol>
         </div>
@@ -873,6 +899,7 @@
         closeAllSwitchers();
       });
     });
+
     const garlandWrap = document.getElementById('garland-wrap');
     const wireSvg = document.getElementById('garland-wire');
     const sagPattern = new Array(22, 46, 28, 54, 18, 40);
@@ -907,7 +934,6 @@
       wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>`;
     }
     buildGarland();
-
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
@@ -981,6 +1007,7 @@
       }
       splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
     }
+
     function animate() {
       ctx.clearRect(0, 0, width, height);
       const currentScroll = window.scrollY, scrollDelta = currentScroll - lastScrollY;
@@ -1041,28 +1068,14 @@
       requestAnimationFrame(animate);
     }
     animate();
-
-    // === ФИКС ЗВУКА ПРИ ПЕРВОМ ВХОДЕ ===
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    let audioCtx = null;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
     const muteBtn = document.getElementById('mute-btn');
     const iconOn = document.getElementById('sound-on-icon');
     const iconOff = document.getElementById('sound-off-icon');
 
-    function unlockAudio() {
-      if (!audioCtx && AudioContextClass) audioCtx = new AudioContextClass();
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-    }
-    ['pointerdown', 'keydown', 'touchstart', 'click'].forEach(evt => {
-      window.addEventListener(evt, unlockAudio, { passive: true });
-    });
-
     muteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      unlockAudio();
       isMuted = !isMuted;
       iconOn.style.display = isMuted ? 'none' : 'block';
       iconOff.style.display = isMuted ? 'block' : 'none';
@@ -1071,34 +1084,23 @@
 
     function playClickSound() {
       if (isMuted) return;
-      unlockAudio();
-      if (!audioCtx || audioCtx.state !== 'running') return;
-      try {
-        const oscillator = audioCtx.createOscillator();
-        const gainNode = audioCtx.createGain();
-        oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
-        oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
-        gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
-        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-        oscillator.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
-        oscillator.start();
-        oscillator.stop(audioCtx.currentTime + 0.04);
-      } catch (e) {}
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const oscillator = audioCtx.createOscillator();
+      const gainNode = audioCtx.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
+      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+      oscillator.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+      oscillator.start();
+      oscillator.stop(audioCtx.currentTime + 0.04);
     }
 
-    let lastHoveredEl = null;
-    document.addEventListener('mouseover', (e) => {
-      const target = e.target.closest('a, button, .interact-sound, .profile-item-name');
-      if (target && target !== lastHoveredEl) {
-        lastHoveredEl = target;
-        playClickSound();
-      } else if (!target) {
-        lastHoveredEl = null;
-      }
-    });
+    document.querySelectorAll('a, button, .interact-sound').forEach(item => item.addEventListener('mouseenter', playClickSound));
     document.querySelectorAll('.interact-sound').forEach(item => item.addEventListener('click', playClickSound));
+
     const timeEl = document.getElementById('ekb-time');
     const timePillWrap = document.getElementById('time-pill-wrap');
     const timePillBtn = document.getElementById('time-pill-btn');
@@ -1156,6 +1158,7 @@
       closeAllSwitchers();
       tzMenu.classList.toggle('open');
     });
+    timePillBtn.addEventListener('mouseenter', playClickSound);
     timePillWrap.addEventListener('pointerdown', (e) => e.stopPropagation());
 
     document.addEventListener('click', (e) => {
@@ -1165,7 +1168,8 @@
     renderTzMenu();
     updateLocalTime();
     setInterval(updateLocalTime, 5000);
-    // === МЕНЕДЖЕР ВИЗИТОК, ГАЙД И МГНОВЕННЫЙ СТАТУС DISCORD ===
+
+    // === МЕНЕДЖЕР ВИЗИТОК, ГАЙД И СТАТУС DISCORD ===
     const activityEl = document.getElementById('discord-activity');
     const statusDotEl = document.getElementById('discord-status');
     const overlay = document.getElementById('creator-overlay');
@@ -1217,8 +1221,6 @@
     let customBioText = '';
     let activeNickName = 'ESCUR';
     let uploadedAvatarData = '';
-    let lanyardSocket = null;
-    let lanyardHeartbeat = null;
 
     function persistProfiles() {
       localStorage.setItem('escur_saved_profiles', JSON.stringify(savedProfiles));
@@ -1260,7 +1262,6 @@
       document.getElementById('inp-da').value = p.da || '';
       creatorHint.textContent = 'Измени поля и нажми «Сохранить изменения»';
     }
-
     avatarFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -1280,17 +1281,16 @@
       };
       reader.readAsDataURL(file);
     });
+
     function renderDiscordData(data) {
-      if (!data) return;
       const statusInfo = statusColors[data.discord_status] || statusColors.offline;
       if (statusDotEl) {
         statusDotEl.style.backgroundColor = statusInfo.color;
         statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`;
         statusDotEl.title = statusInfo.text;
       }
-      const activities = Array.isArray(data.activities) ? data.activities : [];
-      const activity = activities.find(act => act.type !== 4);
-      const customStatus = activities.find(act => act.type === 4);
+      const activity = data.activities.find(act => act.type !== 4);
+      const customStatus = data.activities.find(act => act.type === 4);
       if (data.discord_status === 'offline') {
         activityEl.textContent = customBioText || (activeProfileId === 'escur_default' ? 'Не в сети' : activeNickName);
       } else if (activity) {
@@ -1304,60 +1304,37 @@
       }
     }
 
+    async function fetchFromProxy(proxyUrl) {
+      const res = await fetch(proxyUrl);
+      if (!res.ok) throw new Error('Proxy error');
+      const json = await res.json();
+      if (!json.success) throw new Error('API error');
+      return json.data;
+    }
+
     async function updateDiscordStatus() {
       if (!activeDiscordId) return;
-      const targetId = activeDiscordId;
+      const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + activeDiscordId;
+      const proxy1 = 'https://' + 'corsproxy.io/?' + encodeURIComponent(targetUrl);
+      const proxy2 = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl) + '&t=' + Date.now();
       try {
-        const res = await fetch(`https://lanyard.rest{targetId}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('Direct API error');
-        const json = await res.json();
-        if (json.success && json.data && activeDiscordId === targetId) {
-          renderDiscordData(json.data);
-          localStorage.setItem('escur_dc_cache_' + targetId, JSON.stringify(json.data));
+        const data = await Promise.any([fetchFromProxy(proxy1), fetchFromProxy(proxy2)]);
+        renderDiscordData(data);
+        if (activeDiscordId === DEFAULT_ESCUR.discordId) {
+          localStorage.setItem('escur_discord_cache', JSON.stringify(data));
         }
       } catch (err) {
-        try {
-          const proxyUrl = 'https://corsproxy.io?' + encodeURIComponent(`https://lanyard.rest{targetId}`);
-          const res2 = await fetch(proxyUrl);
-          const json2 = await res2.json();
-          if (json2.success && json2.data && activeDiscordId === targetId) {
-            renderDiscordData(json2.data);
-            localStorage.setItem('escur_dc_cache_' + targetId, JSON.stringify(json2.data));
+        if (activeDiscordId !== DEFAULT_ESCUR.discordId) {
+          if (statusDotEl) {
+            statusDotEl.style.backgroundColor = '#22c55e';
+            statusDotEl.style.boxShadow = '0 0 8px #22c55e99';
+            statusDotEl.title = 'В сети';
           }
-        } catch (e2) {}
+          if (activityEl) activityEl.textContent = customBioText || activeNickName;
+        }
       }
     }
-
-    function connectLanyardLive(userId) {
-      if (lanyardSocket) {
-        try { lanyardSocket.close(); } catch (e) {}
-        lanyardSocket = null;
-      }
-      clearInterval(lanyardHeartbeat);
-      if (!userId) return;
-
-      try {
-        const ws = new WebSocket('wss://api.lanyard.rest/socket');
-        lanyardSocket = ws;
-        ws.onmessage = (event) => {
-          const msg = JSON.parse(event.data);
-          if (msg.op === 1) {
-            ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: userId } }));
-            lanyardHeartbeat = setInterval(() => {
-              if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ op: 3 }));
-            }, msg.d.heartbeat_interval || 30000);
-          } else if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) {
-            if (activeDiscordId === userId && msg.d) {
-              renderDiscordData(msg.d);
-              localStorage.setItem('escur_dc_cache_' + userId, JSON.stringify(msg.d));
-            }
-          }
-        };
-      } catch (e) {}
-    }
-
-    setInterval(updateDiscordStatus, 8000);
-
+    setInterval(updateDiscordStatus, 5000);
     function applyCardProfile(data) {
       if (!data) return;
       const nameEl = document.querySelector('.card h1');
@@ -1394,10 +1371,8 @@
           activityEl.textContent = customBioText || activeNickName;
         }
         updateDiscordStatus();
-        connectLanyardLive(activeDiscordId);
       } else {
         activeDiscordId = null;
-        if (lanyardSocket) { try { lanyardSocket.close(); } catch (e) {} }
         if (statusDotEl) {
           statusDotEl.style.backgroundColor = '#22c55e';
           statusDotEl.style.boxShadow = '0 0 8px #22c55e99';
@@ -1406,6 +1381,7 @@
         if (activityEl) activityEl.textContent = customBioText || activeNickName;
       }
     }
+
     const KEY_MAP = {
       name: 'n', avatar: 'a', discordId: 'd', bio: 'b',
       yt: 'yt', steam: 'st', sc: 'sc', ds: 'ds', tg: 'tg',
@@ -1508,7 +1484,6 @@
         profilesContainer.appendChild(row);
       });
     }
-
     if (location.hash.startsWith('#p=')) {
       const parsed = decodeProfile(location.hash.slice(3));
       if (parsed) {
@@ -1530,6 +1505,7 @@
       renderProfilesList();
       overlay.classList.add('open');
     });
+    openCreatorBtn.addEventListener('mouseenter', playClickSound);
 
     newProfileBtn.addEventListener('click', () => {
       clearForm();
