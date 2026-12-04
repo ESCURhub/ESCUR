@@ -1443,14 +1443,14 @@
     async function updateDiscordStatus() {
       if (!activeDiscordId) return;
       const targetId = activeDiscordId;
-      const apiUrl = `https://lanyard.rest{targetId}`;
+      const apiUrl = 'https://lanyard.rest' + targetId;
 
       const sources = [
         () => fetchWithTimeout(apiUrl, 2500).then(r => r.json()),
-        () => fetchWithTimeout(`https://allorigins.win{encodeURIComponent(apiUrl)}&_=${Date.now()}`, 5000).then(r => r.json()),
-        () => fetchWithTimeout(`https://codetabs.com{encodeURIComponent(apiUrl)}`, 5000).then(r => r.json())
+        () => fetchWithTimeout('https://allorigins.win' + encodeURIComponent(apiUrl) + '&_=' + Date.now(), 5000).then(r => r.json()),
+        () => fetchWithTimeout('https://codetabs.com' + encodeURIComponent(apiUrl), 5000).then(r => r.json())
       ];
-
+      
       for (const getJson of sources) {
         try {
           const json = await getJson();
@@ -1461,6 +1461,11 @@
           }
         } catch (e) {}
       }
+
+      if (activeDiscordId === targetId && activityEl && activityEl.textContent === 'Проверка статуса...') {
+        activityEl.textContent = customBioText || 'Не в сети';
+      }
+    }
 
       if (activeDiscordId === targetId && activityEl && activityEl.textContent === 'Проверка статуса...') {
         activityEl.textContent = customBioText || 'Не в сети';
