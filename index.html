@@ -345,53 +345,6 @@
       .shape-bottom-left { width: 300px; height: 300px; bottom: -80px; left: -80px; }
       .shape-top-right { width: 340px; height: 340px; top: -90px; right: -90px; }
     }
-/* Волны внизу экрана для обычной темы */
-.theme-waves {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 120px;
-  pointer-events: none;
-  z-index: 1;
-  overflow: hidden;
-  display: none;
-}
-
-/* Показываем волны только на обычной теме */
-body:not(.winter):not(.summer) .theme-waves,
-body[data-season="default"] .theme-waves {
-  display: block;
-}
-
-.theme-waves svg {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 200%;
-  height: 100%;
-  fill: var(--accent-color, var(--wave-color, #66c0f4));
-}
-
-.theme-waves .wave-1 {
-  opacity: 0.25;
-  animation: waveMove 12s linear infinite;
-}
-
-.theme-waves .wave-2 {
-  opacity: 0.45;
-  animation: waveMove 8s linear infinite reverse;
-}
-
-.theme-waves .wave-3 {
-  opacity: 0.7;
-  animation: waveMove 5s linear infinite;
-}
-
-@keyframes waveMove {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
   </style>
 </head>
 <body>
@@ -414,17 +367,7 @@ body[data-season="default"] .theme-waves {
       <path d="M80,12 C98,12 108,32 124,42 C140,52 152,68 148,86 C144,104 128,116 114,128 C100,140 82,150 64,144 C46,138 36,120 24,104 C12,88 10,68 20,52 C30,36 48,26 64,18 C70,15 75,12 80,12 Z" />
     </svg>
   </div>
-<div class="theme-waves">
-  <svg class="wave-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
-    <path d="M0,60 C300,120 300,0 600,60 C900,120 900,0 1200,60 L1200,120 L0,120 Z"></path>
-  </svg>
-  <svg class="wave-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
-    <path d="M0,70 C250,10 350,110 600,70 C850,10 950,110 1200,70 L1200,120 L0,120 Z"></path>
-  </svg>
-  <svg class="wave-3" viewBox="0 0 1200 120" preserveAspectRatio="none">
-    <path d="M0,80 C200,120 400,20 600,80 C800,120 1000,20 1200,80 L1200,120 L0,120 Z"></path>
-  </svg>
-</div>
+
   <div class="summer-sun"></div>
   <div class="summer-leaves">
     <svg viewBox="0 0 1440 115" preserveAspectRatio="none">
@@ -922,41 +865,6 @@ body[data-season="default"] .theme-waves {
     }
     updateLocalTime();
     setInterval(updateLocalTime, 5000);
-    let snowballTimer = null;
-let mouseX = 0;
-let mouseY = 0;
-
-document.addEventListener('mousemove', (e) => {
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-});
-
-document.addEventListener('mousedown', (e) => {
-  if (e.button !== 0) return;
-  if (e.target.closest('a, button, .theme-btn')) return;
-
-  mouseX = e.clientX;
-  mouseY = e.clientY;
-
-  if (typeof spawnSnowball === 'function') {
-    spawnSnowball(mouseX, mouseY);
-  }
-
-  clearInterval(snowballTimer);
-  snowballTimer = setInterval(() => {
-    if (typeof spawnSnowball === 'function') {
-      spawnSnowball(mouseX, mouseY);
-    }
-  }, 25);
-});
-
-const stopSnowballs = () => {
-  clearInterval(snowballTimer);
-  snowballTimer = null;
-};
-
-document.addEventListener('mouseup', stopSnowballs);
-window.addEventListener('blur', stopSnowballs);
   </script>
 </body>
 </html>
