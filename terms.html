@@ -16,7 +16,6 @@
       --btn-hover: rgba(255, 255, 255, 0.12);
       --shape-fill: rgba(255, 255, 255, 0.06);
     }
-
     body.theme-slate {
       --bg-grad: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
       --card-bg: rgba(22, 27, 34, 0.82);
@@ -28,7 +27,6 @@
       --btn-hover: rgba(148, 163, 184, 0.15);
       --shape-fill: rgba(148, 163, 184, 0.09);
     }
-
     body.theme-midnight {
       --bg-grad: linear-gradient(135deg, #080d18 0%, #0f192d 100%);
       --card-bg: rgba(14, 23, 41, 0.82);
@@ -40,7 +38,6 @@
       --btn-hover: rgba(56, 189, 248, 0.15);
       --shape-fill: rgba(56, 189, 248, 0.1);
     }
-
     body.theme-emerald {
       --bg-grad: linear-gradient(135deg, #07110e 0%, #0d211b 100%);
       --card-bg: rgba(12, 28, 23, 0.82);
@@ -63,7 +60,6 @@
       --btn-hover: rgba(167, 139, 250, 0.15);
       --shape-fill: rgba(167, 139, 250, 0.1);
     }
-
     body.theme-crimson {
       --bg-grad: linear-gradient(135deg, #13090b 0%, #221014 100%);
       --card-bg: rgba(28, 13, 17, 0.82);
@@ -75,7 +71,6 @@
       --btn-hover: rgba(251, 113, 133, 0.15);
       --shape-fill: rgba(251, 113, 133, 0.1);
     }
-
     body.theme-amber {
       --bg-grad: linear-gradient(135deg, #120e07 0%, #21190c 100%);
       --card-bg: rgba(28, 21, 11, 0.82);
@@ -87,7 +82,6 @@
       --btn-hover: rgba(251, 191, 36, 0.15);
       --shape-fill: rgba(251, 191, 36, 0.1);
     }
-
     body.theme-mocha {
       --bg-grad: linear-gradient(135deg, #100c0a 0%, #1d1613 100%);
       --card-bg: rgba(24, 19, 16, 0.82);
@@ -103,206 +97,72 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-grad);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 76px 20px 36px;
-      line-height: 1.65;
-      overflow-x: hidden;
+      background: var(--bg-grad); color: var(--text-main);
+      min-height: 100vh; display: flex; justify-content: center; align-items: center;
+      padding: 76px 20px 36px; line-height: 1.65; overflow-x: hidden;
       transition: background 0.5s ease, color 0.4s ease;
     }
 
-    .bg-shapes {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
+    .bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+    .shape-bottom-left { position: absolute; bottom: -170px; left: -150px; width: 620px; height: 620px; animation: spinSlow 60s linear infinite; }
+    .shape-top-right { position: absolute; top: -150px; right: -130px; width: 580px; height: 580px; animation: spinReverse 70s linear infinite; }
+    .bg-shapes path, .bg-shapes circle { fill: var(--shape-fill); transition: fill 0.5s ease; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
 
-    .shape-bottom-left {
-      position: absolute;
-      bottom: -140px;
-      left: -120px;
-      width: 500px;
-      height: 500px;
-      animation: spinSlow 55s linear infinite;
-    }
-
-    .shape-bottom-left {
-      position: absolute;
-      bottom: -170px;
-      left: -150px;
-      width: 620px;
-      height: 620px;
-      animation: spinSlow 60s linear infinite;
-    }
-
-    .shape-top-right {
-      position: absolute;
-      top: -150px;
-      right: -130px;
-      width: 580px;
-      height: 580px;
-      animation: spinReverse 70s linear infinite;
-    }
-
-    .bg-shapes path,
-    .bg-shapes circle,
-    .bg-shapes ellipse {
-      fill: var(--shape-fill);
-      transition: fill 0.5s ease;
-    }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @keyframes spinReverse {
-      from { transform: rotate(360deg); }
-      to { transform: rotate(0deg); }
-    }
-    
     .screen-dimmer {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.58);
-      backdrop-filter: blur(4px);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 25;
-      transition: opacity 0.35s ease;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; z-index: 25; transition: opacity 0.35s ease;
     }
     body.dimmed .screen-dimmer { opacity: 1; }
 
     .theme-switcher {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 30;
-      display: flex;
-      align-items: center;
-      padding: 7px 10px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 99px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
+      position: fixed; top: 20px; right: 20px; z-index: 30; display: flex; align-items: center;
+      padding: 7px 10px; background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 99px; backdrop-filter: blur(12px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      cursor: pointer; transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
     }
-    .theme-switcher:hover { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
+    .theme-switcher.open { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); }
     .theme-dots-list { display: flex; align-items: center; }
 
     .theme-dot {
-      width: 0;
-      height: 18px;
-      margin-right: 0;
-      opacity: 0;
-      border-width: 0;
-      border-style: solid;
-      border-color: rgba(255, 255, 255, 0.7);
-      border-radius: 50%;
-      cursor: pointer;
-      overflow: hidden;
-      pointer-events: none;
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  margin 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                  opacity 0.25s ease,
-                  border-width 0.25s ease,
-                  transform 0.2s ease,
-                  box-shadow 0.2s ease;
+      width: 0; height: 18px; margin-right: 0; opacity: 0; border-width: 0; border-style: solid;
+      border-color: rgba(255, 255, 255, 0.7); border-radius: 50%; cursor: pointer; overflow: hidden; pointer-events: none;
+      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-width 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .theme-dot.active {
-      width: 18px;
-      opacity: 1;
-      border-width: 2px;
-      pointer-events: auto;
-      box-shadow: 0 0 0 2px var(--text-main);
-    }
-    .theme-switcher:hover .theme-dot {
-      width: 18px;
-      margin-right: 7px;
-      opacity: 1;
-      border-width: 2px;
-      pointer-events: auto;
-    }
-    .theme-switcher:hover .theme-dot:last-child { margin-right: 0; }
-    .theme-switcher:hover .theme-dot:hover { transform: scale(1.18); }
-    .theme-switcher:hover .theme-dot.active { transform: scale(1.2); }
+    .theme-dot.active { width: 18px; opacity: 1; border-width: 2px; pointer-events: auto; box-shadow: 0 0 0 2px var(--text-main); }
+    .theme-switcher.open .theme-dot { width: 18px; margin-right: 7px; opacity: 1; border-width: 2px; pointer-events: auto; }
+    .theme-switcher.open .theme-dot:last-child { margin-right: 0; }
+    .theme-switcher.open .theme-dot:hover { transform: scale(1.18); }
+    .theme-switcher.open .theme-dot.active { transform: scale(1.2); }
 
-    .switcher-divider.sound-divider {
-      width: 1px;
-      height: 16px;
-      margin: 0 7px;
-      opacity: 1;
-      background: var(--btn-border);
-      transition: background 0.4s ease;
-    }
-
+    .switcher-divider.sound-divider { width: 1px; height: 16px; margin: 0 7px; opacity: 1; background: var(--btn-border); }
     .mute-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: color 0.4s ease, background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+      width: 24px; height: 24px; border-radius: 50%; border: none; background: transparent; color: var(--text-main);
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
     .mute-btn.muted { opacity: 0.5; }
 
     .container {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 680px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 22px;
-      padding: 36px 32px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+      position: relative; z-index: 10; width: 100%; max-width: 680px; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: 22px; padding: 36px 32px;
+      backdrop-filter: blur(16px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
       transition: background 0.4s ease, border-color 0.4s ease;
     }
-
-    h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; color: var(--text-main); transition: color 0.4s ease; }
-    .date { font-size: 12px; color: var(--text-sub); margin-bottom: 26px; transition: color 0.4s ease; }
-    h2 { font-size: 16px; font-weight: 600; margin-top: 22px; margin-bottom: 8px; color: var(--text-main); transition: color 0.4s ease; }
-    p, li { font-size: 14px; color: var(--text-sub); margin-bottom: 10px; transition: color 0.4s ease; }
+    h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; color: var(--text-main); }
+    .date { font-size: 12px; color: var(--text-sub); margin-bottom: 26px; }
+    h2 { font-size: 16px; font-weight: 600; margin-top: 22px; margin-bottom: 8px; color: var(--text-main); }
+    p, li { font-size: 14px; color: var(--text-sub); margin-bottom: 10px; }
     ul { padding-left: 20px; margin-bottom: 12px; }
-    code {
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-border);
-      padding: 1px 6px;
-      border-radius: 6px;
-      color: var(--text-main);
-      font-size: 13px;
-    }
-
+    code { background: var(--btn-bg); border: 1px solid var(--btn-border); padding: 1px 6px; border-radius: 6px; color: var(--text-main); font-size: 13px; }
     .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 26px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      background: var(--btn-bg);
-      border: 1px solid var(--btn-border);
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.4s ease;
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 26px; padding: 10px 18px;
+      border-radius: 12px; background: var(--btn-bg); border: 1px solid var(--btn-border);
+      color: var(--text-main); text-decoration: none; font-size: 14px; font-weight: 500;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
     }
     .back-btn:hover { background: var(--btn-hover); border-color: var(--text-sub); transform: translateY(-2px); }
-
     @media (max-width: 600px) {
       .container { padding: 26px 20px; }
       h1 { font-size: 20px; }
@@ -315,13 +175,8 @@
   <div class="screen-dimmer"></div>
 
   <div class="bg-shapes">
-    <svg class="shape-bottom-left" viewBox="0 0 400 400">
-      <circle cx="200" cy="200" r="185" />
-    </svg>
-
-    <svg class="shape-top-right" viewBox="0 0 400 400">
-      <path d="M200,35 C235,35 255,68 288,82 C321,96 362,92 376,125 C390,158 362,190 362,225 C362,260 392,292 376,324 C360,356 318,350 285,364 C252,378 235,400 200,400 C165,400 148,378 115,364 C82,350 40,356 24,324 C8,292 38,260 38,225 C38,190 10,158 24,125 C38,92 79,96 112,82 C145,68 165,35 200,35 Z" />
-    </svg>
+    <svg class="shape-bottom-left" viewBox="0 0 400 400"><circle cx="200" cy="200" r="185" /></svg>
+    <svg class="shape-top-right" viewBox="0 0 400 400"><path d="M200,35 C235,35 255,68 288,82 C321,96 362,92 376,125 C390,158 362,190 362,225 C362,260 392,292 376,324 C360,356 318,350 285,364 C252,378 235,400 200,400 C165,400 148,378 115,364 C82,350 40,356 24,324 C8,292 38,260 38,225 C38,190 10,158 24,125 C38,92 79,96 112,82 C145,68 165,35 200,35 Z" /></svg>
   </div>
 
   <div class="theme-switcher" id="theme-switcher">
@@ -335,9 +190,7 @@
       <button class="theme-dot" data-theme="theme-amber" style="background: #d97706;" title="Тёплый янтарь" aria-label="Янтарь"></button>
       <button class="theme-dot" data-theme="theme-mocha" style="background: #8c6249;" title="Тёмный мокко" aria-label="Мокко"></button>
     </div>
-
     <div class="switcher-divider sound-divider"></div>
-
     <button id="mute-btn" class="mute-btn" title="Включить/выключить звук" aria-label="Звук">
       <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -351,34 +204,54 @@
       </svg>
     </button>
   </div>
+
   <div class="container">
     <h1>Пользовательское соглашение</h1>
-    <div class="date">Актуальная редакция от 3 декабря 2026 г.</div>
+    <div class="date">Актуальная редакция от 4 декабря 2026 г.</div>
 
     <h2>1. Общие положения</h2>
-    <p>Настоящий сайт (профиль ESCUR) является персональной страницей-визиткой и предназначен исключительно для ознакомления с информацией об авторе и перехода на его официальные страницы в сторонних сервисах.</p>
+    <p>Настоящий веб-сайт (профиль ESCUR) является персональной страницей-визиткой и интерактивным конструктором карточек, предназначенным исключительно для ознакомительных и развлекательных целей.</p>
 
-    <h2>2. Внешние ссылки и сторонние ресурсы</h2>
-    <p>На сайте размещены ссылки на внешние платформы (YouTube, Steam, SoundCloud, Discord). Администрация сайта не несёт ответственности за содержание, правила конфиденциальности и работу этих сторонних ресурсов.</p>
+    <h2>2. Конструктор пользовательских визиток</h2>
+    <p>Посетители могут создавать собственные карточки-визитки с помощью встроенного меню «Визитки». Все введённые данные (никнейм, изображение аватара, описание, Discord ID и ссылки на социальные сети) кодируются непосредственно в URL-адрес ссылки (<code>#p=...</code>) и не отправляются на сервер администратора.</p>
+    <p>Пользователь самостоятельно несёт ответственность за содержание создаваемых им карточек, загружаемые изображения и корректность указываемых ссылок. Администрация сайта не контролирует и не модерирует персональные ссылки, которыми пользователи делятся между собой.</p>
 
-    <h2>3. Данные и локальное хранилище (localStorage)</h2>
-    <p>Сайт не собирает, не хранит на сервере и не передаёт третьим лицам персональные данные посетителей. Для удобства работы интерфейса используется исключительно локальное хранилище вашего браузера (<code>localStorage</code>):</p>
+    <h2>3. Внешние ссылки и сторонние сервисы</h2>
+    <p>На сайте и в пользовательских карточках могут размещаться ссылки на внешние платформы (YouTube, Steam, SoundCloud, Discord, Telegram, Twitch, TikTok, Spotify, VK, GitHub, Kick, Instagram, X, Reddit, Roblox, DonationAlerts) и сервис Lanyard API для отображения статуса активности. Администрация сайта не несёт ответственности за содержание, доступность и политику конфиденциальности сторонних ресурсов.</p>
+
+    <h2>4. Данные и локальное хранилище (localStorage)</h2>
+    <p>Сайт не имеет собственной серверной базы данных и не передаёт персональные данные третьим лицам. Локальное хранилище вашего браузера (<code>localStorage</code>) используется исключительно для вашего удобства:</p>
     <ul>
-      <li>для сохранения выбранной вами цветовой темы оформления;</li>
-      <li>для кэширования публичного статуса активности автора из Discord.</li>
+      <li>для сохранения выбранной цветовой темы и сезонного режима оформления;</li>
+      <li>для хранения списка созданных вами визиток на вашем устройстве;</li>
+      <li>для кэширования публичного статуса активности из Discord.</li>
     </ul>
 
-    <h2>4. Ограничение ответственности</h2>
-    <p>Все визуальные эффекты, анимации и элементы интерфейса предоставляются «как есть» (as is) в ознакомительных и развлекательных целях. Администрация оставляет за собой право изменять оформление и содержание страницы в любое время без предварительного уведомления.</p>
+    <h2>5. Ограничение ответственности</h2>
+    <p>Все визуальные эффекты, анимации и функции конструктора предоставляются «как есть» (as is). Администрация оставляет за собой право изменять дизайн, набор функций и текст настоящего соглашения в любое время без предварительного уведомления.</p>
 
     <a href="index.html" class="back-btn">← Вернуться на главную</a>
   </div>
+
   <script>
     const switcher = document.getElementById('theme-switcher');
     const dots = document.querySelectorAll('.theme-dot');
 
-    switcher.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
-    switcher.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
+    switcher.addEventListener('click', (e) => {
+      if (e.target.closest('#mute-btn')) return;
+      if (!switcher.classList.contains('open')) {
+        e.stopPropagation();
+        switcher.classList.add('open');
+        document.body.classList.add('dimmed');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.theme-switcher')) {
+        switcher.classList.remove('open');
+        document.body.classList.remove('dimmed');
+      }
+    });
 
     function applyTheme(themeName, save = true) {
       const isDimmed = document.body.classList.contains('dimmed');
@@ -388,18 +261,21 @@
       if (save) localStorage.setItem('escur_theme', themeName);
     }
 
-    const savedTheme = localStorage.getItem('escur_theme');
-    if (savedTheme) {
-      applyTheme(savedTheme, false);
-    } else {
-      applyTheme('default', false);
-    }
+    const savedTheme = localStorage.getItem('escur_theme') || 'default';
+    applyTheme(savedTheme, false);
 
-    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
+    dots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        if (!switcher.classList.contains('open')) return;
+        e.stopPropagation();
+        applyTheme(dot.dataset.theme, true);
+        switcher.classList.remove('open');
+        document.body.classList.remove('dimmed');
+      });
+    });
 
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
-
     const muteBtn = document.getElementById('mute-btn');
     const iconOn = document.getElementById('sound-on-icon');
     const iconOff = document.getElementById('sound-off-icon');
@@ -415,27 +291,20 @@
     function playClickSound() {
       if (isMuted) return;
       if (audioCtx.state === 'suspended') audioCtx.resume();
-
       const oscillator = audioCtx.createOscillator();
       const gainNode = audioCtx.createGain();
-
       oscillator.type = 'sine';
       oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
       oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
-
       gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
       gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-
       oscillator.connect(gainNode);
       gainNode.connect(audioCtx.destination);
-
       oscillator.start();
       oscillator.stop(audioCtx.currentTime + 0.04);
     }
 
-    document.querySelectorAll('a, button').forEach(item => {
-      item.addEventListener('mouseenter', playClickSound);
-    });
+    document.querySelectorAll('a, button').forEach(item => item.addEventListener('mouseenter', playClickSound));
   </script>
 </body>
 </html>
