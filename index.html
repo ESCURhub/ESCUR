@@ -1869,11 +1869,12 @@
       } catch (err) {
         saveProfileBtn.disabled = false;
         creatorHint.style.color = '#f87171';
-        creatorHint.textContent = 'Ошибка базы Firebase: проверь вкладку Rules.';
+        creatorHint.textContent = err.message || 'Ошибка при сохранении визитки.';
       }
     });
 
     (async function initAppRoute() {
+      await fetchAllCloudCards();
       if (location.hash.startsWith('#id=')) {
         const cardId = decodeURIComponent(location.hash.slice(4));
         const cloudCard = await fetchSingleCloudCard(cardId);
