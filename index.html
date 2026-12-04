@@ -619,6 +619,7 @@
             <span class="hub-arrow">→</span>
           </button>
         </div>
+        <div id="hub-limit-msg" style="display: none; margin-top: 14px; padding: 9px 12px; border-radius: 12px; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #f87171; font-size: 13px; font-weight: 700;">У вас уже есть визитка</div>
       </div>
     </div>
 
@@ -1708,7 +1709,14 @@
         useBtn.className = 'p-mini-btn accent';
         useBtn.type = 'button';
         useBtn.textContent = 'Использовать и изменить';
-        useBtn.onclick = () => openFormModal(`Новый профиль по шаблону ${tpl.name}`, 'Создать по шаблону', tpl, true);
+        useBtn.onclick = () => {
+          if (hasExistingCard()) {
+            listHint.style.color = '#f87171';
+            listHint.textContent = 'У вас уже есть визитка';
+            return;
+          }
+          openFormModal(`Новый профиль по шаблону ${tpl.name}`, 'Создать по шаблону', tpl, true);
+        };
 
         actions.appendChild(useBtn);
         modalListContainer.appendChild(row);
@@ -1774,7 +1782,29 @@
       });
     }
 
-    menuCreateBtn.addEventListener('click', () => openFormModal('Создать новую визитку', 'Создать и опубликовать', null, false));
+    const hubLimitMsg = document.getElementById('hub-limit-msg');
+    let hubLimitTimer = null;
+
+    function hasExistingCard() {
+      return savedProfiles.length > 0 || Object.keys(myOwnedKeys).length > 0;
+    }
+
+    function showLimitWarning() {
+      if (!hubLimitMsg) return;
+      hubLimitMsg.style.display = 'block';
+      clearTimeout(hubLimitTimer);
+      hubLimitTimer = setTimeout(() => {
+        hubLimitMsg.style.display = 'none';
+      }, 4000);
+    }
+
+    menuCreateBtn.addEventListener('click', () => {
+      if (hasExistingCard()) {
+        showLimitWarning();
+        return;
+      }
+      openFormModal('Создать новую визитку', 'Создать и опубликовать', null, false);
+    });
     menuEditBtn.addEventListener('click', openEditListModal);
     menuTemplatesBtn.addEventListener('click', openTemplatesModal);
     menuAvailableBtn.addEventListener('click', openAvailableModal);
@@ -1785,6 +1815,12 @@
     overlay.addEventListener('pointerdown', (e) => e.stopPropagation());
 
     saveProfileBtn.addEventListener('click', async () => {
+      if (!editingProfileId && hasExistingCard()) {
+        creatorHint.style.color = '#f87171';
+        creatorHint.textContent = 'У вас уже есть визитка';
+        return;
+      }
+
       const rawAvatar = document.getElementById('inp-avatar').value.trim();
       const cardId = editingProfileId || ('card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
       const ownerKey = myOwnedKeys[cardId] || generateOwnerKey();
@@ -1814,6 +1850,7 @@
       };
 
       saveProfileBtn.disabled = true;
+      creatorHint.style.color = 'var(--text-sub)';
       creatorHint.textContent = 'Публикация в общую базу...';
 
       try {
@@ -1831,7 +1868,8 @@
         openProfileView(profileData, true);
       } catch (err) {
         saveProfileBtn.disabled = false;
-        creatorHint.textContent = 'Ошибка базы Firebase: проверь вкладку Rules (должно быть опубликовано).';
+        creatorHint.style.color = '#f87171';
+        creatorHint.textContent = 'Ошибка базы Firebase: проверь вкладку Rules.';
       }
     });
 
