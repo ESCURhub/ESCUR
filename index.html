@@ -167,6 +167,9 @@
     }
     .default-waves svg { width: 100%; height: 100%; display: block; }
     .default-waves path { transition: fill 0.5s ease; }
+    .default-waves path:nth-child(1) { fill: rgba(var(--shot-rgb), 0.22); }
+    .default-waves path:nth-child(2) { fill: rgba(var(--shot-rgb), 0.38); }
+    .default-waves path:nth-child(3) { fill: rgba(var(--shot-rgb), 0.55); }
     body:not(.mode-default) .default-waves { opacity: 0; visibility: hidden; pointer-events: none; }
     body.mode-default .terms-section {
       background: linear-gradient(rgba(var(--shot-rgb), 0.55), rgba(var(--shot-rgb), 0.55)), #09090b;
