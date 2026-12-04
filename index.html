@@ -370,6 +370,58 @@
       .shape-bottom-left { width: 300px; height: 300px; bottom: -80px; left: -80px; }
       .shape-top-right { width: 340px; height: 340px; top: -90px; right: -90px; }
     }
+        /* Кнопка Создать и модальное окно конструктора */
+    .create-btn {
+      display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px;
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
+      backdrop-filter: blur(12px); color: var(--text-main); font-size: 13px; font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s ease;
+    }
+    .create-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+
+    .creator-overlay {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
+      padding: 16px; opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .creator-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    .creator-modal {
+      width: 100%; max-width: 390px; max-height: 90vh; overflow-y: auto;
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px;
+      padding: 22px; color: var(--text-main); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      user-select: text;
+    }
+    .creator-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .creator-header h3 { font-size: 17px; font-weight: 700; }
+    .creator-close {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--btn-border);
+      background: var(--btn-bg); color: var(--text-main); cursor: pointer; font-size: 16px;
+    }
+    .creator-field { margin-bottom: 11px; text-align: left; }
+    .creator-field label { display: block; font-size: 11px; color: var(--text-sub); margin-bottom: 4px; }
+    .creator-field input[type="text"], .creator-field input[type="url"] {
+      width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--btn-border);
+      background: rgba(0, 0, 0, 0.28); color: var(--text-main); font-size: 13px; outline: none;
+    }
+    .creator-field input:focus { border-color: var(--text-sub); }
+    .avatar-row { display: flex; gap: 8px; align-items: center; }
+    .file-pick-btn {
+      padding: 9px 11px; border-radius: 10px; border: 1px solid var(--btn-border);
+      background: var(--btn-bg); color: var(--text-main); font-size: 12px; cursor: pointer; white-space: nowrap;
+    }
+    .creator-actions { display: flex; gap: 8px; margin-top: 14px; }
+    .creator-submit {
+      flex: 1; padding: 10px 14px; border-radius: 12px; border: none;
+      background: rgb(var(--shot-rgb)); color: #09090b; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .creator-reset {
+      padding: 10px 12px; border-radius: 12px; border: 1px solid var(--btn-border);
+      background: var(--btn-bg); color: var(--text-main); font-size: 12px; cursor: pointer;
+    }
+    .creator-hint { font-size: 11px; color: var(--text-sub); margin-top: 8px; text-align: center; min-height: 15px; }
   </style>
 </head>
 <body>
@@ -410,6 +462,7 @@
   </div>
 
   <div class="top-right-controls">
+    <button class="create-btn" id="open-creator-btn" type="button">+ Создать</button>
     <div class="theme-switcher" id="theme-switcher">
       <div class="theme-dots-list">
         <button class="theme-dot active" data-theme="default" style="background: #09090b;" title="Чёрная (Obsidian)" aria-label="Чёрная"></button>
@@ -573,6 +626,63 @@
       <a href="terms.html" class="terms-link">Открыть полный текст соглашения →</a>
     </div>
   </footer>
+    <div class="creator-overlay" id="creator-overlay">
+    <div class="creator-modal">
+      <div class="creator-header">
+        <h3>Создать свою визитку</h3>
+        <button class="creator-close" id="close-creator-btn" type="button">✕</button>
+      </div>
+
+      <div class="creator-field">
+        <label>Никнейм</label>
+        <input type="text" id="inp-name" placeholder="Например: ESCUR" maxlength="28">
+      </div>
+
+      <div class="creator-field">
+        <label>Аватарка (ссылка или файл с ПК)</label>
+        <div class="avatar-row">
+          <input type="url" id="inp-avatar" placeholder="https://... картинка">
+          <label class="file-pick-btn">Файл<input type="file" id="inp-avatar-file" accept="image/*" hidden></label>
+        </div>
+      </div>
+
+      <div class="creator-field">
+        <label>Discord ID (для живой игры/статуса как у ESCUR)</label>
+        <input type="text" id="inp-discord-id" placeholder="Например: 988740247158390864">
+      </div>
+
+      <div class="creator-field">
+        <label>Или свой текст под ником (если без Discord ID)</label>
+        <input type="text" id="inp-bio" placeholder="Например: Играет в Dota 2" maxlength="45">
+      </div>
+
+      <div class="creator-field">
+        <label>Ссылка на YouTube (оставь пустым, чтобы скрыть)</label>
+        <input type="url" id="inp-yt" placeholder="https://youtube.com@...">
+      </div>
+
+      <div class="creator-field">
+        <label>Ссылка на Steam</label>
+        <input type="url" id="inp-steam" placeholder="https://steamcommunity.com...">
+      </div>
+
+      <div class="creator-field">
+        <label>Ссылка на SoundCloud</label>
+        <input type="url" id="inp-sc" placeholder="https://soundcloud.com...">
+      </div>
+
+      <div class="creator-field">
+        <label>Ссылка или ID Discord (например discord://-/users/ID)</label>
+        <input type="text" id="inp-ds" placeholder="https://discord.com...">
+      </div>
+
+      <div class="creator-actions">
+        <button class="creator-submit" id="save-profile-btn" type="button">Создать и скопировать ссылку</button>
+        <button class="creator-reset" id="reset-profile-btn" type="button" title="Вернуть профиль ESCUR">Сброс</button>
+      </div>
+      <div class="creator-hint" id="creator-hint"></div>
+    </div>
+  </div>
   <script>
     const switcher = document.getElementById('theme-switcher');
     const modeSwitcher = document.getElementById('mode-switcher');
@@ -925,6 +1035,160 @@
     }
     updateLocalTime();
     setInterval(updateLocalTime, 5000);
-  </script>
+
+      // Конструктор пользовательской визитки
+    const overlay = document.getElementById('creator-overlay');
+    const openCreatorBtn = document.getElementById('open-creator-btn');
+    const closeCreatorBtn = document.getElementById('close-creator-btn');
+    const saveProfileBtn = document.getElementById('save-profile-btn');
+    const resetProfileBtn = document.getElementById('reset-profile-btn');
+    const creatorHint = document.getElementById('creator-hint');
+    const avatarFileInput = document.getElementById('inp-avatar-file');
+
+    let activeDiscordId = DISCORD_ID;
+    let customBioText = '';
+    let uploadedAvatarData = '';
+
+    avatarFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = 160; c.height = 160;
+          const cx = c.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          cx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, 160, 160);
+          uploadedAvatarData = c.toDataURL('image/jpeg', 0.78);
+          document.getElementById('inp-avatar').value = 'Загружено с ПК ✓';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function applyCardProfile(data) {
+      if (!data) return;
+      const nameEl = document.querySelector('.card h1');
+      const avatarImg = document.querySelector('.card .avatar img');
+      const ytBtn = document.querySelector('.social-btn.youtube');
+      const steamBtn = document.querySelector('.social-btn.steam');
+      const scBtn = document.querySelector('.social-btn.soundcloud');
+      const dsBtn = document.querySelector('.social-btn.discord');
+
+      if (data.name) {
+        nameEl.textContent = data.name;
+        document.title = `${data.name} - профиль`;
+      }
+      if (data.avatar) avatarImg.src = data.avatar;
+
+      const setLink = (btn, url) => {
+        if (!btn) return;
+        if (url && url.trim()) {
+          btn.style.display = 'flex';
+          btn.href = url.trim();
+        } else {
+          btn.style.display = 'none';
+        }
+      };
+      setLink(ytBtn, data.yt);
+      setLink(steamBtn, data.steam);
+      setLink(scBtn, data.sc);
+      setLink(dsBtn, data.ds);
+
+      customBioText = data.bio || '';
+      if (data.discordId && /^\d{17,20}$/.test(data.discordId.trim())) {
+        activeDiscordId = data.discordId.trim();
+        refreshCustomDiscord();
+      } else {
+        activeDiscordId = null;
+        if (statusDotEl) {
+          statusDotEl.style.backgroundColor = '#22c55e';
+          statusDotEl.style.boxShadow = '0 0 8px #22c55e99';
+        }
+        if (activityEl) activityEl.textContent = customBioText || 'В сети';
+      }
+    }
+
+    async function refreshCustomDiscord() {
+      if (!activeDiscordId) return;
+      const targetUrl = 'https://lanyard.rest' + activeDiscordId;
+      const proxy1 = 'https://corsproxy.io?' + encodeURIComponent(targetUrl);
+      const proxy2 = 'https://allorigins.win' + encodeURIComponent(targetUrl) + '&t=' + Date.now();
+      try {
+        const data = await Promise.any([fetchFromProxy(proxy1), fetchFromProxy(proxy2)]);
+        renderDiscordData(data);
+        if (customBioText && activityEl.textContent === 'В сети') {
+          activityEl.textContent = customBioText;
+        }
+      } catch (e) {}
+    }
+    setInterval(() => {
+      if (activeDiscordId && activeDiscordId !== DISCORD_ID) refreshCustomDiscord();
+    }, 5000);
+
+    function encodeProfile(obj) {
+      const json = JSON.stringify(obj);
+      return btoa(unescape(encodeURIComponent(json)));
+    }
+    function decodeProfile(str) {
+      try {
+        return JSON.parse(decodeURIComponent(escape(atob(str))));
+      } catch (e) { return null; }
+    }
+
+    if (location.hash.startsWith('#p=')) {
+      const parsed = decodeProfile(location.hash.slice(3));
+      if (parsed) applyCardProfile(parsed);
+    }
+
+    openCreatorBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAllSwitchers();
+      overlay.classList.add('open');
+    });
+    openCreatorBtn.addEventListener('mouseenter', playClickSound);
+
+    closeCreatorBtn.addEventListener('click', () => overlay.classList.remove('open'));
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('open');
+    });
+
+    overlay.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+    saveProfileBtn.addEventListener('click', async () => {
+      const rawAvatar = document.getElementById('inp-avatar').value.trim();
+      const profile = {
+        name: document.getElementById('inp-name').value.trim() || 'User',
+        avatar: uploadedAvatarData || (rawAvatar.startsWith('http') ? rawAvatar : ''),
+        discordId: document.getElementById('inp-discord-id').value.trim(),
+        bio: document.getElementById('inp-bio').value.trim(),
+        yt: document.getElementById('inp-yt').value.trim(),
+        steam: document.getElementById('inp-steam').value.trim(),
+        sc: document.getElementById('inp-sc').value.trim(),
+        ds: document.getElementById('inp-ds').value.trim()
+      };
+
+      const hash = '#p=' + encodeProfile(profile);
+      history.replaceState(null, '', hash);
+      applyCardProfile(profile);
+
+      const shareUrl = location.origin + location.pathname + hash;
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        creatorHint.textContent = 'Ссылка скопирована! Отправь её друзьям.';
+      } catch (e) {
+        creatorHint.textContent = 'Готово! Скопируй ссылку из адресной строки браузера.';
+      }
+      setTimeout(() => overlay.classList.remove('open'), 1100);
+    });
+
+    resetProfileBtn.addEventListener('click', () => {
+      history.replaceState(null, '', location.pathname);
+      location.reload();
+    });
+</script>
 </body>
 </html>
