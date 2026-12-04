@@ -1336,24 +1336,27 @@
       }
     }
 
+    const WORKER_URL = 'https://escurhub' + '.platonpororo196.' + 'workers.dev/';
+
     async function saveCardToCloud(cardObj, ownerKey) {
-      const payload = { ...cardObj, ownerKey, updatedAt: Date.now() };
-      const res = await fetch(`${DB_URL}/cards/${encodeURIComponent(cardObj.id)}.json`, {
-        method: 'PUT',
+      const res = await fetch(WORKER_URL, {
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify({ action: 'save', card: cardObj, ownerKey })
       });
-      if (!res.ok) throw new Error('Ошибка сохранения в Firebase');
-      return payload;
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Ошибка сохранения');
+      return data.card;
     }
 
     async function deleteCardFromCloud(cardId, ownerKey) {
-      const res = await fetch(`${DB_URL}/cards/${encodeURIComponent(cardId)}.json`, {
-        method: 'PUT',
+      const res = await fetch(WORKER_URL, {
+        method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(null)
+        body: JSON.stringify({ action: 'delete', cardId, ownerKey })
       });
-      return res.ok;
+      const data = await res.json();
+      return data.success;
     }
 
     function clearForm() {
