@@ -465,9 +465,13 @@
     </svg>
   </div>
 
-  <div class="time-pill" title="Местное время (Екатеринбург)">
-    <span class="time-dot"></span>
-    <span id="ekb-time">--:--</span>
+  <div class="time-pill-wrap" id="time-pill-wrap">
+    <button class="time-pill" id="time-pill-btn" type="button" title="Нажми, чтобы выбрать часовой пояс">
+      <span class="time-dot"></span>
+      <span id="ekb-time">--:-- ЕКБ</span>
+      <span style="font-size: 10px; opacity: 0.7;">▼</span>
+    </button>
+    <div class="tz-menu" id="tz-menu"></div>
   </div>
 
   <div class="top-right-controls">
