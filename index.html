@@ -1440,6 +1440,19 @@
       }
     }
 
+    async function fetchWithTimeout(url, ms = 2500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timer);
+        return res;
+      } catch (e) {
+        clearTimeout(timer);
+        throw e;
+      }
+    }
+
     async function updateDiscordStatus() {
       if (!activeDiscordId) return;
       const targetId = activeDiscordId;
@@ -1450,7 +1463,7 @@
         () => fetchWithTimeout('https://allorigins.win' + encodeURIComponent(apiUrl) + '&_=' + Date.now(), 5000).then(r => r.json()),
         () => fetchWithTimeout('https://codetabs.com' + encodeURIComponent(apiUrl), 5000).then(r => r.json())
       ];
-      
+
       for (const getJson of sources) {
         try {
           const json = await getJson();
@@ -1464,33 +1477,6 @@
 
       if (activeDiscordId === targetId && activityEl && activityEl.textContent === 'Проверка статуса...') {
         activityEl.textContent = customBioText || 'Не в сети';
-      }
-    }
-
-      if (activeDiscordId === targetId && activityEl && activityEl.textContent === 'Проверка статуса...') {
-        activityEl.textContent = customBioText || 'Не в сети';
-      }
-    
-      if (!activeDiscordId) return;
-      const targetId = activeDiscordId;
-      try {
-        const res = await fetch(`https://lanyard.rest{targetId}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('Direct API error');
-        const json = await res.json();
-        if (json.success && json.data && activeDiscordId === targetId) {
-          renderDiscordData(json.data);
-          localStorage.setItem('escur_dc_cache_' + targetId, JSON.stringify(json.data));
-        }
-      } catch (err) {
-        try {
-          const proxyUrl = 'https://corsproxy.io?' + encodeURIComponent(`https://lanyard.rest{targetId}`);
-          const res2 = await fetch(proxyUrl);
-          const json2 = await res2.json();
-          if (json2.success && json2.data && activeDiscordId === targetId) {
-            renderDiscordData(json2.data);
-            localStorage.setItem('escur_dc_cache_' + targetId, JSON.stringify(json2.data));
-          }
-        } catch (e2) {}
       }
     }
 
