@@ -1457,14 +1457,13 @@
  async function updateDiscordStatus() {
    if (!activeDiscordId) return;
    const targetId = activeDiscordId;
-   const workerHost = ['escurhub', 'platonpororo196', 'workers', 'dev'].join('.');
-   const workerUrl = 'https://' + workerHost + '/?id=' + targetId;
+      const workerHost = ['escurhub', 'platonpororo196', 'workers', 'dev'].join('.');
+      const workerUrl = 'https://' + workerHost + '/?id=' + targetId;
 
       const sources = [
-        () => fetchWithTimeout(workerUrl, 4000).then(r => r.json()),
-        () => fetchWithTimeout(apiUrl, 2500).then(r => r.json())
+        () => fetchWithTimeout(workerUrl, 5000).then(r => r.json())
       ];
-
+  
       for (const getJson of sources) {
         try {
           const json = await getJson();
