@@ -1896,38 +1896,48 @@
       showHubHome();
     })();
   </script>
-  <!-- КРАСИВАЯ ПАНЕЛЬ РЕГИСТРАЦИИ / ВХОДА В СТИЛЕ ТВОЕГО САЙТА -->
-  <style>
+<!-- КРАСИВАЯ ПАНЕЛЬ РЕГИСТРАЦИИ / ВХОДА В СТИЛЕ ТВОЕГО САЙТА -->
+<style>
   #escurAuthOverlay {
     position: fixed;
     inset: 0;
     z-index: 90;
-    background: rgba(0, 0, 0, 0.56);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     display: none;
     align-items: center;
     justify-content: center;
     padding: 74px 16px 56px;
     box-sizing: border-box;
-    animation: authFadeIn 0.28s ease;
+    pointer-events: none;
+    animation: authFadeIn 0.25s ease;
   }
   @keyframes authFadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  body.auth-locked .hub-card,
+  body.auth-locked .main-card,
+  body.auth-locked #hubView,
+  body.auth-locked .card {
+    filter: blur(10px) brightness(0.45);
+    pointer-events: none;
+    transition: filter 0.3s ease;
   }
   .escur-auth-card {
+    pointer-events: auto;
     width: 100%;
     max-width: 390px;
-    background: var(--card-bg, rgba(20, 20, 26, 0.85));
+    background: var(--card-bg, rgba(18, 18, 22, 0.92));
     border: 1px solid var(--border, rgba(255, 255, 255, 0.12));
     border-radius: 24px;
     padding: 30px 26px 24px;
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 35px color-mix(in srgb, var(--accent, #7c5cff) 22%, transparent);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     color: var(--text-main, #fff);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    transition: all 0.35s ease;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: background 0.35s ease, border-color 0.35s ease, color 0.35s ease;
   }
   .escur-auth-badge {
     display: inline-block;
@@ -1937,9 +1947,9 @@
     font-weight: 700;
     letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: var(--accent, #7c5cff);
-    background: color-mix(in srgb, var(--accent, #7c5cff) 16%, transparent);
-    border: 1px solid color-mix(in srgb, var(--accent, #7c5cff) 34%, transparent);
+    color: var(--text-main, #fff);
+    background: var(--btn-bg, rgba(255, 255, 255, 0.08));
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
     margin-bottom: 10px;
   }
   .escur-google-btn {
@@ -1959,7 +1969,7 @@
     transition: 0.2s;
   }
   .escur-google-btn:hover {
-    border-color: var(--accent, #7c5cff);
+    border-color: var(--text-main, #fff);
     background: var(--btn-hover, rgba(255, 255, 255, 0.12));
     transform: translateY(-1px);
   }
@@ -1977,27 +1987,25 @@
     transition: 0.2s;
   }
   .escur-auth-inp:focus {
-    border-color: var(--accent, #7c5cff);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #7c5cff) 18%, transparent);
+    border-color: var(--text-main, #fff);
   }
   .escur-auth-submit {
     width: 100%;
     padding: 13px;
     border-radius: 14px;
-    border: none;
-    background: var(--accent, #7c5cff);
-    color: #fff;
+    border: 1px solid var(--border, rgba(255, 255, 255, 0.18));
+    background: rgb(var(--shot-rgb, 255, 255, 255));
+    color: #0b0b0e;
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    box-shadow: 0 8px 24px color-mix(in srgb, var(--accent, #7c5cff) 45%, transparent);
     transition: 0.2s;
   }
   .escur-auth-submit:hover {
-    filter: brightness(1.08);
+    filter: brightness(0.92);
     transform: translateY(-1px);
   }
-  .top-controls, .top-bar, .controls-bar, .clock, .theme-switcher, .season-switcher, footer, .footer {
+  .top-controls, .top-bar, .controls-bar, .clock, .time-pill, .theme-switcher, .season-switcher, .sound-btn, .waves, .bottom-waves, footer, .footer {
     z-index: 150 !important;
   }
 </style>
@@ -2058,17 +2066,23 @@
 
   if (!authUser && !location.hash.startsWith('#id=')) {
     overlay.style.display = 'flex';
+    document.body.classList.add('auth-locked');
   }
 
   function finishLogin(user) {
     authUser = user;
     localStorage.setItem('escur_auth_user', JSON.stringify(user));
     overlay.style.display = 'none';
+    document.body.classList.remove('auth-locked');
     location.reload();
   }
 
   window.saveCardToCloud = async function(cardObj) {
-    if (!authUser) { overlay.style.display = 'flex'; throw new Error('Сначала войди в аккаунт!'); }
+    if (!authUser) {
+      overlay.style.display = 'flex';
+      document.body.classList.add('auth-locked');
+      throw new Error('Сначала войди в аккаунт!');
+    }
     const res = await fetch(W_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
