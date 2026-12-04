@@ -1220,6 +1220,8 @@
       guideArrow.textContent = guideBox.classList.contains('open') ? '▲' : '▼';
     });
 
+    const DB_URL = 'https://escurbio-default-rtdb.europe-west1.firebasedatabase.app';
+
     const TEMPLATES = [
       {
         id: 'escur_default',
@@ -1247,8 +1249,12 @@
 
     const ALL_INPUT_IDS = ['inp-name', 'inp-avatar', 'inp-discord-id', 'inp-bio', 'inp-yt', 'inp-steam', 'inp-sc', 'inp-ds', 'inp-tg', 'inp-twitch', 'inp-tiktok', 'inp-spotify', 'inp-vk', 'inp-github', 'inp-kick', 'inp-instagram', 'inp-twitter', 'inp-reddit', 'inp-roblox', 'inp-da'];
 
+    let myOwnedKeys = {};
+    try { myOwnedKeys = JSON.parse(localStorage.getItem('escur_owned_keys') || '{}'); } catch (e) {}
     let savedProfiles = [];
     try { savedProfiles = JSON.parse(localStorage.getItem('escur_saved_profiles') || '[]'); } catch (e) {}
+    let cloudCardsCache = [];
+
     let editingProfileId = null;
     let activeDiscordId = null;
     let customBioText = '';
@@ -1256,8 +1262,70 @@
     let uploadedAvatarData = '';
     let lanyardSocket = null;
     let lanyardHeartbeat = null;
-    function persistProfiles() {
+
+    function persistLocalState() {
+      localStorage.setItem('escur_owned_keys', JSON.stringify(myOwnedKeys));
       localStorage.setItem('escur_saved_profiles', JSON.stringify(savedProfiles));
+    }
+
+    function generateOwnerKey() {
+      return 'own_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    }
+
+    async function fetchAllCloudCards() {
+      try {
+        const res = await fetch(`${DB_URL}/cards.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('DB read error');
+        const raw = await res.json();
+        if (!raw || typeof raw !== 'object') {
+          cloudCardsCache = [];
+          return [];
+        }
+        const list = Object.entries(raw).map(([id, val]) => ({ ...val, id }));
+        list.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+        cloudCardsCache = list;
+
+        // Синхронизируем локальный список своих визиток с облаком
+        const myIds = Object.keys(myOwnedKeys);
+        if (myIds.length > 0) {
+          savedProfiles = list.filter(item => myOwnedKeys[item.id]);
+          persistLocalState();
+        }
+        return list;
+      } catch (e) {
+        return cloudCardsCache;
+      }
+    }
+
+    async function fetchSingleCloudCard(cardId) {
+      try {
+        const res = await fetch(`${DB_URL}/cards/${encodeURIComponent(cardId)}.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data ? { ...data, id: cardId } : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function saveCardToCloud(cardObj, ownerKey) {
+      const payload = { ...cardObj, ownerKey, updatedAt: Date.now() };
+      const res = await fetch(`${DB_URL}/cards/${encodeURIComponent(cardObj.id)}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Ошибка сохранения в Firebase');
+      return payload;
+    }
+
+    async function deleteCardFromCloud(cardId, ownerKey) {
+      const res = await fetch(`${DB_URL}/cards/${encodeURIComponent(cardId)}.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(null)
+      });
+      return res.ok;
     }
 
     function clearForm() {
@@ -1310,7 +1378,6 @@
       };
       reader.readAsDataURL(file);
     });
-
     function renderDiscordData(data) {
       if (!data) return;
       const statusInfo = statusColors[data.discord_status] || statusColors.offline;
@@ -1452,6 +1519,7 @@
 
       if (pushHash) {
         if (data.id === 'escur_default') history.replaceState(null, '', '#p=escur');
+        else if (data.id && data.id.startsWith('card_')) history.replaceState(null, '', '#id=' + encodeURIComponent(data.id));
         else history.replaceState(null, '', '#p=' + encodeProfile(data));
       }
     }
@@ -1499,6 +1567,7 @@
       closeAllSwitchers();
       modalMainTitle.textContent = modeTitle;
       saveProfileBtn.textContent = submitText;
+      saveProfileBtn.disabled = false;
       creatorHint.textContent = '';
       modalListView.style.display = 'none';
       modalFormView.style.display = 'block';
@@ -1509,56 +1578,65 @@
       overlay.classList.add('open');
     }
 
-    function openEditListModal() {
+    async function openEditListModal() {
       closeAllSwitchers();
       modalMainTitle.textContent = 'Изменить мои визитки';
-      listHint.textContent = '';
+      listHint.textContent = 'Загрузка твоих визиток...';
       modalFormView.style.display = 'none';
       modalListView.style.display = 'block';
+      modalListContainer.innerHTML = '<div class="empty-msg">Синхронизация с базой...</div>';
+      overlay.classList.add('open');
+
+      await fetchAllCloudCards();
+      listHint.textContent = '';
       modalListContainer.innerHTML = '';
 
       if (savedProfiles.length === 0) {
-        modalListContainer.innerHTML = '<div class="empty-msg">У тебя пока нет созданных визиток. Нажми «+ Создать» в главном меню или выбери «Шаблоны».</div>';
-      } else {
-        savedProfiles.forEach((p) => {
-          const row = document.createElement('div');
-          row.className = 'profile-item';
-          row.innerHTML = `
-            <div class="profile-item-info">
-              <img class="profile-item-ava" src="${p.avatar || DEFAULT_ESCUR.avatar}" alt="">
-              <div class="profile-item-texts">
-                <div class="profile-item-name">${p.name}</div>
-                <div class="profile-item-sub">${p.bio || 'Персональная визитка'}</div>
-              </div>
-            </div>
-            <div class="profile-item-actions"></div>
-          `;
-          const actions = row.querySelector('.profile-item-actions');
-
-          const editBtn = document.createElement('button');
-          editBtn.className = 'p-mini-btn accent';
-          editBtn.type = 'button';
-          editBtn.textContent = 'Изменить';
-          editBtn.onclick = () => openFormModal(`Редактирование: ${p.name}`, 'Сохранить изменения', p, false);
-
-          const delBtn = document.createElement('button');
-          delBtn.className = 'p-mini-btn del';
-          delBtn.type = 'button';
-          delBtn.textContent = '✕';
-          delBtn.title = 'Удалить';
-          delBtn.onclick = () => {
-            savedProfiles = savedProfiles.filter(item => item.id !== p.id);
-            persistProfiles();
-            openEditListModal();
-            listHint.textContent = `Визитка «${p.name}» удалена`;
-          };
-
-          actions.appendChild(editBtn);
-          actions.appendChild(delBtn);
-          modalListContainer.appendChild(row);
-        });
+        modalListContainer.innerHTML = '<div class="empty-msg">У тебя пока нет созданных визиток в этом браузере. Нажми «+ Создать» или выбери «Шаблоны».</div>';
+        return;
       }
-      overlay.classList.add('open');
+
+      savedProfiles.forEach((p) => {
+        const row = document.createElement('div');
+        row.className = 'profile-item';
+        row.innerHTML = `
+          <div class="profile-item-info">
+            <img class="profile-item-ava" src="${p.avatar || DEFAULT_ESCUR.avatar}" alt="">
+            <div class="profile-item-texts">
+              <div class="profile-item-name">${p.name}</div>
+              <div class="profile-item-sub">${p.bio || 'Твоя визитка'}</div>
+            </div>
+          </div>
+          <div class="profile-item-actions"></div>
+        `;
+        const actions = row.querySelector('.profile-item-actions');
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'p-mini-btn accent';
+        editBtn.type = 'button';
+        editBtn.textContent = 'Изменить';
+        editBtn.onclick = () => openFormModal(`Редактирование: ${p.name}`, 'Сохранить изменения', p, false);
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'p-mini-btn del';
+        delBtn.type = 'button';
+        delBtn.textContent = '✕';
+        delBtn.title = 'Удалить';
+        delBtn.onclick = async () => {
+          delBtn.disabled = true;
+          await deleteCardFromCloud(p.id, myOwnedKeys[p.id]);
+          delete myOwnedKeys[p.id];
+          savedProfiles = savedProfiles.filter(item => item.id !== p.id);
+          cloudCardsCache = cloudCardsCache.filter(item => item.id !== p.id);
+          persistLocalState();
+          openEditListModal();
+          listHint.textContent = `Визитка «${p.name}» удалена`;
+        };
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        modalListContainer.appendChild(row);
+      });
     }
     function openTemplatesModal() {
       closeAllSwitchers();
@@ -1596,15 +1674,20 @@
       overlay.classList.add('open');
     }
 
-    function openAvailableModal() {
+    async function openAvailableModal() {
       closeAllSwitchers();
       modalMainTitle.textContent = 'Доступные визитки';
-      listHint.textContent = 'Режим просмотра: изменять визитки могут только их владельцы';
+      listHint.textContent = 'Загрузка общего каталога из базы...';
       modalFormView.style.display = 'none';
       modalListView.style.display = 'block';
+      modalListContainer.innerHTML = '<div class="empty-msg">Загружаем визитки пользователей...</div>';
+      overlay.classList.add('open');
+
+      const cloudList = await fetchAllCloudCards();
+      listHint.textContent = 'Режим просмотра: изменять визитки могут только их владельцы';
       modalListContainer.innerHTML = '';
 
-      const allPublic = [DEFAULT_ESCUR, ...savedProfiles];
+      const allPublic = [DEFAULT_ESCUR, ...cloudList];
       allPublic.forEach((p) => {
         const isOfficial = p.id === 'escur_default';
         const row = document.createElement('div');
@@ -1635,7 +1718,7 @@
         copyBtn.type = 'button';
         copyBtn.textContent = 'Ссылка';
         copyBtn.onclick = async () => {
-          const hash = isOfficial ? '#p=escur' : '#p=' + encodeProfile(p);
+          const hash = isOfficial ? '#p=escur' : '#id=' + encodeURIComponent(p.id);
           try {
             await navigator.clipboard.writeText(location.origin + location.pathname + hash);
             listHint.textContent = `Ссылка на «${p.name}» скопирована!`;
@@ -1646,10 +1729,9 @@
         actions.appendChild(copyBtn);
         modalListContainer.appendChild(row);
       });
-
-      overlay.classList.add('open');
     }
-    menuCreateBtn.addEventListener('click', () => openFormModal('Создать новую визитку', 'Создать и открыть визитку', null, false));
+
+    menuCreateBtn.addEventListener('click', () => openFormModal('Создать новую визитку', 'Создать и опубликовать', null, false));
     menuEditBtn.addEventListener('click', openEditListModal);
     menuTemplatesBtn.addEventListener('click', openTemplatesModal);
     menuAvailableBtn.addEventListener('click', openAvailableModal);
@@ -1661,8 +1743,11 @@
 
     saveProfileBtn.addEventListener('click', async () => {
       const rawAvatar = document.getElementById('inp-avatar').value.trim();
+      const cardId = editingProfileId || ('card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
+      const ownerKey = myOwnedKeys[cardId] || generateOwnerKey();
+
       const profileData = {
-        id: editingProfileId || ('p_' + Date.now()),
+        id: cardId,
         name: document.getElementById('inp-name').value.trim() || 'User',
         avatar: uploadedAvatarData || (rawAvatar.startsWith('http') || rawAvatar.endsWith('.jpg') || rawAvatar.endsWith('.png') ? rawAvatar : ''),
         discordId: document.getElementById('inp-discord-id').value.trim(),
@@ -1685,27 +1770,45 @@
         da: document.getElementById('inp-da').value.trim()
       };
 
-      if (editingProfileId) {
-        const idx = savedProfiles.findIndex(item => item.id === editingProfileId);
-        if (idx !== -1) savedProfiles[idx] = profileData;
-      } else {
-        savedProfiles.push(profileData);
-      }
+      saveProfileBtn.disabled = true;
+      creatorHint.textContent = 'Публикация в общую базу...';
 
-      persistProfiles();
-      const hash = '#p=' + encodeProfile(profileData);
-      try { await navigator.clipboard.writeText(location.origin + location.pathname + hash); } catch (e) {}
-      closeCreatorModal();
-      openProfileView(profileData, true);
+      try {
+        await saveCardToCloud(profileData, ownerKey);
+        myOwnedKeys[cardId] = ownerKey;
+
+        const idx = savedProfiles.findIndex(item => item.id === cardId);
+        if (idx !== -1) savedProfiles[idx] = profileData;
+        else savedProfiles.push(profileData);
+        persistLocalState();
+
+        const hash = '#id=' + encodeURIComponent(cardId);
+        try { await navigator.clipboard.writeText(location.origin + location.pathname + hash); } catch (e) {}
+        closeCreatorModal();
+        openProfileView(profileData, true);
+      } catch (err) {
+        saveProfileBtn.disabled = false;
+        creatorHint.textContent = 'Ошибка базы Firebase: проверь вкладку Rules (должно быть опубликовано).';
+      }
     });
 
-    if (location.hash.startsWith('#p=')) {
-      const parsed = decodeProfile(location.hash.slice(3));
-      if (parsed) openProfileView(parsed, false);
-      else showHubHome();
-    } else {
+    (async function initAppRoute() {
+      if (location.hash.startsWith('#id=')) {
+        const cardId = decodeURIComponent(location.hash.slice(4));
+        const cloudCard = await fetchSingleCloudCard(cardId);
+        if (cloudCard) {
+          openProfileView(cloudCard, false);
+          return;
+        }
+      } else if (location.hash.startsWith('#p=')) {
+        const parsed = decodeProfile(location.hash.slice(3));
+        if (parsed) {
+          openProfileView(parsed, false);
+          return;
+        }
+      }
       showHubHome();
-    }
+    })();
   </script>
 </body>
 </html>
