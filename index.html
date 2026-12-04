@@ -227,39 +227,94 @@
     body.dimmed .screen-dimmer { opacity: 1; }
 
     .time-pill-wrap {
-      position: fixed; top: 20px; left: 20px; z-index: 30;
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 40;
+      pointer-events: auto;
     }
     .time-pill {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px 14px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
-      backdrop-filter: blur(12px); font-size: 13px; font-weight: 500; color: var(--text-main);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); cursor: pointer;
-      transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 99px;
+      backdrop-filter: blur(12px);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
     }
-    .time-pill:hover { background: var(--btn-hover); transform: translateY(-1px); }
+    .time-pill:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+    }
+    .time-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulseTime 2s infinite;
     }
     .tz-menu {
-      position: absolute; top: 46px; left: 0; width: 215px; max-height: 270px; overflow-y: auto;
-      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
-      padding: 6px; backdrop-filter: blur(16px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
-      opacity: 0; visibility: hidden; transform: translateY(-6px); pointer-events: none;
+      position: absolute;
+      top: 46px;
+      left: 0;
+      width: 220px;
+      max-height: 270px;
+      overflow-y: auto;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 6px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-6px);
+      pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
     }
-    .tz-menu.open { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+    .tz-menu.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
     .tz-menu::-webkit-scrollbar { width: 4px; }
     .tz-menu::-webkit-scrollbar-thumb { background: var(--btn-border); border-radius: 10px; }
     .tz-item {
-      width: 100%; display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 10px; border: none; border-radius: 10px; background: transparent;
-      color: var(--text-main); font-size: 12.5px; text-align: left; cursor: pointer;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      font-family: inherit;
+      color: var(--text-main);
+      font-size: 12.5px;
+      text-align: left;
+      cursor: pointer;
       transition: background 0.18s ease;
     }
     .tz-item:hover { background: var(--btn-hover); }
-    .tz-item.active { background: var(--btn-hover); color: rgb(var(--shot-rgb)); font-weight: 700; }
-    .tz-offset { font-size: 11px; color: var(--text-sub); }
-
-    .time-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: pulseTime 2s infinite;
+    .tz-item.active {
+      background: var(--btn-hover);
+      color: rgb(var(--shot-rgb));
+      font-weight: 700;
+    }
+    .tz-offset {
+      font-size: 11px;
+      color: var(--text-sub);
     }
     @keyframes pulseTime { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
