@@ -167,14 +167,35 @@
     }
     .default-waves svg { width: 100%; height: 100%; display: block; }
     .default-waves path { transition: fill 0.5s ease; }
-    .default-waves path:nth-child(1) { fill: rgba(var(--shot-rgb), 0.22) !important; }
-    .default-waves path:nth-child(2) { fill: rgba(var(--shot-rgb), 0.38) !important; }
-    .default-waves path:nth-child(3) { fill: rgba(var(--shot-rgb), 0.55) !important; }
+    .default-waves {
+      position: absolute; bottom: -2px; left: 0; width: 100%; height: 120px;
+      pointer-events: none; z-index: 4; overflow: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .default-waves svg { width: 100%; height: 100%; display: block; }
+    .default-waves path { transition: fill 0.5s ease; }
+    .default-waves { --wave-rgb: 161, 161, 170; }
+    [data-theme="sapphire"] .default-waves, body[data-theme="sapphire"] .default-waves { --wave-rgb: 56, 189, 248; }
+    [data-theme="amber"] .default-waves, body[data-theme="amber"] .default-waves { --wave-rgb: 251, 191, 36; }
+    [data-theme="ruby"] .default-waves, body[data-theme="ruby"] .default-waves { --wave-rgb: 244, 63, 94; }
+    [data-theme="emerald"] .default-waves, body[data-theme="emerald"] .default-waves { --wave-rgb: 16, 185, 129; }
+    [data-theme="amethyst"] .default-waves, body[data-theme="amethyst"] .default-waves { --wave-rgb: 168, 85, 247; }
+
+    .default-waves path:nth-child(1) { fill: rgba(var(--wave-rgb), 0.18) !important; }
+    .default-waves path:nth-child(2) { fill: rgba(var(--wave-rgb), 0.34) !important; }
+    .default-waves path:nth-child(3) { fill: rgba(var(--wave-rgb), 0.52) !important; }
     body:not(.mode-default) .default-waves { opacity: 0; visibility: hidden; pointer-events: none; }
     body.mode-default .terms-section {
-      background: linear-gradient(rgba(var(--shot-rgb), 0.55), rgba(var(--shot-rgb), 0.55)), #09090b;
+      --wave-rgb: 161, 161, 170;
+      background: linear-gradient(rgba(var(--wave-rgb), 0.52), rgba(var(--wave-rgb), 0.52)), #09090b;
       border-top: none;
     }
+    body.mode-default[data-theme="sapphire"] .terms-section { --wave-rgb: 56, 189, 248; }
+    body.mode-default[data-theme="amber"] .terms-section { --wave-rgb: 251, 191, 36; }
+    body.mode-default[data-theme="ruby"] .terms-section { --wave-rgb: 244, 63, 94; }
+    body.mode-default[data-theme="emerald"] .terms-section { --wave-rgb: 16, 185, 129; }
+    body.mode-default[data-theme="amethyst"] .terms-section { --wave-rgb: 168, 85, 247; }
+
 
     .bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
     .shape-bottom-left { position: absolute; bottom: -170px; left: -150px; width: 620px; height: 620px; animation: spinSlow 60s linear infinite; }
