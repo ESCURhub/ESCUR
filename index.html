@@ -160,6 +160,16 @@
 
     body:not(.mode-default) .bg-shapes { opacity: 0; visibility: hidden; pointer-events: none; }
 
+        .default-waves {
+      position: absolute; bottom: -2px; left: 0; width: 100%; height: 120px;
+      pointer-events: none; z-index: 4; overflow: hidden;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .default-waves svg { width: 100%; height: 100%; display: block; }
+    .default-waves path { transition: fill 0.5s ease; }
+    body:not(.mode-default) .default-waves { opacity: 0; visibility: hidden; pointer-events: none; }
+
+
     .bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
     .shape-bottom-left { position: absolute; bottom: -170px; left: -150px; width: 620px; height: 620px; animation: spinSlow 60s linear infinite; }
     .shape-top-right { position: absolute; top: -150px; right: -130px; width: 580px; height: 580px; animation: spinReverse 70s linear infinite; }
@@ -530,8 +540,15 @@
         <path d="M0,92 Q180,72 360,92 T720,92 T1080,92 T1440,92 L1440,120 L0,120 Z" fill="#0284c7"></path>
       </svg>
     </div>
-  </section>
-
+    <div class="default-waves">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path d="M0,62 Q180,35 360,62 T720,62 T1080,62 T1440,62 L1440,120 L0,120 Z" fill="rgba(var(--shot-rgb), 0.14)"></path>
+        <path d="M0,78 Q240,105 480,78 T960,78 T1440,78 L1440,120 L0,120 Z" fill="rgba(var(--shot-rgb), 0.28)"></path>
+        <path d="M0,92 Q180,72 360,92 T720,92 T1080,92 T1440,92 L1440,120 L0,120 Z" fill="rgba(var(--shot-rgb), 0.52)"></path>
+      </svg>
+    </div>
+      </section>
+  
   <footer class="terms-section">
     <div class="terms-box">
       <h2>Пользовательское соглашение</h2>
@@ -683,18 +700,45 @@
       return getComputedStyle(document.body).getPropertyValue('--shot-rgb').trim() || '212, 212, 216';
     }
 
-    window.addEventListener('pointerdown', (e) => {
-      if (
-        e.target.closest('.social-btn') || e.target.closest('.top-right-controls') ||
-        e.target.closest('.drift-decor') || e.target.closest('.time-pill') || e.target.closest('.terms-section')
-      ) return;
+    let fireInterval = null;
+    let aimX = 0, aimY = 0;
+
+    function fireProjectile(targetX, targetY) {
       const startX = width / 2 + (Math.random() - 0.5) * 200, startY = height + 20;
-      const targetX = e.clientX, targetY = e.clientY, frames = 22;
+      const frames = 22;
       projectiles.push({
         x: startX, y: startY, vx: (targetX - startX) / frames, vy: (targetY - startY) / frames,
         targetX, targetY, life: frames, maxLife: frames, rgb: getShotRgb(currentMode)
       });
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      aimX = e.clientX;
+      aimY = e.clientY;
     });
+
+    window.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      if (
+        e.target.closest('.social-btn') || e.target.closest('.top-right-controls') ||
+        e.target.closest('.drift-decor') || e.target.closest('.time-pill') || e.target.closest('.terms-section')
+      ) return;
+      aimX = e.clientX;
+      aimY = e.clientY;
+      fireProjectile(aimX, aimY);
+      clearInterval(fireInterval);
+      fireInterval = setInterval(() => fireProjectile(aimX, aimY), 25);
+    });
+
+    const stopFiring = () => {
+      clearInterval(fireInterval);
+      fireInterval = null;
+    };
+
+    window.addEventListener('pointerup', stopFiring);
+    window.addEventListener('pointercancel', stopFiring);
+    window.addEventListener('blur', stopFiring);
+    
     function createSplash(x, y, rgb) {
       for (let i = 0; i < 22; i++) {
         const angle = Math.random() * Math.PI * 2, speed = Math.random() * 4.5 + 1.5;
