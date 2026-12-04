@@ -137,14 +137,10 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg-grad);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      user-select: none;
+      background: var(--bg-grad); color: var(--text-main);
+      min-height: 100vh; overflow-x: hidden; user-select: none;
       transition: background 0.5s ease, color 0.4s ease;
     }
-
     .garland-wrap, .snow-drifts, .winter-decor,
     .summer-leaves, .summer-sun, .ocean-waves, .summer-decor,
     .bg-shapes, .default-waves { transition: opacity 0.45s ease, visibility 0.45s ease; }
@@ -160,7 +156,6 @@
 
     body:not(.mode-default) .bg-shapes,
     body:not(.mode-default) .default-waves { opacity: 0; visibility: hidden; pointer-events: none; }
-
     .default-waves {
       position: absolute; bottom: -2px; left: 0; width: 100%; height: 120px;
       pointer-events: none; z-index: 4; overflow: hidden;
@@ -170,6 +165,7 @@
     .default-waves path:nth-child(1) { fill: rgba(var(--shot-rgb), 0.16) !important; }
     .default-waves path:nth-child(2) { fill: rgba(var(--shot-rgb), 0.32) !important; }
     .default-waves path:nth-child(3) { fill: color-mix(in srgb, rgb(var(--shot-rgb)) 48%, #09090b) !important; }
+
     .bg-shapes { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
     .shape-bottom-left { position: absolute; bottom: -170px; left: -150px; width: 620px; height: 620px; animation: spinSlow 60s linear infinite; }
     .shape-top-right { position: absolute; top: -150px; right: -130px; width: 580px; height: 580px; animation: spinReverse 70s linear infinite; }
@@ -215,20 +211,15 @@
     }
     .terms-link:hover { opacity: 0.75; }
 
-    body.mode-default .terms-section {
-      background: color-mix(in srgb, rgb(var(--shot-rgb)) 48%, #09090b);
-      border-top: none;
-    }
+    body.mode-default .terms-section { background: color-mix(in srgb, rgb(var(--shot-rgb)) 48%, #09090b); border-top: none; }
     body.mode-winter .terms-section { background: #ffffff; color: #18181b; border-top: none; }
     body.mode-winter .terms-box h2 { color: #09090b; }
     body.mode-winter .terms-box p { color: #52525b; }
     body.mode-winter .terms-link { color: #2563eb; border-bottom-color: #2563eb; }
-
     body.mode-summer .terms-section { background: #0284c7; color: #f0f9ff; border-top: none; }
     body.mode-summer .terms-box h2 { color: #ffffff; }
     body.mode-summer .terms-box p { color: #e0f2fe; }
     body.mode-summer .terms-link { color: #fef08a; border-bottom-color: #fef08a; }
-
     .screen-dimmer {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(4px);
       opacity: 0; pointer-events: none; z-index: 25; transition: opacity 0.35s ease;
@@ -249,6 +240,7 @@
     .top-right-controls {
       position: fixed; top: 20px; right: 20px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
     }
+
     .mode-switcher, .theme-switcher {
       display: flex; align-items: center; height: 40px; padding: 7px 10px; background: var(--card-bg);
       border: 1px solid var(--card-border); border-radius: 99px; backdrop-filter: blur(12px);
@@ -280,14 +272,10 @@
     .theme-switcher.open .theme-dot:hover { transform: scale(1.18); }
     .theme-switcher.open .theme-dot.active { transform: scale(1.2); }
 
-    .switcher-divider.sound-divider {
-      width: 1px; height: 16px; margin: 0 7px; opacity: 1; background: var(--btn-border); transition: background 0.4s ease;
-    }
-
+    .switcher-divider.sound-divider { width: 1px; height: 16px; margin: 0 7px; opacity: 1; background: var(--btn-border); }
     .mute-btn {
       width: 24px; height: 24px; border-radius: 50%; border: none; background: transparent; color: var(--text-main);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
-      transition: color 0.4s ease, background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
     }
     .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
     .mute-btn.muted { opacity: 0.5; }
@@ -303,32 +291,27 @@
     .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 3px 14px #ffa502; animation-delay: 1.35s; }
     @keyframes glow { 0% { opacity: 0.35; filter: brightness(0.8); } 100% { opacity: 1; filter: brightness(1.2); } }
 
-    .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 325px; }
+    .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 345px; }
     .card-aura {
       position: absolute; inset: -35px; background: radial-gradient(circle, var(--aura-color) 0%, transparent 70%);
       filter: blur(28px); z-index: -1; pointer-events: none; transition: background 0.5s ease;
     }
-
     .card {
       position: relative; width: 100%; text-align: center; background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 20px; padding: 36px 24px 28px; backdrop-filter: blur(14px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-      transition: background 0.4s ease, border-color 0.4s ease;
     }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
     .avatar {
       width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--avatar-bg);
       border: 2px solid var(--card-border); display: flex; align-items: center; justify-content: center;
-      font-size: 36px; font-weight: bold; color: var(--text-main); transition: background 0.4s ease, border-color 0.4s ease;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .status {
       position: absolute; bottom: 4px; right: 4px; width: 18px; height: 18px; background-color: #71717a;
       border: 3px solid var(--status-border); border-radius: 50%; box-shadow: 0 0 8px rgba(113, 113, 122, 0.5);
-      transition: background-color 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
     }
     h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; letter-spacing: 0.5px; }
-    p { font-size: 13px; color: var(--text-sub); margin-bottom: 24px; transition: color 0.4s ease; }
-
+    p { font-size: 13px; color: var(--text-sub); margin-bottom: 24px; }
     .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 20px; border-top: 1px solid var(--btn-border); }
     .social-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--btn-bg); border: 1px solid var(--btn-border); text-decoration: none; transition: all 0.2s ease; }
     .social-btn:hover { transform: translateY(-3px); background: var(--btn-hover); }
@@ -343,10 +326,14 @@
     .spotify { color: #1DB954; } .spotify:hover { border-color: #1DB954; box-shadow: 0 4px 15px rgba(29, 185, 84, 0.3); }
     .vk { color: #0077FF; } .vk:hover { border-color: #0077FF; box-shadow: 0 4px 15px rgba(0, 119, 255, 0.3); }
     .github { color: #e4e4e7; } .github:hover { border-color: #e4e4e7; box-shadow: 0 4px 15px rgba(228, 228, 231, 0.25); }
-    .drift-decor {
-      position: absolute; bottom: 22px; z-index: 5; cursor: pointer;
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease, visibility 0.45s ease;
-    }
+    .kick { color: #53FC18; } .kick:hover { border-color: #53FC18; box-shadow: 0 4px 15px rgba(83, 252, 24, 0.3); }
+    .instagram { color: #E4405F; } .instagram:hover { border-color: #E4405F; box-shadow: 0 4px 15px rgba(228, 64, 95, 0.3); }
+    .twitter { color: #e4e4e7; } .twitter:hover { border-color: #e4e4e7; box-shadow: 0 4px 15px rgba(228, 228, 231, 0.25); }
+    .reddit { color: #FF4500; } .reddit:hover { border-color: #FF4500; box-shadow: 0 4px 15px rgba(255, 69, 0, 0.3); }
+    .roblox { color: #e4e4e7; } .roblox:hover { border-color: #e4e4e7; box-shadow: 0 4px 15px rgba(228, 228, 231, 0.25); }
+    .donationalerts { color: #F57C00; } .donationalerts:hover { border-color: #F57C00; box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3); }
+
+    .drift-decor { position: absolute; bottom: 22px; z-index: 5; cursor: pointer; transition: transform 0.25s ease, opacity 0.45s ease, visibility 0.45s ease; }
     .drift-decor:hover { transform: translateY(-6px) scale(1.06); }
     .decor-left { left: 10%; }
     .decor-right { right: 10%; }
@@ -359,124 +346,85 @@
       .summer-sun { width: 64px; height: 64px; top: 68px; left: 6%; }
       .shape-bottom-left { width: 300px; height: 300px; bottom: -80px; left: -80px; }
       .shape-top-right { width: 340px; height: 340px; top: -90px; right: -90px; }
-      .socials-grid { grid-template-columns: 1fr; }
+      .socials-grid { grid-template-columns: 1fr !important; }
     }
 
     .create-btn {
       display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px;
       background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
       backdrop-filter: blur(12px); color: var(--text-main); font-size: 13px; font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); cursor: pointer;
-      transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); cursor: pointer; transition: all 0.2s ease;
     }
     .create-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
 
     .creator-overlay {
-      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72);
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
-      padding: 16px; opacity: 0; visibility: hidden; pointer-events: none;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+      padding: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease;
     }
     .creator-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
     .creator-modal {
-      width: 100%; max-width: 430px; max-height: 88vh; overflow-y: auto;
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
       background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px;
-      padding: 22px; color: var(--text-main); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-      user-select: text;
+      padding: 24px; color: var(--text-main); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); user-select: text;
     }
-    .creator-modal::-webkit-scrollbar { width: 5px; }
-    .creator-modal::-webkit-scrollbar-thumb { background: var(--btn-border); border-radius: 10px; }
-
     .creator-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .creator-header h3 { font-size: 17px; font-weight: 700; }
+    .creator-header h3 { font-size: 18px; font-weight: 700; }
     .creator-close {
       width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--btn-border);
       background: var(--btn-bg); color: var(--text-main); cursor: pointer; font-size: 15px;
-      display: flex; align-items: center; justify-content: center;
     }
-    .creator-close:hover { background: var(--btn-hover); }
 
-    .profiles-section {
-      margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--btn-border);
+    .guide-box { margin-bottom: 14px; border-radius: 14px; border: 1px solid var(--btn-border); background: rgba(255, 255, 255, 0.03); text-align: left; }
+    .guide-toggle {
+      width: 100%; padding: 11px 14px; background: transparent; border: none; color: var(--text-main);
+      font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
     }
-    .profiles-top-row {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
-    }
-    .profiles-title { font-size: 11px; color: var(--text-sub); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-    .new-profile-pill {
-      padding: 4px 10px; border-radius: 99px; border: 1px solid var(--btn-border);
-      background: var(--btn-bg); color: var(--text-main); font-size: 11px; font-weight: 600; cursor: pointer;
-    }
-    .new-profile-pill:hover { background: var(--btn-hover); }
+    .guide-toggle:hover { background: var(--btn-hover); }
+    .guide-content { display: none; padding: 0 14px 14px; font-size: 12px; line-height: 1.6; color: var(--text-sub); }
+    .guide-box.open .guide-content { display: block; }
+    .guide-content ol { padding-left: 18px; margin-top: 6px; }
+    .guide-content li { margin-bottom: 6px; }
+    .guide-content a { color: rgb(var(--shot-rgb)); font-weight: 700; text-decoration: underline; }
 
-    #profiles-container { display: flex; flex-direction: column; gap: 6px; max-height: 145px; overflow-y: auto; }
-    .profile-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 10px; border-radius: 12px; background: var(--btn-bg);
-      border: 1px solid var(--btn-border); transition: all 0.2s ease;
-    }
+    .profiles-section { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--btn-border); }
+    .profiles-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .profiles-title { font-size: 11px; color: var(--text-sub); font-weight: 600; text-transform: uppercase; }
+    .new-profile-pill { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-size: 11px; font-weight: 600; cursor: pointer; }
+    #profiles-container { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
+    .profile-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 12px; background: var(--btn-bg); border: 1px solid var(--btn-border); }
     .profile-item.active { border-color: rgb(var(--shot-rgb)); background: var(--btn-hover); }
-    .profile-item-name {
-      flex: 1; text-align: left; font-size: 13px; font-weight: 600; color: var(--text-main);
-      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-    }
-    .profile-item-actions { display: flex; gap: 4px; }
-    .p-mini-btn {
-      padding: 4px 8px; border-radius: 7px; border: 1px solid var(--btn-border);
-      background: rgba(0, 0, 0, 0.3); color: var(--text-main); font-size: 11px; cursor: pointer;
-    }
-    .p-mini-btn:hover { background: var(--btn-hover); }
+    .profile-item-name { flex: 1; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-item-actions { display: flex; gap: 5px; }
+    .p-mini-btn { padding: 4px 9px; border-radius: 7px; border: 1px solid var(--btn-border); background: rgba(0, 0, 0, 0.3); color: var(--text-main); font-size: 11px; cursor: pointer; }
     .p-mini-btn.del:hover { border-color: #ef4444; color: #fca5a5; }
 
-    .form-section-title { font-size: 13px; font-weight: 700; margin-bottom: 10px; text-align: left; color: var(--text-main); }
+    .form-section-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; text-align: left; }
     .creator-field { margin-bottom: 10px; text-align: left; }
     .creator-field label { display: block; font-size: 11px; color: var(--text-sub); margin-bottom: 4px; }
     .creator-field input[type="text"], .creator-field input[type="url"] {
       width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--btn-border);
       background: rgba(0, 0, 0, 0.32); color: var(--text-main); font-size: 13px; outline: none;
     }
-    .creator-field input:focus { border-color: rgb(var(--shot-rgb)); }
-
-    .socials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .socials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-bottom: 10px; }
     .socials-grid .creator-field { margin-bottom: 0; }
-
     .avatar-row { display: flex; gap: 8px; align-items: center; }
-    .file-pick-btn {
-      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--btn-border);
-      background: var(--btn-bg); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
-    }
-    .file-pick-btn:hover { background: var(--btn-hover); }
-
+    .file-pick-btn { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .creator-actions { display: flex; gap: 8px; margin-top: 14px; }
-    .creator-submit {
-      flex: 1; padding: 11px 14px; border-radius: 12px; border: none;
-      background: rgb(var(--shot-rgb)); color: #09090b; font-weight: 700; font-size: 13px; cursor: pointer;
-      transition: opacity 0.2s ease;
-    }
-    .creator-submit:hover { opacity: 0.9; }
-    .creator-hint { font-size: 11px; color: var(--text-sub); margin-top: 8px; text-align: center; min-height: 15px; }
+    .creator-submit { flex: 1; padding: 11px 14px; border-radius: 12px; border: none; background: rgb(var(--shot-rgb)); color: #09090b; font-weight: 700; font-size: 13px; cursor: pointer; }
+    .creator-hint { font-size: 12px; color: var(--text-sub); margin-top: 8px; text-align: center; min-height: 16px; }
   </style>
 </head>
 <body>
   <div class="screen-dimmer"></div>
 
   <div class="bg-shapes">
-    <svg class="shape-bottom-left" viewBox="0 0 400 400">
-      <circle cx="200" cy="200" r="185" />
-    </svg>
-    <svg class="shape-top-right" viewBox="0 0 400 400">
-      <path d="M200,35 C235,35 255,68 288,82 C321,96 362,92 376,125 C390,158 362,190 362,225 C362,260 392,292 376,324 C360,356 318,350 285,364 C252,378 235,400 200,400 C165,400 148,378 115,364 C82,350 40,356 24,324 C8,292 38,260 38,225 C38,190 10,158 24,125 C38,92 79,96 112,82 C145,68 165,35 200,35 Z" />
-    </svg>
-    <svg class="shape-top-left" viewBox="0 0 200 200">
-      <rect x="25" y="25" width="150" height="150" rx="44" />
-    </svg>
-    <svg class="shape-bottom-right" viewBox="0 0 300 300">
-      <path d="M150,25 C185,25 215,52 245,78 C275,104 285,145 272,182 C259,219 225,248 188,265 C151,282 105,275 72,248 C39,221 20,178 28,138 C36,98 68,65 102,44 C122,32 135,25 150,25 Z" />
-    </svg>
-    <svg class="shape-mid-left" viewBox="0 0 160 160">
-      <path d="M80,12 C98,12 108,32 124,42 C140,52 152,68 148,86 C144,104 128,116 114,128 C100,140 82,150 64,144 C46,138 36,120 24,104 C12,88 10,68 20,52 C30,36 48,26 64,18 C70,15 75,12 80,12 Z" />
-    </svg>
+    <svg class="shape-bottom-left" viewBox="0 0 400 400"><circle cx="200" cy="200" r="185" /></svg>
+    <svg class="shape-top-right" viewBox="0 0 400 400"><path d="M200,35 C235,35 255,68 288,82 C321,96 362,92 376,125 C390,158 362,190 362,225 C362,260 392,292 376,324 C360,356 318,350 285,364 C252,378 235,400 200,400 C165,400 148,378 115,364 C82,350 40,356 24,324 C8,292 38,260 38,225 C38,190 10,158 24,125 C38,92 79,96 112,82 C145,68 165,35 200,35 Z" /></svg>
+    <svg class="shape-top-left" viewBox="0 0 200 200"><rect x="25" y="25" width="150" height="150" rx="44" /></svg>
+    <svg class="shape-bottom-right" viewBox="0 0 300 300"><path d="M150,25 C185,25 215,52 245,78 C275,104 285,145 272,182 C259,219 225,248 188,265 C151,282 105,275 72,248 C39,221 20,178 28,138 C36,98 68,65 102,44 C122,32 135,25 150,25 Z" /></svg>
+    <svg class="shape-mid-left" viewBox="0 0 160 160"><path d="M80,12 C98,12 108,32 124,42 C140,52 152,68 148,86 C144,104 128,116 114,128 C100,140 82,150 64,144 C46,138 36,120 24,104 C12,88 10,68 20,52 C30,36 48,26 64,18 C70,15 75,12 80,12 Z" /></svg>
   </div>
 
   <div class="summer-sun"></div>
@@ -509,20 +457,10 @@
         <button class="theme-dot" data-theme="theme-amber" style="background: #d97706;" title="Тёплый янтарь" aria-label="Янтарь"></button>
         <button class="theme-dot" data-theme="theme-mocha" style="background: #8c6249;" title="Тёмный мокко" aria-label="Мокко"></button>
       </div>
-
       <div class="switcher-divider sound-divider"></div>
-
       <button id="mute-btn" class="mute-btn" title="Включить/выключить звук" aria-label="Звук">
-        <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-        </svg>
-        <svg id="sound-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
+        <svg id="sound-on-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+        <svg id="sound-off-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display: none;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
       </button>
     </div>
 
@@ -577,6 +515,29 @@
             <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.44-.86-.83-1.24-.94-1.46-.94-.3 0-.38.08-.38.49v1.31c0 .35-.11.56-1.04.56-1.54 0-3.25-.93-4.45-2.67-1.81-2.54-2.3-4.45-2.3-4.84 0-.21.08-.41.49-.41h1.46c.37 0 .51.17.65.56.71 2.06 1.91 3.86 2.4 3.86.18 0 .27-.08.27-.55V9.97c-.06-.99-.58-1.07-.58-1.42 0-.17.14-.34.37-.34h2.29c.31 0 .42.17.42.53v2.86c0 .31.14.42.23.42.18 0 .34-.11.68-.45 1.05-1.18 1.8-3 1.8-3 .1-.21.27-.41.64-.41h1.46c.44 0 .53.23.44.53-.18.85-1.95 3.35-1.95 3.35-.15.25-.21.37 0 .65.15.21.66.65 1 1.04.62.71 1.1 1.31 1.23 1.72.13.42-.08.63-.5.63z"/></svg>
           </a>
           <a href="#" class="social-btn github" aria-label="GitHub" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="#" class="social-btn kick" aria-label="Kick" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg>
+          </a>
+          <a href="#" class="social-btn instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" class="social-btn twitter" aria-label="X" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
+          </a>
+          <a href="#" class="social-btn reddit" aria-label="Reddit" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+          </a>
+          <a href="#" class="social-btn roblox" aria-label="Roblox" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M5.164 0L0 18.627 18.836 24 24 5.373 5.164 0zm8.504 14.371l-3.993-1.147 1.132-4.01 3.993 1.147-1.132 4.01z"/></svg>
+          </a>
+          <a href="#" class="social-btn donationalerts" aria-label="DonationAlerts" target="_blank" rel="noopener noreferrer" style="display: none;">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm1 14.93V19h-2v-2.07c-1.72-.35-3-1.63-3-3.43h2c0 1.1.9 2 2 2s2-.9 2-2c0-1.1-.9-1.5-2.5-2.1C9.4 10.6 8 9.7 8 7.5c0-1.8 1.28-3.08 3-3.43V2h2v2.07c1.72.35 3 1.63 3 3.43h-2c0-1.1-.9-2-2-2s-2 .9-2 2c0 1.1.9 1.5 2.5 2.1 2.1.8 3.5 1.7 3.5 3.9 0 1.8-1.28 3.08-3 3.43z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
     <div class="drift-decor decor-left winter-decor interact-sound" title="С Новым годом!">
       <svg width="110" height="104" viewBox="0 0 110 104" fill="none">
         <defs>
@@ -681,9 +642,23 @@
         <button class="creator-close" id="close-creator-btn" type="button">✕</button>
       </div>
 
+      <div class="guide-box" id="guide-box">
+        <button class="guide-toggle" id="guide-toggle-btn" type="button">
+          <span>❓ Гайд: как включить живой статус игры и узнать свой Discord ID</span>
+          <span id="guide-arrow">▼</span>
+        </button>
+        <div class="guide-content">
+          <ol>
+            <li><b>Как узнать свой Discord ID:</b> открой настройки Discord (шестерёнка внизу) → раздел <b>«Расширенные»</b> → включи <b>«Режим разработчика»</b>. После этого нажми правой кнопкой мыши на свою аватарку (или ник) и выбери <b>«Копировать ID пользователя»</b>.</li>
+            <li><b>Как включить живой статус игры (обязательно!):</b> чтобы сайт видел, во что ты играешь и в сети ли ты, нужно <b>один раз зайти</b> на официальный сервер Lanyard: <a href="https://discord.gg" target="_blank" rel="noopener noreferrer">discord.gg/lanyard</a> (можешь сразу выключить уведомления сервера, выходить с него нельзя).</li>
+            <li><b>Если не хочешь подключать Lanyard:</b> просто оставь поле Discord ID пустым — тогда карточка покажет твоё «Описание под ником» или сам никнейм.</li>
+          </ol>
+        </div>
+      </div>
+
       <div class="profiles-section">
         <div class="profiles-top-row">
-          <span class="profiles-title">Мои визитки (нажми для выбора)</span>
+          <span class="profiles-title">Мои визитки (нажми на имя для выбора)</span>
           <button class="new-profile-pill" id="new-profile-btn" type="button">+ Новая</button>
         </div>
         <div id="profiles-container"></div>
@@ -705,7 +680,7 @@
       </div>
 
       <div class="creator-field">
-        <label>Discord ID (для живой игры/статуса)</label>
+        <label>Discord ID (для живой игры/статуса — см. гайд выше)</label>
         <input type="text" id="inp-discord-id" placeholder="Например: 988740247158390864">
       </div>
 
@@ -715,46 +690,22 @@
       </div>
 
       <div class="socials-grid">
-        <div class="creator-field">
-          <label>YouTube</label>
-          <input type="url" id="inp-yt" placeholder="https://youtube.com@...">
-        </div>
-        <div class="creator-field">
-          <label>Steam</label>
-          <input type="url" id="inp-steam" placeholder="https://steamcommunity.com...">
-        </div>
-        <div class="creator-field">
-          <label>SoundCloud</label>
-          <input type="url" id="inp-sc" placeholder="https://soundcloud.com...">
-        </div>
-        <div class="creator-field">
-          <label>Discord</label>
-          <input type="text" id="inp-ds" placeholder="https://discord.com...">
-        </div>
-        <div class="creator-field">
-          <label>Telegram</label>
-          <input type="url" id="inp-tg" placeholder="https://t.me...">
-        </div>
-        <div class="creator-field">
-          <label>Twitch</label>
-        <input type="url" id="inp-twitch" placeholder="https://twitch.tv...">
-        </div>
-        <div class="creator-field">
-          <label>TikTok</label>
-          <input type="url" id="inp-tiktok" placeholder="https://tiktok.com@...">
-        </div>
-        <div class="creator-field">
-          <label>Spotify</label>
-          <input type="url" id="inp-spotify" placeholder="https://spotify.com...">
-        </div>
-        <div class="creator-field">
-          <label>VK</label>
-          <input type="url" id="inp-vk" placeholder="https://vk.com...">
-        </div>
-        <div class="creator-field">
-          <label>GitHub</label>
-          <input type="url" id="inp-github" placeholder="https://github.com...">
-        </div>
+        <div class="creator-field"><label>YouTube</label><input type="url" id="inp-yt" placeholder="https://youtube.com@..."></div>
+        <div class="creator-field"><label>Steam</label><input type="url" id="inp-steam" placeholder="https://steamcommunity.com..."></div>
+        <div class="creator-field"><label>SoundCloud</label><input type="url" id="inp-sc" placeholder="https://soundcloud.com..."></div>
+        <div class="creator-field"><label>Discord</label><input type="text" id="inp-ds" placeholder="https://discord.com..."></div>
+        <div class="creator-field"><label>Telegram</label><input type="url" id="inp-tg" placeholder="https://t.me..."></div>
+        <div class="creator-field"><label>Twitch</label><input type="url" id="inp-twitch" placeholder="https://twitch.tv..."></div>
+        <div class="creator-field"><label>TikTok</label><input type="url" id="inp-tiktok" placeholder="https://tiktok.com@..."></div>
+        <div class="creator-field"><label>Spotify</label><input type="url" id="inp-spotify" placeholder="https://spotify.com..."></div>
+        <div class="creator-field"><label>VK</label><input type="url" id="inp-vk" placeholder="https://vk.com..."></div>
+        <div class="creator-field"><label>GitHub</label><input type="url" id="inp-github" placeholder="https://github.com..."></div>
+        <div class="creator-field"><label>Kick</label><input type="url" id="inp-kick" placeholder="https://kick.com..."></div>
+        <div class="creator-field"><label>Instagram</label><input type="url" id="inp-instagram" placeholder="https://instagram.com..."></div>
+        <div class="creator-field"><label>X (Twitter)</label><input type="url" id="inp-twitter" placeholder="https://x.com..."></div>
+        <div class="creator-field"><label>Reddit</label><input type="url" id="inp-reddit" placeholder="https://reddit.com..."></div>
+        <div class="creator-field"><label>Roblox</label><input type="url" id="inp-roblox" placeholder="https://roblox.com..."></div>
+        <div class="creator-field"><label>DonationAlerts</label><input type="url" id="inp-da" placeholder="https://donationalerts.com..."></div>
       </div>
 
       <div class="creator-actions">
@@ -880,7 +831,6 @@
       wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>`;
     }
     buildGarland();
-
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
@@ -936,6 +886,7 @@
     window.addEventListener('pointerup', stopFiring);
     window.addEventListener('pointercancel', stopFiring);
     window.addEventListener('blur', stopFiring);
+
     function createSplash(x, y, rgb) {
       for (let i = 0; i < 22; i++) {
         const angle = Math.random() * Math.PI * 2, speed = Math.random() * 4.5 + 1.5;
@@ -1014,7 +965,6 @@
       requestAnimationFrame(animate);
     }
     animate();
-
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     let isMuted = false;
     const muteBtn = document.getElementById('mute-btn');
@@ -1056,7 +1006,8 @@
     }
     updateLocalTime();
     setInterval(updateLocalTime, 5000);
-    // === МЕНЕДЖЕР ВИЗИТОК И СТАТУС DISCORD ===
+
+    // === МЕНЕДЖЕР ВИЗИТОК, ГАЙД И СТАТУС DISCORD ===
     const activityEl = document.getElementById('discord-activity');
     const statusDotEl = document.getElementById('discord-status');
     const overlay = document.getElementById('creator-overlay');
@@ -1068,6 +1019,14 @@
     const avatarFileInput = document.getElementById('inp-avatar-file');
     const profilesContainer = document.getElementById('profiles-container');
     const formTitle = document.getElementById('form-section-title');
+    const guideBox = document.getElementById('guide-box');
+    const guideToggleBtn = document.getElementById('guide-toggle-btn');
+    const guideArrow = document.getElementById('guide-arrow');
+
+    guideToggleBtn.addEventListener('click', () => {
+      guideBox.classList.toggle('open');
+      guideArrow.textContent = guideBox.classList.contains('open') ? '▲' : '▼';
+    });
 
     const DEFAULT_ESCUR = {
       id: 'escur_default',
@@ -1079,7 +1038,8 @@
       steam: 'https://steamcommunity.com',
       sc: 'https://soundcloud.com',
       ds: 'discord://-/users/988740247158390864',
-      tg: '', twitch: '', tiktok: '', spotify: '', vk: '', github: ''
+      tg: '', twitch: '', tiktok: '', spotify: '', vk: '', github: '',
+      kick: '', instagram: '', twitter: '', reddit: '', roblox: '', da: ''
     };
 
     const statusColors = {
@@ -1088,6 +1048,8 @@
       dnd: { color: '#ef4444', text: 'Не беспокоить' },
       offline: { color: '#71717a', text: 'Не в сети' }
     };
+
+    const ALL_INPUT_IDS = ['inp-name', 'inp-avatar', 'inp-discord-id', 'inp-bio', 'inp-yt', 'inp-steam', 'inp-sc', 'inp-ds', 'inp-tg', 'inp-twitch', 'inp-tiktok', 'inp-spotify', 'inp-vk', 'inp-github', 'inp-kick', 'inp-instagram', 'inp-twitter', 'inp-reddit', 'inp-roblox', 'inp-da'];
 
     let savedProfiles = [];
     try { savedProfiles = JSON.parse(localStorage.getItem('escur_saved_profiles') || '[]'); } catch (e) {}
@@ -1108,8 +1070,7 @@
       uploadedAvatarData = '';
       formTitle.textContent = 'Создать новую визитку';
       saveProfileBtn.textContent = 'Создать и скопировать ссылку';
-      ['inp-name', 'inp-avatar', 'inp-discord-id', 'inp-bio', 'inp-yt', 'inp-steam', 'inp-sc', 'inp-ds', 'inp-tg', 'inp-twitch', 'inp-tiktok', 'inp-spotify', 'inp-vk', 'inp-github']
-        .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      ALL_INPUT_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     }
 
     function fillFormForEdit(p) {
@@ -1131,9 +1092,14 @@
       document.getElementById('inp-spotify').value = p.spotify || '';
       document.getElementById('inp-vk').value = p.vk || '';
       document.getElementById('inp-github').value = p.github || '';
+      document.getElementById('inp-kick').value = p.kick || '';
+      document.getElementById('inp-instagram').value = p.instagram || '';
+      document.getElementById('inp-twitter').value = p.twitter || '';
+      document.getElementById('inp-reddit').value = p.reddit || '';
+      document.getElementById('inp-roblox').value = p.roblox || '';
+      document.getElementById('inp-da').value = p.da || '';
       creatorHint.textContent = 'Измени поля и нажми «Сохранить изменения»';
     }
-
     avatarFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -1195,7 +1161,16 @@
         if (activeDiscordId === DEFAULT_ESCUR.discordId) {
           localStorage.setItem('escur_discord_cache', JSON.stringify(data));
         }
-      } catch (err) {}
+      } catch (err) {
+        if (activeDiscordId !== DEFAULT_ESCUR.discordId) {
+          if (statusDotEl) {
+            statusDotEl.style.backgroundColor = '#22c55e';
+            statusDotEl.style.boxShadow = '0 0 8px #22c55e99';
+            statusDotEl.title = 'В сети';
+          }
+          if (activityEl) activityEl.textContent = customBioText || activeNickName;
+        }
+      }
     }
     setInterval(updateDiscordStatus, 5000);
     function applyCardProfile(data) {
@@ -1209,8 +1184,9 @@
 
       const map = {
         youtube: data.yt, steam: data.steam, soundcloud: data.sc, discord: data.ds,
-        telegram: data.tg, twitch: data.twitch, tiktok: data.tiktok,
-        spotify: data.spotify, vk: data.vk, github: data.github
+        telegram: data.tg, twitch: data.twitch, tiktok: data.tiktok, spotify: data.spotify,
+        vk: data.vk, github: data.github, kick: data.kick, instagram: data.instagram,
+        twitter: data.twitter, reddit: data.reddit, roblox: data.roblox, donationalerts: data.da
       };
       Object.entries(map).forEach(([cls, url]) => {
         const btn = document.querySelector(`.social-btn.${cls}`);
@@ -1229,6 +1205,8 @@
         if (activeDiscordId === DEFAULT_ESCUR.discordId) {
           const cached = localStorage.getItem('escur_discord_cache');
           if (cached) { try { renderDiscordData(JSON.parse(cached)); } catch (e) {} }
+        } else {
+          if (activityEl) activityEl.textContent = customBioText || activeNickName;
         }
         updateDiscordStatus();
       } else {
@@ -1319,7 +1297,6 @@
         profilesContainer.appendChild(row);
       });
     }
-
     if (location.hash.startsWith('#p=')) {
       const parsed = decodeProfile(location.hash.slice(3));
       if (parsed) {
@@ -1369,7 +1346,13 @@
         tiktok: document.getElementById('inp-tiktok').value.trim(),
         spotify: document.getElementById('inp-spotify').value.trim(),
         vk: document.getElementById('inp-vk').value.trim(),
-        github: document.getElementById('inp-github').value.trim()
+        github: document.getElementById('inp-github').value.trim(),
+        kick: document.getElementById('inp-kick').value.trim(),
+        instagram: document.getElementById('inp-instagram').value.trim(),
+        twitter: document.getElementById('inp-twitter').value.trim(),
+        reddit: document.getElementById('inp-reddit').value.trim(),
+        roblox: document.getElementById('inp-roblox').value.trim(),
+        da: document.getElementById('inp-da').value.trim()
       };
 
       if (editingProfileId) {
