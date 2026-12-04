@@ -799,9 +799,35 @@
     let currentMode = localStorage.getItem('escur_mode') || 'mode-default';
     let currentTheme = localStorage.getItem('escur_theme') || 'default';
 
-    [switcher, modeSwitcher].forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('dimmed'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('dimmed'));
+    function closeAllSwitchers() {
+      switcher.classList.remove('open');
+      modeSwitcher.classList.remove('open');
+      document.body.classList.remove('dimmed');
+    }
+
+    switcher.addEventListener('click', (e) => {
+      if (e.target.closest('#mute-btn')) return;
+      if (!switcher.classList.contains('open')) {
+        e.stopPropagation();
+        modeSwitcher.classList.remove('open');
+        switcher.classList.add('open');
+        document.body.classList.add('dimmed');
+      }
+    });
+
+    modeSwitcher.addEventListener('click', (e) => {
+      if (!modeSwitcher.classList.contains('open')) {
+        e.stopPropagation();
+        switcher.classList.remove('open');
+        modeSwitcher.classList.add('open');
+        document.body.classList.add('dimmed');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.theme-switcher') && !e.target.closest('.mode-switcher')) {
+        closeAllSwitchers();
+      }
     });
 
     function updateBodyClasses() {
@@ -829,8 +855,23 @@
     applyTheme(currentTheme, false);
     applyMode(currentMode, false);
 
-    modeBtns.forEach(btn => btn.addEventListener('click', () => applyMode(btn.dataset.mode, true)));
-    dots.forEach(dot => dot.addEventListener('click', () => applyTheme(dot.dataset.theme, true)));
+    modeBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (!modeSwitcher.classList.contains('open')) return;
+        e.stopPropagation();
+        applyMode(btn.dataset.mode, true);
+        closeAllSwitchers();
+      });
+    });
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', (e) => {
+        if (!switcher.classList.contains('open')) return;
+        e.stopPropagation();
+        applyTheme(dot.dataset.theme, true);
+        closeAllSwitchers();
+      });
+    });
 
     const garlandWrap = document.getElementById('garland-wrap');
     const wireSvg = document.getElementById('garland-wire');
