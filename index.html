@@ -1499,7 +1499,11 @@
       const nameEl = document.querySelector('.card h1');
       const avatarImg = document.querySelector('.card .avatar img');
       activeNickName = data.name || 'ESCUR';
-      nameEl.textContent = activeNickName;
+      if (data.id === 'escur_default') {
+        nameEl.innerHTML = `${activeNickName}<span class="creator-badge">✓<span class="creator-tooltip"><strong>Создатель</strong><span>Официальный профиль автора и разработчика сайта</span></span></span>`;
+      } else {
+        nameEl.textContent = activeNickName;
+      }
       document.title = `${activeNickName} — визитка`;
       avatarImg.src = data.avatar || DEFAULT_ESCUR.avatar;
 
