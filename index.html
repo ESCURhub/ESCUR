@@ -1453,10 +1453,11 @@
       }
     }
 
-    async function updateDiscordStatus() {
-      if (!activeDiscordId) return;
-      const workerHost = ['escurhub', 'platonpororo196', 'workers', 'dev'].join('.');
-      const workerUrl = 'https://' + workerHost + '/?id=' + targetId;
+ async function updateDiscordStatus() {
+   if (!activeDiscordId) return;
+   const targetId = activeDiscordId;
+   const workerHost = ['escurhub', 'platonpororo196', 'workers', 'dev'].join('.');
+   const workerUrl = 'https://' + workerHost + '/?id=' + targetId;
 
       const sources = [
         () => fetchWithTimeout(workerUrl, 4000).then(r => r.json()),
