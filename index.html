@@ -1221,13 +1221,38 @@
       }
     }
 
+    const KEY_MAP = {
+      name: 'n', avatar: 'a', discordId: 'd', bio: 'b',
+      yt: 'yt', steam: 'st', sc: 'sc', ds: 'ds', tg: 'tg',
+      twitch: 'tw', tiktok: 'tt', spotify: 'sp', vk: 'vk',
+      github: 'gh', kick: 'kc', instagram: 'ig', twitter: 'x',
+      reddit: 'rd', roblox: 'rb', da: 'da'
+    };
+    const REV_MAP = Object.fromEntries(Object.entries(KEY_MAP).map(([k, v]) => [v, k]));
+
     function encodeProfile(obj) {
-      const copy = { ...obj };
-      delete copy.id;
-      return btoa(unescape(encodeURIComponent(JSON.stringify(copy))));
+      const compact = {};
+      for (const [fullKey, shortKey] of Object.entries(KEY_MAP)) {
+        const val = (obj[fullKey] || '').trim();
+        if (val) compact[shortKey] = val;
+      }
+      return btoa(unescape(encodeURIComponent(JSON.stringify(compact))))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
+
     function decodeProfile(str) {
-      try { return JSON.parse(decodeURIComponent(escape(atob(str)))); } catch (e) { return null; }
+      try {
+        const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(b64))));
+        if (parsed.name !== undefined || (parsed.yt !== undefined && Object.keys(parsed).length > 10)) {
+          return parsed;
+        }
+        const full = {};
+        for (const [k, v] of Object.entries(parsed)) {
+          full[REV_MAP[k] || k] = v;
+        }
+        return full;
+      } catch (e) { return null; }
     }
 
     function renderProfilesList() {
