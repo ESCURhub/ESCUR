@@ -1222,13 +1222,27 @@
 
     const DB_URL = 'https://escurbio-default-rtdb.europe-west1.firebasedatabase.app';
 
+    const DEFAULT_ESCUR = {
+      id: 'escur_default',
+      name: 'ESCUR',
+      avatar: 'photo_2026-10-31_10-41-48.jpg',
+      discordId: '988740247158390864',
+      bio: '',
+      yt: 'https://youtube.com',
+      steam: 'https://steamcommunity.com',
+      sc: 'https://soundcloud.com',
+      ds: 'discord://-/users/988740247158390864',
+      tg: '', twitch: '', tiktok: '', spotify: '', vk: '', github: '',
+      kick: '', instagram: '', twitter: '', reddit: '', roblox: '', da: ''
+    };
+
     const TEMPLATES = [
       {
-        id: 'escur_default',
+        id: 'tpl_escur',
         name: 'ESCUR',
-        desc: 'Базовый шаблон профиля с живым статусом Discord и соцсетями',
+        desc: 'Шаблон профиля ESCUR с готовыми ссылками на соцсети',
         avatar: 'photo_2026-10-31_10-41-48.jpg',
-        discordId: '988740247158390864',
+        discordId: '',
         bio: '',
         yt: 'https://youtube.com',
         steam: 'https://steamcommunity.com',
@@ -1238,14 +1252,6 @@
         kick: '', instagram: '', twitter: '', reddit: '', roblox: '', da: ''
       }
     ];
-    const DEFAULT_ESCUR = TEMPLATES[0];
-
-    const statusColors = {
-      online: { color: '#22c55e', text: 'В сети' },
-      idle: { color: '#eab308', text: 'Не активен' },
-      dnd: { color: '#ef4444', text: 'Не беспокоить' },
-      offline: { color: '#71717a', text: 'Не в сети' }
-    };
 
     const ALL_INPUT_IDS = ['inp-name', 'inp-avatar', 'inp-discord-id', 'inp-bio', 'inp-yt', 'inp-steam', 'inp-sc', 'inp-ds', 'inp-tg', 'inp-twitch', 'inp-tiktok', 'inp-spotify', 'inp-vk', 'inp-github', 'inp-kick', 'inp-instagram', 'inp-twitter', 'inp-reddit', 'inp-roblox', 'inp-da'];
 
