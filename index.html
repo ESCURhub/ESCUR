@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ESCUR - профиль</title>
+  <title>ESCUR — Конструктор визиток</title>
   <style>
     :root {
       --bg-grad: linear-gradient(135deg, #070709 0%, #111115 100%);
@@ -134,16 +134,15 @@
       --shot-rgb: 214, 180, 156;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-       html { 
-      scroll-behavior: smooth; 
+    html {
+      scroll-behavior: smooth;
       scrollbar-width: thin;
-      scrollbar-color: rgb(var(--shot-rgb)) var(--footer-bg);
+      scrollbar-color: rgba(var(--shot-rgb), 0.6) var(--footer-bg);
     }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: var(--footer-bg); }
     ::-webkit-scrollbar-thumb { background: rgba(var(--shot-rgb), 0.55); border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: rgb(var(--shot-rgb)); }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg-grad); color: var(--text-main);
@@ -229,112 +228,50 @@
     body.mode-summer .terms-box h2 { color: #ffffff; }
     body.mode-summer .terms-box p { color: #e0f2fe; }
     body.mode-summer .terms-link { color: #fef08a; border-bottom-color: #fef08a; }
+
     .screen-dimmer {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.58); backdrop-filter: blur(4px);
       opacity: 0; pointer-events: none; z-index: 25; transition: opacity 0.35s ease;
     }
     body.dimmed .screen-dimmer { opacity: 1; }
 
-    .time-pill-wrap {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      z-index: 40;
-      pointer-events: auto;
-    }
+    .time-pill-wrap { position: fixed; top: 20px; left: 20px; z-index: 40; pointer-events: auto; }
     .time-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 99px;
-      backdrop-filter: blur(12px);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      cursor: pointer;
-      user-select: none;
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--card-bg);
+      border: 1px solid var(--card-border); border-radius: 99px; backdrop-filter: blur(12px);
+      font-family: inherit; font-size: 13px; font-weight: 600; color: var(--text-main);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22); cursor: pointer; user-select: none;
       transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
     }
-    .time-pill:hover {
-      background: var(--btn-hover);
-      transform: translateY(-1px);
-    }
+    .time-pill:hover { background: var(--btn-hover); transform: translateY(-1px); }
     .time-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 8px #22c55e;
-      animation: pulseTime 2s infinite;
+      width: 7px; height: 7px; border-radius: 50%; background: #22c55e;
+      box-shadow: 0 0 8px #22c55e; animation: pulseTime 2s infinite;
     }
     .tz-menu {
-      position: absolute;
-      top: 46px;
-      left: 0;
-      width: 235px;
-      max-height: 270px;
-      overflow-y: auto;
-      overflow-x: hidden;
-      scrollbar-width: thin;
+      position: absolute; top: 46px; left: 0; width: 235px; max-height: 270px;
+      overflow-y: auto; overflow-x: hidden; scrollbar-width: thin;
       scrollbar-color: rgba(var(--shot-rgb), 0.55) transparent;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 6px;
-      backdrop-filter: blur(16px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-6px);
-      pointer-events: none;
+      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
+      padding: 6px; backdrop-filter: blur(16px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      opacity: 0; visibility: hidden; transform: translateY(-6px); pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
     }
-    .tz-menu.open {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
+    .tz-menu.open { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
     .tz-menu::-webkit-scrollbar { width: 4px; }
     .tz-menu::-webkit-scrollbar-track { background: transparent; }
     .tz-menu::-webkit-scrollbar-thumb { background: rgba(var(--shot-rgb), 0.55); border-radius: 10px; }
     .tz-menu::-webkit-scrollbar-thumb:hover { background: rgb(var(--shot-rgb)); }
     .tz-item {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      font-family: inherit;
-      color: var(--text-main);
-      font-size: 12.5px;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.18s ease;
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border: none; border-radius: 10px; background: transparent;
+      font-family: inherit; color: var(--text-main); font-size: 12.5px; text-align: left;
+      cursor: pointer; transition: background 0.18s ease;
     }
     .tz-item:hover { background: var(--btn-hover); }
-    .tz-item.active {
-      background: var(--btn-hover);
-      color: rgb(var(--shot-rgb));
-      font-weight: 700;
-    }
-    .tz-offset {
-      font-size: 11px;
-      color: var(--text-sub);
-      flex-shrink: 0;
-    }
-
+    .tz-item.active { background: var(--btn-hover); color: rgb(var(--shot-rgb)); font-weight: 700; }
+    .tz-offset { font-size: 11px; color: var(--text-sub); flex-shrink: 0; }
     @keyframes pulseTime { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-
     .top-right-controls {
       position: fixed; top: 20px; right: 20px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
     }
@@ -389,7 +326,48 @@
     .bulb:nth-child(4n+4) { background: #ffa502; box-shadow: 0 3px 14px #ffa502; animation-delay: 1.35s; }
     @keyframes glow { 0% { opacity: 0.35; filter: brightness(0.8); } 100% { opacity: 1; filter: brightness(1.2); } }
 
-    .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 345px; }
+    /* === ЦЕНТРАЛЬНОЕ МЕНЮ-ХАБ === */
+    .hub-wrapper { position: relative; z-index: 5; width: 100%; max-width: 390px; }
+    .hub-card {
+      position: relative; width: 100%; text-align: center; background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 32px 24px 28px; backdrop-filter: blur(14px); box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+    }
+    .hub-badge {
+      display: inline-block; padding: 4px 11px; border-radius: 99px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.6px; text-transform: uppercase; background: var(--btn-bg); border: 1px solid var(--btn-border);
+      color: rgb(var(--shot-rgb)); margin-bottom: 12px;
+    }
+    .hub-title { font-size: 24px; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 6px; color: var(--text-main); }
+    .hub-sub { font-size: 13px; color: var(--text-sub); margin-bottom: 22px; line-height: 1.45; }
+    .hub-menu { display: flex; flex-direction: column; gap: 10px; }
+    .hub-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 16px; border-radius: 14px; background: var(--btn-bg); border: 1px solid var(--btn-border);
+      color: var(--text-main); font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease; text-align: left;
+    }
+    .hub-btn:hover { background: var(--btn-hover); border-color: rgba(var(--shot-rgb), 0.5); transform: translateY(-2px); }
+    .hub-btn.primary {
+      background: rgba(var(--shot-rgb), 0.16); border-color: rgba(var(--shot-rgb), 0.45);
+    }
+    .hub-btn.primary:hover { background: rgba(var(--shot-rgb), 0.25); }
+    .hub-btn-left { display: flex; align-items: center; gap: 10px; }
+    .hub-icon {
+      width: 28px; height: 28px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 255, 255, 0.06); color: rgb(var(--shot-rgb)); font-size: 16px; font-weight: 800; flex-shrink: 0;
+    }
+    .hub-arrow { font-size: 13px; color: var(--text-sub); }
+
+    .back-home-btn {
+      display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; padding: 7px 14px;
+      border-radius: 99px; background: var(--card-bg); border: 1px solid var(--card-border);
+      color: var(--text-main); font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      backdrop-filter: blur(12px); transition: all 0.2s ease;
+    }
+    .back-home-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
+
+    /* === КАРТОЧКА ПРОФИЛЯ === */
+    .card-wrapper { position: relative; z-index: 5; width: 100%; max-width: 345px; text-align: center; }
     .card-aura {
       position: absolute; inset: -35px; background: radial-gradient(circle, var(--aura-color) 0%, transparent 70%);
       filter: blur(28px); z-index: -1; pointer-events: none; transition: background 0.5s ease;
@@ -413,7 +391,6 @@
     .socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding-top: 20px; border-top: 1px solid var(--btn-border); }
     .social-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 12px; background: var(--btn-bg); border: 1px solid var(--btn-border); text-decoration: none; transition: all 0.2s ease; }
     .social-btn:hover { transform: translateY(-3px); background: var(--btn-hover); }
-
     .youtube { color: #FF0000; } .youtube:hover { border-color: #FF0000; box-shadow: 0 4px 15px rgba(255, 0, 0, 0.25); }
     .steam { color: #3b82f6; } .steam:hover { border-color: #3b82f6; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3); }
     .soundcloud { color: #FF5500; } .soundcloud:hover { border-color: #FF5500; box-shadow: 0 4px 15px rgba(255, 85, 0, 0.25); }
@@ -447,14 +424,6 @@
       .socials-grid { grid-template-columns: 1fr !important; }
     }
 
-    .create-btn {
-      display: flex; align-items: center; gap: 6px; height: 38px; padding: 0 15px;
-      background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 99px;
-      backdrop-filter: blur(12px); color: var(--text-main); font-size: 13px; font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); cursor: pointer; transition: all 0.2s ease;
-    }
-    .create-btn:hover { background: var(--btn-hover); transform: translateY(-1px); }
-
     .creator-overlay {
       position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
@@ -463,7 +432,8 @@
     .creator-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
     .creator-modal {
-      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; overflow-x: hidden;
+      scrollbar-width: thin; scrollbar-color: rgba(var(--shot-rgb), 0.55) transparent;
       background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px;
       padding: 24px; color: var(--text-main); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); user-select: text;
     }
@@ -471,13 +441,13 @@
     .creator-header h3 { font-size: 18px; font-weight: 700; }
     .creator-close {
       width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--btn-border);
-      background: var(--btn-bg); color: var(--text-main); cursor: pointer; font-size: 15px;
+      background: var(--btn-bg); color: var(--text-main); cursor: pointer; font-size: 15px; flex-shrink: 0;
     }
 
     .guide-box { margin-bottom: 14px; border-radius: 14px; border: 1px solid var(--btn-border); background: rgba(255, 255, 255, 0.03); text-align: left; }
     .guide-toggle {
       width: 100%; padding: 11px 14px; background: transparent; border: none; color: var(--text-main);
-      font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     .guide-toggle:hover { background: var(--btn-hover); }
     .guide-content { display: none; padding: 0 14px 14px; font-size: 12px; line-height: 1.6; color: var(--text-sub); }
@@ -486,29 +456,41 @@
     .guide-content li { margin-bottom: 6px; }
     .guide-content a { color: rgb(var(--shot-rgb)); font-weight: 700; text-decoration: underline; }
 
-    .profiles-section { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--btn-border); }
-    .profiles-top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .profiles-title { font-size: 11px; color: var(--text-sub); font-weight: 600; text-transform: uppercase; }
-    .new-profile-pill { padding: 5px 12px; border-radius: 99px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-size: 11px; font-weight: 600; cursor: pointer; }
-    #profiles-container { display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; }
-    .profile-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 12px; background: var(--btn-bg); border: 1px solid var(--btn-border); }
-    .profile-item.active { border-color: rgb(var(--shot-rgb)); background: var(--btn-hover); }
-    .profile-item-name { flex: 1; text-align: left; font-size: 13px; font-weight: 600; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .profile-item-actions { display: flex; gap: 5px; }
-    .p-mini-btn { padding: 4px 9px; border-radius: 7px; border: 1px solid var(--btn-border); background: rgba(0, 0, 0, 0.3); color: var(--text-main); font-size: 11px; cursor: pointer; }
+    .list-container { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; overflow-x: hidden; }
+    .profile-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 14px; background: var(--btn-bg); border: 1px solid var(--btn-border);
+    }
+    .profile-item:hover { border-color: rgba(var(--shot-rgb), 0.45); background: var(--btn-hover); }
+    .profile-item-info { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; text-align: left; }
+    .profile-item-ava {
+      width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background: var(--avatar-bg);
+      border: 1px solid var(--card-border); flex-shrink: 0;
+    }
+    .profile-item-texts { flex: 1; min-width: 0; }
+    .profile-item-name { font-size: 13.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-item-sub { font-size: 11.5px; color: var(--text-sub); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .profile-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .p-mini-btn {
+      padding: 6px 11px; border-radius: 9px; border: 1px solid var(--btn-border);
+      background: rgba(0, 0, 0, 0.35); color: var(--text-main); font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .p-mini-btn:hover { background: var(--btn-hover); border-color: rgb(var(--shot-rgb)); }
+    .p-mini-btn.accent { background: rgba(var(--shot-rgb), 0.2); border-color: rgba(var(--shot-rgb), 0.5); color: rgb(var(--shot-rgb)); }
     .p-mini-btn.del:hover { border-color: #ef4444; color: #fca5a5; }
+    .empty-msg { text-align: center; padding: 26px 12px; font-size: 13px; color: var(--text-sub); }
 
-    .form-section-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; text-align: left; }
-    .creator-field { margin-bottom: 10px; text-align: left; }
+    .creator-field { margin-bottom: 10px; text-align: left; min-width: 0; }
     .creator-field label { display: block; font-size: 11px; color: var(--text-sub); margin-bottom: 4px; }
     .creator-field input[type="text"], .creator-field input[type="url"] {
-      width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--btn-border);
+      width: 100%; min-width: 0; padding: 9px 11px; border-radius: 10px; border: 1px solid var(--btn-border);
       background: rgba(0, 0, 0, 0.32); color: var(--text-main); font-size: 13px; outline: none;
     }
-    .socials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-bottom: 10px; }
+    .socials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-bottom: 10px; }
     .socials-grid .creator-field { margin-bottom: 0; }
-    .avatar-row { display: flex; gap: 8px; align-items: center; }
-    .file-pick-btn { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .avatar-row { display: flex; gap: 8px; align-items: center; width: 100%; }
+    .avatar-row input { flex: 1; min-width: 0; }
+    .file-pick-btn { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--btn-border); background: var(--btn-bg); color: var(--text-main); font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .creator-actions { display: flex; gap: 8px; margin-top: 14px; }
     .creator-submit { flex: 1; padding: 11px 14px; border-radius: 12px; border: none; background: rgb(var(--shot-rgb)); color: #09090b; font-weight: 700; font-size: 13px; cursor: pointer; }
     .creator-hint { font-size: 12px; color: var(--text-sub); margin-top: 8px; text-align: center; min-height: 16px; }
@@ -547,7 +529,6 @@
   </div>
 
   <div class="top-right-controls">
-    <button class="create-btn" id="open-creator-btn" type="button">Визитки</button>
     <div class="theme-switcher" id="theme-switcher">
       <div class="theme-dots-list">
         <button class="theme-dot active" data-theme="default" style="background: #09090b;" title="Чёрная (Obsidian)" aria-label="Чёрная"></button>
@@ -574,9 +555,56 @@
   </div>
   <div class="garland-wrap" id="garland-wrap"><svg id="garland-wire"></svg></div>
   <canvas id="snow-canvas"></canvas>
+
   <section class="hero-section">
-    <div class="card-wrapper">
+    <!-- ГЛАВНОЕ ЦЕНТРАЛЬНОЕ МЕНЮ -->
+    <div class="hub-wrapper" id="hub-wrapper">
       <div class="card-aura"></div>
+      <div class="hub-card">
+        <span class="hub-badge">ESCUR BIO</span>
+        <div class="hub-title">Конструктор визиток</div>
+        <div class="hub-sub">Создай свою персональную страницу за минуту, выбери готовый шаблон или посмотри доступные визитки</div>
+
+        <div class="hub-menu">
+          <button class="hub-btn primary" id="hub-create-btn" type="button">
+            <span class="hub-btn-left">
+              <span class="hub-icon">+</span>
+              <span>Создать</span>
+            </span>
+            <span class="hub-arrow">→</span>
+          </button>
+
+          <button class="hub-btn" id="hub-edit-btn" type="button">
+            <span class="hub-btn-left">
+              <span class="hub-icon">✎</span>
+              <span>Изменить</span>
+            </span>
+            <span class="hub-arrow">→</span>
+          </button>
+
+          <button class="hub-btn" id="hub-templates-btn" type="button">
+            <span class="hub-btn-left">
+              <span class="hub-icon">❖</span>
+              <span>Шаблоны</span>
+            </span>
+            <span class="hub-arrow">→</span>
+          </button>
+
+          <button class="hub-btn" id="hub-browse-btn" type="button">
+            <span class="hub-btn-left">
+              <span class="hub-icon">👁</span>
+              <span>Доступные визитки</span>
+            </span>
+            <span class="hub-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПРОСМОТР КОНКРЕТНОЙ ВИЗИТКИ (СКРЫТ НА ГЛАВНОЙ) -->
+    <div class="card-wrapper" id="profile-view-wrapper" style="display: none;">
+      <div class="card-aura"></div>
+      <button class="back-home-btn" id="back-to-hub-btn" type="button">← На главную</button>
       <div class="card">
         <div class="avatar-wrapper">
           <div class="avatar">
@@ -596,50 +624,6 @@
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
           </a>
           <a href="https://soundcloud.com" class="social-btn soundcloud" aria-label="SoundCloud" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M1.175 12.222c-.148 0-.27.122-.27.27v3.495c0 .148.122.27.27.27.148 0 .27-.122.27-.27v-3.495c0-.148-.122-.27-.27-.27zm1.588-1.033c-.166 0-.3.135-.3.3v4.498c0 .166.134.3.3.3.165 0 .3-.134.3-.3v-4.498c0-.165-.135-.3-.3-.3zm1.61-.585c-.182 0-.33.148-.33.33v5.053c0 .182.148.33.33.33s.33-.148.33-.33v-5.053c0-.182-.148-.33-.33-.33zm1.635.33c-.199 0-.36.161-.36.36v4.693c0 .199.161.36.36.36s.36-.161.36-.36v-4.693c0-.199-.161-.36-.36-.36zm1.658-1.54c-.216 0-.39.175-.39.39v6.203c0 .216.174.39.39.39.215 0 .39-.174.39-.39V9.784c0-.215-.175-.39-.39-.39zm1.683-.72c-.232 0-.42.188-.42.42v6.893c0 .232.188.42.42.42.232 0 .42-.188.42-.42V9.094c0-.232-.188-.42-.42-.42zm1.706-.33c-.249 0-.45.202-.45.45v7.193c0 .249.201.45.45.45.248 0 .45-.201.45-.45V8.794c0-.248-.202-.45-.45-.45zm1.732.15c-.265 0-.48.215-.48.48v7.013c0 .265.215.48.48.48.265 0 .48-.215.48-.48V8.974c0-.265-.215-.48-.48-.48zm7.49 2.13c-.33 0-.646.065-.935.182-.21-2.29-2.132-4.087-4.477-4.087-.595 0-1.163.116-1.683.326-.198.08-.252.163-.252.323v7.932c0 .168.133.306.298.313h7.049c1.503 0 2.722-1.22 2.722-2.723 0-1.503-1.219-2.723-2.722-2.723z"/></svg>
-          </a>
-          <a href="discord://-/users/988740247158390864" class="social-btn discord" aria-label="Discord" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-          </a>
-          <a href="#" class="social-btn telegram" aria-label="Telegram" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-          </a>
-          <a href="#" class="social-btn twitch" aria-label="Twitch" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
-          </a>
-          <a href="#" class="social-btn tiktok" aria-label="TikTok" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
-          </a>
-          <a href="#" class="social-btn spotify" aria-label="Spotify" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.72 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-          </a>
-          <a href="#" class="social-btn vk" aria-label="VK" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor"><path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.44-.86-.83-1.24-.94-1.46-.94-.3 0-.38.08-.38.49v1.31c0 .35-.11.56-1.04.56-1.54 0-3.25-.93-4.45-2.67-1.81-2.54-2.3-4.45-2.3-4.84 0-.21.08-.41.49-.41h1.46c.37 0 .51.17.65.56.71 2.06 1.91 3.86 2.4 3.86.18 0 .27-.08.27-.55V9.97c-.06-.99-.58-1.07-.58-1.42 0-.17.14-.34.37-.34h2.29c.31 0 .42.17.42.53v2.86c0 .31.14.42.23.42.18 0 .34-.11.68-.45 1.05-1.18 1.8-3 1.8-3 .1-.21.27-.41.64-.41h1.46c.44 0 .53.23.44.53-.18.85-1.95 3.35-1.95 3.35-.15.25-.21.37 0 .65.15.21.66.65 1 1.04.62.71 1.1 1.31 1.23 1.72.13.42-.08.63-.5.63z"/></svg>
-          </a>
-          <a href="#" class="social-btn github" aria-label="GitHub" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-          </a>
-          <a href="#" class="social-btn kick" aria-label="Kick" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z"/></svg>
-          </a>
-          <a href="#" class="social-btn instagram" aria-label="Instagram" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
-          <a href="#" class="social-btn twitter" aria-label="X" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-          </a>
-          <a href="#" class="social-btn reddit" aria-label="Reddit" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
-          </a>
-          <a href="#" class="social-btn roblox" aria-label="Roblox" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M5.164 0L0 18.627 18.836 24 24 5.373 5.164 0zm8.504 14.371l-3.993-1.147 1.132-4.01 3.993 1.147-1.132 4.01z"/></svg>
-          </a>
-          <a href="#" class="social-btn donationalerts" aria-label="DonationAlerts" target="_blank" rel="noopener noreferrer" style="display: none;">
-            <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M12 2L3 7v10l9 5 9-5V7l-9-5zm1 14.93V19h-2v-2.07c-1.72-.35-3-1.63-3-3.43h2c0 1.1.9 2 2 2s2-.9 2-2c0-1.1-.9-1.5-2.5-2.1C9.4 10.6 8 9.7 8 7.5c0-1.8 1.28-3.08 3-3.43V2h2v2.07c1.72.35 3 1.63 3 3.43h-2c0-1.1-.9-2-2-2s-2 .9-2 2c0 1.1.9 1.5 2.5 2.1 2.1.8 3.5 1.7 3.5 3.9 0 1.8-1.28 3.08-3 3.43z"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
     <div class="drift-decor decor-left winter-decor interact-sound" title="С Новым годом!">
       <svg width="110" height="104" viewBox="0 0 110 104" fill="none">
         <defs>
@@ -733,88 +717,87 @@
     <div class="terms-box">
       <h2>Пользовательское соглашение</h2>
       <p>Используя данный веб-сайт, вы соглашаетесь с тем, что все материалы, ссылки и интерактивные элементы представлены исключительно в ознакомительных и развлекательных целях.</p>
-      <p>Сайт использует локальное хранилище браузера (localStorage) исключительно для запоминания выбранной цветовой темы и статуса активности.</p>
+      <p>Сайт использует локальное хранилище браузера (localStorage) исключительно для запоминания выбранной цветовой темы, созданных визиток и статуса активности.</p>
       <a href="terms.html" class="terms-link">Открыть полный текст соглашения →</a>
     </div>
   </footer>
+  <!-- УНИВЕРСАЛЬНОЕ ОКНО: СОЗДАТЬ / ИЗМЕНИТЬ / ШАБЛОНЫ / ДОСТУПНЫЕ ВИЗИТКИ -->
   <div class="creator-overlay" id="creator-overlay">
     <div class="creator-modal">
       <div class="creator-header">
-        <h3>Менеджер визиток</h3>
+        <h3 id="modal-main-title">Создать визитку</h3>
         <button class="creator-close" id="close-creator-btn" type="button">✕</button>
       </div>
 
-      <div class="guide-box" id="guide-box">
-        <button class="guide-toggle" id="guide-toggle-btn" type="button">
-          <span>❓ Гайд: как включить живой статус игры и узнать свой Discord ID</span>
-          <span id="guide-arrow">▼</span>
-        </button>
-        <div class="guide-content">
-          <ol>
-            <li><b>Как включить живой статус игры (обязательно!):</b> чтобы сайт видел, во что ты играешь, нужно <b>один раз зайти</b> на сервер Lanyard:
-              <br>• <a href="discord://-/invite/UrXF2cfJ7F">Открыть сразу в приложении Discord</a> (если не сработает — нажми в Discord <b>«+» → «Присоединиться к серверу»</b> и введи код <b>UrXF2cfJ7F</b>).
-            </li>
-            </li>
-          </ol>
+      <!-- СЕКЦИЯ СПИСКОВ (ИЗМЕНИТЬ / ШАБЛОНЫ / ДОСТУПНЫЕ ВИЗИТКИ) -->
+      <div id="modal-list-view" style="display: none;">
+        <div class="list-container" id="modal-list-container"></div>
+        <div class="creator-hint" id="list-hint"></div>
+      </div>
+
+      <!-- СЕКЦИЯ ФОРМЫ (СОЗДАТЬ ИЛИ РЕДАКТИРОВАТЬ СВОЮ ВИЗИТКУ) -->
+      <div id="modal-form-view">
+        <div class="guide-box" id="guide-box">
+          <button class="guide-toggle" id="guide-toggle-btn" type="button">
+            <span>❓ Гайд: как включить живой статус игры и узнать свой Discord ID</span>
+            <span id="guide-arrow">▼</span>
+          </button>
+          <div class="guide-content">
+            <ol>
+              <li><b>Как включить живой статус игры (обязательно!):</b> чтобы сайт видел, во что ты играешь, нужно <b>один раз зайти</b> на сервер Lanyard:
+                <br>• <a href="discord://-/invite/UrXF2cfJ7F">Открыть сразу в приложении Discord</a> (если не сработает — нажми в Discord <b>«+» → «Присоединиться к серверу»</b> и введи код <b>UrXF2cfJ7F</b>).
+              </li>
+            </ol>
+          </div>
         </div>
-      </div>
 
-      <div class="profiles-section">
-        <div class="profiles-top-row">
-          <span class="profiles-title">Мои визитки (нажми на имя для выбора)</span>
-          <button class="new-profile-pill" id="new-profile-btn" type="button">+ Новая</button>
+        <div class="creator-field">
+          <label>Никнейм</label>
+          <input type="text" id="inp-name" placeholder="Например: ESCUR" maxlength="28">
         </div>
-        <div id="profiles-container"></div>
-      </div>
 
-      <div class="form-section-title" id="form-section-title">Создать новую визитку</div>
-
-      <div class="creator-field">
-        <label>Никнейм</label>
-        <input type="text" id="inp-name" placeholder="Например: ESCUR" maxlength="28">
-      </div>
-
-      <div class="creator-field">
-        <label>Аватарка (ссылка или картинка с ПК)</label>
-        <div class="avatar-row">
-          <input type="url" id="inp-avatar" placeholder="https://... картинка">
-          <label class="file-pick-btn">Файл<input type="file" id="inp-avatar-file" accept="image/*" hidden></label>
+        <div class="creator-field">
+          <label>Аватарка (ссылка или картинка с ПК)</label>
+          <div class="avatar-row">
+            <input type="url" id="inp-avatar" placeholder="https://... картинка">
+            <label class="file-pick-btn">Файл<input type="file" id="inp-avatar-file" accept="image/*" hidden></label>
+          </div>
         </div>
-      </div>
 
-      <div class="creator-field">
-        <label>Discord ID (для живой игры/статуса — см. гайд выше)</label>
-        <input type="text" id="inp-discord-id" placeholder="Например: 988740247158390864">
-      </div>
+        <div class="creator-field">
+          <label>Discord ID (для живой игры/статуса — см. гайд выше)</label>
+          <input type="text" id="inp-discord-id" placeholder="Например: 988740247158390864">
+        </div>
 
-      <div class="creator-field">
-        <label>Описание под ником (если пусто — напишется твой ник)</label>
-        <input type="text" id="inp-bio" placeholder="Например: Играет в Dota 2" maxlength="45">
-      </div>
+        <div class="creator-field">
+          <label>Описание под ником (если пусто — напишется твой ник)</label>
+          <input type="text" id="inp-bio" placeholder="Например: Играет в Dota 2" maxlength="45">
+        </div>
 
-      <div class="socials-grid">
-        <div class="creator-field"><label>YouTube</label><input type="url" id="inp-yt" placeholder="https://youtube.com@..."></div>
-        <div class="creator-field"><label>Steam</label><input type="url" id="inp-steam" placeholder="https://steamcommunity.com..."></div>
-        <div class="creator-field"><label>SoundCloud</label><input type="url" id="inp-sc" placeholder="https://soundcloud.com..."></div>
-        <div class="creator-field"><label>Discord</label><input type="text" id="inp-ds" placeholder="https://discord.com..."></div>
-        <div class="creator-field"><label>Telegram</label><input type="url" id="inp-tg" placeholder="https://t.me..."></div>
-        <div class="creator-field"><label>Twitch</label><input type="url" id="inp-twitch" placeholder="https://twitch.tv..."></div>
-        <div class="creator-field"><label>TikTok</label><input type="url" id="inp-tiktok" placeholder="https://tiktok.com@..."></div>
-        <div class="creator-field"><label>Spotify</label><input type="url" id="inp-spotify" placeholder="https://spotify.com..."></div>
-        <div class="creator-field"><label>VK</label><input type="url" id="inp-vk" placeholder="https://vk.com..."></div>
-        <div class="creator-field"><label>GitHub</label><input type="url" id="inp-github" placeholder="https://github.com..."></div>
-        <div class="creator-field"><label>Kick</label><input type="url" id="inp-kick" placeholder="https://kick.com..."></div>
-        <div class="creator-field"><label>Instagram</label><input type="url" id="inp-instagram" placeholder="https://instagram.com..."></div>
-        <div class="creator-field"><label>X (Twitter)</label><input type="url" id="inp-twitter" placeholder="https://x.com..."></div>
-        <div class="creator-field"><label>Reddit</label><input type="url" id="inp-reddit" placeholder="https://reddit.com..."></div>
-        <div class="creator-field"><label>Roblox</label><input type="url" id="inp-roblox" placeholder="https://roblox.com..."></div>
-        <div class="creator-field"><label>DonationAlerts</label><input type="url" id="inp-da" placeholder="https://donationalerts.com..."></div>
-      </div>
+        <div class="socials-grid">
+          <div class="creator-field"><label>YouTube</label><input type="url" id="inp-yt" placeholder="https://youtube.com@..."></div>
+          <div class="creator-field"><label>Steam</label><input type="url" id="inp-steam" placeholder="https://steamcommunity.com..."></div>
+          <div class="creator-field"><label>SoundCloud</label><input type="url" id="inp-sc" placeholder="https://soundcloud.com..."></div>
+          <div class="creator-field"><label>Discord</label><input type="text" id="inp-ds" placeholder="https://discord.com..."></div>
+          <div class="creator-field"><label>Telegram</label><input type="url" id="inp-tg" placeholder="https://t.me..."></div>
+          <div class="creator-field"><label>Twitch</label><input type="url" id="inp-twitch" placeholder="https://twitch.tv..."></div>
+          <div class="creator-field"><label>TikTok</label><input type="url" id="inp-tiktok" placeholder="https://tiktok.com@..."></div>
+          <div class="creator-field"><label>Spotify</label><input type="url" id="inp-spotify" placeholder="https://spotify.com..."></div>
+          <div class="creator-field"><label>VK</label><input type="url" id="inp-vk" placeholder="https://vk.com..."></div>
+          <div class="creator-field"><label>GitHub</label><input type="url" id="inp-github" placeholder="https://github.com..."></div>
+          <div class="creator-field"><label>Kick</label><input type="url" id="inp-kick" placeholder="https://kick.com..."></div>
+          <div class="creator-field"><label>Instagram</label><input type="url" id="inp-instagram" placeholder="https://instagram.com..."></div>
+          <div class="creator-field"><label>X (Twitter)</label><input type="url" id="inp-twitter" placeholder="https://x.com..."></div>
+          <div class="creator-field"><label>Reddit</label><input type="url" id="inp-reddit" placeholder="https://reddit.com..."></div>
+          <div class="creator-field"><label>Roblox</label><input type="url" id="inp-roblox" placeholder="https://roblox.com..."></div>
+          <div class="creator-field"><label>DonationAlerts</label><input type="url" id="inp-da" placeholder="https://donationalerts.com..."></div>
+        </div>
 
-      <div class="creator-actions">
-        <button class="creator-submit" id="save-profile-btn" type="button">Создать и скопировать ссылку</button>
+        <div class="creator-actions">
+          <button class="creator-submit" id="save-profile-btn" type="button">Создать и открыть визитку</button>
+        </div>
+        <div class="creator-hint" id="creator-hint"></div>
       </div>
-      <div class="creator-hint" id="creator-hint"></div>
     </div>
   </div>
   <script>
@@ -934,6 +917,7 @@
       wireSvg.innerHTML = `<path d="${pathD}" fill="none" stroke="rgba(150,150,170,0.28)" stroke-width="2"/>`;
     }
     buildGarland();
+
     const canvas = document.getElementById('snow-canvas');
     const ctx = canvas.getContext('2d');
     let width = canvas.width = window.innerWidth, height = canvas.height = window.innerHeight;
@@ -977,7 +961,8 @@
       if (
         e.target.closest('.social-btn') || e.target.closest('.top-right-controls') ||
         e.target.closest('.drift-decor') || e.target.closest('.time-pill') ||
-        e.target.closest('.terms-section') || e.target.closest('.creator-overlay')
+        e.target.closest('.terms-section') || e.target.closest('.creator-overlay') ||
+        e.target.closest('.hub-card') || e.target.closest('.back-home-btn')
       ) return;
       aimX = e.clientX; aimY = e.clientY;
       fireProjectile(aimX, aimY);
@@ -1007,7 +992,6 @@
       }
       splats.push({ x, y, points, crumbs, alpha: 0.88, hold: 85, rgb });
     }
-
     function animate() {
       ctx.clearRect(0, 0, width, height);
       const currentScroll = window.scrollY, scrollDelta = currentScroll - lastScrollY;
@@ -1068,14 +1052,28 @@
       requestAnimationFrame(animate);
     }
     animate();
-    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    // === ФИКС ЗВУКА ПРИ ПЕРВОМ ВХОДЕ ===
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
     let isMuted = false;
     const muteBtn = document.getElementById('mute-btn');
     const iconOn = document.getElementById('sound-on-icon');
     const iconOff = document.getElementById('sound-off-icon');
 
+    function unlockAudio() {
+      if (!audioCtx && AudioContextClass) audioCtx = new AudioContextClass();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+    ['pointerdown', 'keydown', 'touchstart', 'click'].forEach(evt => {
+      window.addEventListener(evt, unlockAudio, { passive: true });
+    });
+
     muteBtn.addEventListener('click', (e) => {
       e.stopPropagation();
+      unlockAudio();
       isMuted = !isMuted;
       iconOn.style.display = isMuted ? 'none' : 'block';
       iconOff.style.display = isMuted ? 'block' : 'none';
@@ -1084,23 +1082,34 @@
 
     function playClickSound() {
       if (isMuted) return;
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const oscillator = audioCtx.createOscillator();
-      const gainNode = audioCtx.createGain();
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
-      oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
-      gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
-      oscillator.connect(gainNode);
-      gainNode.connect(audioCtx.destination);
-      oscillator.start();
-      oscillator.stop(audioCtx.currentTime + 0.04);
+      unlockAudio();
+      if (!audioCtx || audioCtx.state !== 'running') return;
+      try {
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(600, audioCtx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.04);
+        gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.04);
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 0.04);
+      } catch (e) {}
     }
 
-    document.querySelectorAll('a, button, .interact-sound').forEach(item => item.addEventListener('mouseenter', playClickSound));
+    let lastHoveredEl = null;
+    document.addEventListener('mouseover', (e) => {
+      const target = e.target.closest('a, button, .interact-sound, .profile-item-info');
+      if (target && target !== lastHoveredEl) {
+        lastHoveredEl = target;
+        playClickSound();
+      } else if (!target) {
+        lastHoveredEl = null;
+      }
+    });
     document.querySelectorAll('.interact-sound').forEach(item => item.addEventListener('click', playClickSound));
-
     const timeEl = document.getElementById('ekb-time');
     const timePillWrap = document.getElementById('time-pill-wrap');
     const timePillBtn = document.getElementById('time-pill-btn');
@@ -1158,7 +1167,6 @@
       closeAllSwitchers();
       tzMenu.classList.toggle('open');
     });
-    timePillBtn.addEventListener('mouseenter', playClickSound);
     timePillWrap.addEventListener('pointerdown', (e) => e.stopPropagation());
 
     document.addEventListener('click', (e) => {
@@ -1169,18 +1177,28 @@
     updateLocalTime();
     setInterval(updateLocalTime, 5000);
 
-    // === МЕНЕДЖЕР ВИЗИТОК, ГАЙД И СТАТУС DISCORD ===
+    // === ЛОГИКА ХАБА: СОЗДАТЬ / ИЗМЕНИТЬ / ШАБЛОНЫ / ДОСТУПНЫЕ ВИЗИТКИ ===
+    const hubWrapper = document.getElementById('hub-wrapper');
+    const cardWrapper = document.getElementById('card-wrapper') || document.getElementById('profile-view-wrapper');
+    const backHomeBtn = document.getElementById('back-home-btn') || document.getElementById('back-to-hub-btn');
+
+    const menuCreateBtn = document.getElementById('menu-create-btn') || document.getElementById('hub-create-btn');
+    const menuEditBtn = document.getElementById('menu-edit-btn') || document.getElementById('hub-edit-btn');
+    const menuTemplatesBtn = document.getElementById('menu-templates-btn') || document.getElementById('hub-templates-btn');
+    const menuAvailableBtn = document.getElementById('menu-available-btn') || document.getElementById('hub-browse-btn');
+
     const activityEl = document.getElementById('discord-activity');
     const statusDotEl = document.getElementById('discord-status');
     const overlay = document.getElementById('creator-overlay');
-    const openCreatorBtn = document.getElementById('open-creator-btn');
     const closeCreatorBtn = document.getElementById('close-creator-btn');
-    const newProfileBtn = document.getElementById('new-profile-btn');
+    const modalMainTitle = document.getElementById('modal-main-title');
+    const modalListView = document.getElementById('modal-list-view');
+    const modalListContainer = document.getElementById('modal-list-container');
+    const listHint = document.getElementById('list-hint');
+    const modalFormView = document.getElementById('modal-form-view');
     const saveProfileBtn = document.getElementById('save-profile-btn');
     const creatorHint = document.getElementById('creator-hint');
     const avatarFileInput = document.getElementById('inp-avatar-file');
-    const profilesContainer = document.getElementById('profiles-container');
-    const formTitle = document.getElementById('form-section-title');
     const guideBox = document.getElementById('guide-box');
     const guideToggleBtn = document.getElementById('guide-toggle-btn');
     const guideArrow = document.getElementById('guide-arrow');
@@ -1190,19 +1208,23 @@
       guideArrow.textContent = guideBox.classList.contains('open') ? '▲' : '▼';
     });
 
-    const DEFAULT_ESCUR = {
-      id: 'escur_default',
-      name: 'ESCUR',
-      avatar: 'photo_2026-10-31_10-41-48.jpg',
-      discordId: '988740247158390864',
-      bio: '',
-      yt: 'https://youtube.com',
-      steam: 'https://steamcommunity.com',
-      sc: 'https://soundcloud.com',
-      ds: 'discord://-/users/988740247158390864',
-      tg: '', twitch: '', tiktok: '', spotify: '', vk: '', github: '',
-      kick: '', instagram: '', twitter: '', reddit: '', roblox: '', da: ''
-    };
+    const TEMPLATES = [
+      {
+        id: 'escur_default',
+        name: 'ESCUR',
+        desc: 'Базовый шаблон профиля с живым статусом Discord и соцсетями',
+        avatar: 'photo_2026-10-31_10-41-48.jpg',
+        discordId: '988740247158390864',
+        bio: '',
+        yt: 'https://youtube.com',
+        steam: 'https://steamcommunity.com',
+        sc: 'https://soundcloud.com',
+        ds: 'discord://-/users/988740247158390864',
+        tg: '', twitch: '', tiktok: '', spotify: '', vk: '', github: '',
+        kick: '', instagram: '', twitter: '', reddit: '', roblox: '', da: ''
+      }
+    ];
+    const DEFAULT_ESCUR = TEMPLATES[0];
 
     const statusColors = {
       online: { color: '#22c55e', text: 'В сети' },
@@ -1215,32 +1237,27 @@
 
     let savedProfiles = [];
     try { savedProfiles = JSON.parse(localStorage.getItem('escur_saved_profiles') || '[]'); } catch (e) {}
-    let activeProfileId = localStorage.getItem('escur_active_profile_id') || 'escur_default';
     let editingProfileId = null;
-    let activeDiscordId = DEFAULT_ESCUR.discordId;
+    let activeDiscordId = null;
     let customBioText = '';
     let activeNickName = 'ESCUR';
     let uploadedAvatarData = '';
-
+    let lanyardSocket = null;
+    let lanyardHeartbeat = null;
     function persistProfiles() {
       localStorage.setItem('escur_saved_profiles', JSON.stringify(savedProfiles));
-      localStorage.setItem('escur_active_profile_id', activeProfileId);
     }
 
     function clearForm() {
       editingProfileId = null;
       uploadedAvatarData = '';
-      formTitle.textContent = 'Создать новую визитку';
-      saveProfileBtn.textContent = 'Создать и скопировать ссылку';
       ALL_INPUT_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     }
 
-    function fillFormForEdit(p) {
-      editingProfileId = p.id;
+    function fillFormFields(p, asTemplate = false) {
+      editingProfileId = asTemplate ? null : p.id;
       uploadedAvatarData = p.avatar && p.avatar.startsWith('data:') ? p.avatar : '';
-      formTitle.textContent = `Редактирование: ${p.name}`;
-      saveProfileBtn.textContent = 'Сохранить изменения';
-      document.getElementById('inp-name').value = p.name || '';
+      document.getElementById('inp-name').value = asTemplate ? `${p.name} (копия)` : (p.name || '');
       document.getElementById('inp-avatar').value = uploadedAvatarData ? 'Загружено с ПК ✓' : (p.avatar || '');
       document.getElementById('inp-discord-id').value = p.discordId || '';
       document.getElementById('inp-bio').value = p.bio || '';
@@ -1260,8 +1277,8 @@
       document.getElementById('inp-reddit').value = p.reddit || '';
       document.getElementById('inp-roblox').value = p.roblox || '';
       document.getElementById('inp-da').value = p.da || '';
-      creatorHint.textContent = 'Измени поля и нажми «Сохранить изменения»';
     }
+
     avatarFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -1283,16 +1300,18 @@
     });
 
     function renderDiscordData(data) {
+      if (!data) return;
       const statusInfo = statusColors[data.discord_status] || statusColors.offline;
       if (statusDotEl) {
         statusDotEl.style.backgroundColor = statusInfo.color;
         statusDotEl.style.boxShadow = `0 0 8px ${statusInfo.color}99`;
         statusDotEl.title = statusInfo.text;
       }
-      const activity = data.activities.find(act => act.type !== 4);
-      const customStatus = data.activities.find(act => act.type === 4);
+      const activities = Array.isArray(data.activities) ? data.activities : [];
+      const activity = activities.find(act => act.type !== 4);
+      const customStatus = activities.find(act => act.type === 4);
       if (data.discord_status === 'offline') {
-        activityEl.textContent = customBioText || (activeProfileId === 'escur_default' ? 'Не в сети' : activeNickName);
+        activityEl.textContent = customBioText || (activeDiscordId === DEFAULT_ESCUR.discordId ? 'Не в сети' : activeNickName);
       } else if (activity) {
         activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
       } else if (data.listening_to_spotify && data.spotify) {
@@ -1304,44 +1323,80 @@
       }
     }
 
-    async function fetchFromProxy(proxyUrl) {
-      const res = await fetch(proxyUrl);
-      if (!res.ok) throw new Error('Proxy error');
-      const json = await res.json();
-      if (!json.success) throw new Error('API error');
-      return json.data;
-    }
-
     async function updateDiscordStatus() {
       if (!activeDiscordId) return;
-      const targetUrl = 'https://' + 'api.lanyard.rest/v1/users/' + activeDiscordId;
-      const proxy1 = 'https://' + 'corsproxy.io/?' + encodeURIComponent(targetUrl);
-      const proxy2 = 'https://' + 'api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl) + '&t=' + Date.now();
+      const targetId = activeDiscordId;
       try {
-        const data = await Promise.any([fetchFromProxy(proxy1), fetchFromProxy(proxy2)]);
-        renderDiscordData(data);
-        if (activeDiscordId === DEFAULT_ESCUR.discordId) {
-          localStorage.setItem('escur_discord_cache', JSON.stringify(data));
+        const res = await fetch(`https://lanyard.rest{targetId}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('Direct API error');
+        const json = await res.json();
+        if (json.success && json.data && activeDiscordId === targetId) {
+          renderDiscordData(json.data);
+          localStorage.setItem('escur_dc_cache_' + targetId, JSON.stringify(json.data));
         }
       } catch (err) {
-        if (activeDiscordId !== DEFAULT_ESCUR.discordId) {
-          if (statusDotEl) {
-            statusDotEl.style.backgroundColor = '#22c55e';
-            statusDotEl.style.boxShadow = '0 0 8px #22c55e99';
-            statusDotEl.title = 'В сети';
+        try {
+          const proxyUrl = 'https://corsproxy.io?' + encodeURIComponent(`https://lanyard.rest{targetId}`);
+          const res2 = await fetch(proxyUrl);
+          const json2 = await res2.json();
+          if (json2.success && json2.data && activeDiscordId === targetId) {
+            renderDiscordData(json2.data);
+            localStorage.setItem('escur_dc_cache_' + targetId, JSON.stringify(json2.data));
           }
-          if (activityEl) activityEl.textContent = customBioText || activeNickName;
-        }
+        } catch (e2) {}
       }
     }
-    setInterval(updateDiscordStatus, 5000);
-    function applyCardProfile(data) {
+
+    function connectLanyardLive(userId) {
+      if (lanyardSocket) {
+        try { lanyardSocket.close(); } catch (e) {}
+        lanyardSocket = null;
+      }
+      clearInterval(lanyardHeartbeat);
+      if (!userId) return;
+
+      try {
+        const ws = new WebSocket('wss://api.lanyard.rest/socket');
+        lanyardSocket = ws;
+        ws.onmessage = (event) => {
+          const msg = JSON.parse(event.data);
+          if (msg.op === 1) {
+            ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: userId } }));
+            lanyardHeartbeat = setInterval(() => {
+              if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ op: 3 }));
+            }, msg.d.heartbeat_interval || 30000);
+          } else if (msg.op === 0 && (msg.t === 'INIT_STATE' || msg.t === 'PRESENCE_UPDATE')) {
+            if (activeDiscordId === userId && msg.d) {
+              renderDiscordData(msg.d);
+              localStorage.setItem('escur_dc_cache_' + userId, JSON.stringify(msg.d));
+            }
+          }
+        };
+      } catch (e) {}
+    }
+
+    setInterval(updateDiscordStatus, 8000);
+
+    function showHubHome() {
+      activeDiscordId = null;
+      if (lanyardSocket) { try { lanyardSocket.close(); } catch (e) {} }
+      clearInterval(lanyardHeartbeat);
+      cardWrapper.style.display = 'none';
+      hubWrapper.style.display = 'block';
+      document.title = 'ESCUR — Конструктор визиток';
+      history.replaceState(null, '', location.pathname);
+    }
+
+    function openProfileView(data, pushHash = true) {
       if (!data) return;
+      hubWrapper.style.display = 'none';
+      cardWrapper.style.display = 'block';
+
       const nameEl = document.querySelector('.card h1');
       const avatarImg = document.querySelector('.card .avatar img');
       activeNickName = data.name || 'ESCUR';
       nameEl.textContent = activeNickName;
-      document.title = `${activeNickName} - профиль`;
+      document.title = `${activeNickName} — визитка`;
       avatarImg.src = data.avatar || DEFAULT_ESCUR.avatar;
 
       const map = {
@@ -1371,8 +1426,10 @@
           activityEl.textContent = customBioText || activeNickName;
         }
         updateDiscordStatus();
+        connectLanyardLive(activeDiscordId);
       } else {
         activeDiscordId = null;
+        if (lanyardSocket) { try { lanyardSocket.close(); } catch (e) {} }
         if (statusDotEl) {
           statusDotEl.style.backgroundColor = '#22c55e';
           statusDotEl.style.boxShadow = '0 0 8px #22c55e99';
@@ -1380,8 +1437,12 @@
         }
         if (activityEl) activityEl.textContent = customBioText || activeNickName;
       }
-    }
 
+      if (pushHash) {
+        if (data.id === 'escur_default') history.replaceState(null, '', '#p=escur');
+        else history.replaceState(null, '', '#p=' + encodeProfile(data));
+      }
+    }
     const KEY_MAP = {
       name: 'n', avatar: 'a', discordId: 'd', bio: 'b',
       yt: 'yt', steam: 'st', sc: 'sc', ds: 'ds', tg: 'tg',
@@ -1402,6 +1463,7 @@
     }
 
     function decodeProfile(str) {
+      if (str === 'escur') return DEFAULT_ESCUR;
       try {
         const b64 = str.replace(/-/g, '+').replace(/_/g, '/');
         const parsed = JSON.parse(decodeURIComponent(escape(atob(b64))));
@@ -1416,104 +1478,173 @@
       } catch (e) { return null; }
     }
 
-    function renderProfilesList() {
-      profilesContainer.innerHTML = '';
-      [DEFAULT_ESCUR, ...savedProfiles].forEach((p) => {
-        const isDefault = p.id === 'escur_default';
+    function closeCreatorModal() {
+      clearForm();
+      overlay.classList.remove('open');
+    }
+
+    function openFormModal(modeTitle, submitText, profileObj = null, asTemplate = false) {
+      closeAllSwitchers();
+      modalMainTitle.textContent = modeTitle;
+      saveProfileBtn.textContent = submitText;
+      creatorHint.textContent = '';
+      modalListView.style.display = 'none';
+      modalFormView.style.display = 'block';
+
+      if (profileObj) fillFormFields(profileObj, asTemplate);
+      else clearForm();
+
+      overlay.classList.add('open');
+    }
+
+    function openEditListModal() {
+      closeAllSwitchers();
+      modalMainTitle.textContent = 'Изменить мои визитки';
+      listHint.textContent = '';
+      modalFormView.style.display = 'none';
+      modalListView.style.display = 'block';
+      modalListContainer.innerHTML = '';
+
+      if (savedProfiles.length === 0) {
+        modalListContainer.innerHTML = '<div class="empty-msg">У тебя пока нет созданных визиток. Нажми «+ Создать» в главном меню или выбери «Шаблоны».</div>';
+      } else {
+        savedProfiles.forEach((p) => {
+          const row = document.createElement('div');
+          row.className = 'profile-item';
+          row.innerHTML = `
+            <div class="profile-item-info">
+              <img class="profile-item-ava" src="${p.avatar || DEFAULT_ESCUR.avatar}" alt="">
+              <div class="profile-item-texts">
+                <div class="profile-item-name">${p.name}</div>
+                <div class="profile-item-sub">${p.bio || 'Персональная визитка'}</div>
+              </div>
+            </div>
+            <div class="profile-item-actions"></div>
+          `;
+          const actions = row.querySelector('.profile-item-actions');
+
+          const editBtn = document.createElement('button');
+          editBtn.className = 'p-mini-btn accent';
+          editBtn.type = 'button';
+          editBtn.textContent = 'Изменить';
+          editBtn.onclick = () => openFormModal(`Редактирование: ${p.name}`, 'Сохранить изменения', p, false);
+
+          const delBtn = document.createElement('button');
+          delBtn.className = 'p-mini-btn del';
+          delBtn.type = 'button';
+          delBtn.textContent = '✕';
+          delBtn.title = 'Удалить';
+          delBtn.onclick = () => {
+            savedProfiles = savedProfiles.filter(item => item.id !== p.id);
+            persistProfiles();
+            openEditListModal();
+            listHint.textContent = `Визитка «${p.name}» удалена`;
+          };
+
+          actions.appendChild(editBtn);
+          actions.appendChild(delBtn);
+          modalListContainer.appendChild(row);
+        });
+      }
+      overlay.classList.add('open');
+    }
+    function openTemplatesModal() {
+      closeAllSwitchers();
+      modalMainTitle.textContent = 'Шаблоны визиток';
+      listHint.textContent = 'Выбери шаблон, чтобы изменить его под себя и создать свою визитку';
+      modalFormView.style.display = 'none';
+      modalListView.style.display = 'block';
+      modalListContainer.innerHTML = '';
+
+      TEMPLATES.forEach((tpl) => {
         const row = document.createElement('div');
-        row.className = 'profile-item' + (activeProfileId === p.id ? ' active' : '');
+        row.className = 'profile-item';
+        row.innerHTML = `
+          <div class="profile-item-info">
+            <img class="profile-item-ava" src="${tpl.avatar}" alt="">
+            <div class="profile-item-texts">
+              <div class="profile-item-name">${tpl.name} (шаблон)</div>
+              <div class="profile-item-sub">${tpl.desc || ''}</div>
+            </div>
+          </div>
+          <div class="profile-item-actions"></div>
+        `;
+        const actions = row.querySelector('.profile-item-actions');
 
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'profile-item-name';
-        nameSpan.textContent = (activeProfileId === p.id ? '● ' : '') + p.name + (isDefault ? ' (основная)' : '');
-        nameSpan.onclick = () => {
-          activeProfileId = p.id;
-          persistProfiles();
-          applyCardProfile(p);
-          if (isDefault) history.replaceState(null, '', location.pathname);
-          else history.replaceState(null, '', '#p=' + encodeProfile(p));
-          renderProfilesList();
-          creatorHint.textContent = `Включена визитка: ${p.name}`;
+        const useBtn = document.createElement('button');
+        useBtn.className = 'p-mini-btn accent';
+        useBtn.type = 'button';
+        useBtn.textContent = 'Использовать и изменить';
+        useBtn.onclick = () => openFormModal(`Новый профиль по шаблону ${tpl.name}`, 'Создать по шаблону', tpl, true);
+
+        actions.appendChild(useBtn);
+        modalListContainer.appendChild(row);
+      });
+
+      overlay.classList.add('open');
+    }
+
+    function openAvailableModal() {
+      closeAllSwitchers();
+      modalMainTitle.textContent = 'Доступные визитки';
+      listHint.textContent = 'Режим просмотра: изменять визитки могут только их владельцы';
+      modalFormView.style.display = 'none';
+      modalListView.style.display = 'block';
+      modalListContainer.innerHTML = '';
+
+      const allPublic = [DEFAULT_ESCUR, ...savedProfiles];
+      allPublic.forEach((p) => {
+        const isOfficial = p.id === 'escur_default';
+        const row = document.createElement('div');
+        row.className = 'profile-item';
+        row.innerHTML = `
+          <div class="profile-item-info">
+            <img class="profile-item-ava" src="${p.avatar || DEFAULT_ESCUR.avatar}" alt="">
+            <div class="profile-item-texts">
+              <div class="profile-item-name">${p.name}${isOfficial ? ' ✓' : ''}</div>
+              <div class="profile-item-sub">${p.bio || (isOfficial ? 'Официальная визитка ESCUR' : 'Визитка пользователя')}</div>
+            </div>
+          </div>
+          <div class="profile-item-actions"></div>
+        `;
+        const actions = row.querySelector('.profile-item-actions');
+
+        const viewBtn = document.createElement('button');
+        viewBtn.className = 'p-mini-btn accent';
+        viewBtn.type = 'button';
+        viewBtn.textContent = 'Смотреть';
+        viewBtn.onclick = () => {
+          closeCreatorModal();
+          openProfileView(p, true);
         };
-
-        const actions = document.createElement('div');
-        actions.className = 'profile-item-actions';
 
         const copyBtn = document.createElement('button');
         copyBtn.className = 'p-mini-btn';
         copyBtn.type = 'button';
         copyBtn.textContent = 'Ссылка';
         copyBtn.onclick = async () => {
-          const url = isDefault ? location.origin + location.pathname : location.origin + location.pathname + '#p=' + encodeProfile(p);
+          const hash = isOfficial ? '#p=escur' : '#p=' + encodeProfile(p);
           try {
-            await navigator.clipboard.writeText(url);
-            creatorHint.textContent = `Ссылка на «${p.name}» скопирована!`;
+            await navigator.clipboard.writeText(location.origin + location.pathname + hash);
+            listHint.textContent = `Ссылка на «${p.name}» скопирована!`;
           } catch (e) {}
         };
+
+        actions.appendChild(viewBtn);
         actions.appendChild(copyBtn);
-
-        if (!isDefault) {
-          const editBtn = document.createElement('button');
-          editBtn.className = 'p-mini-btn';
-          editBtn.type = 'button';
-          editBtn.textContent = 'Изм.';
-          editBtn.onclick = () => fillFormForEdit(p);
-
-          const delBtn = document.createElement('button');
-          delBtn.className = 'p-mini-btn del';
-          delBtn.type = 'button';
-          delBtn.textContent = '✕';
-          delBtn.onclick = () => {
-            savedProfiles = savedProfiles.filter(item => item.id !== p.id);
-            if (editingProfileId === p.id) clearForm();
-            if (activeProfileId === p.id) {
-              activeProfileId = 'escur_default';
-              applyCardProfile(DEFAULT_ESCUR);
-              history.replaceState(null, '', location.pathname);
-            }
-            persistProfiles();
-            renderProfilesList();
-            creatorHint.textContent = `Визитка «${p.name}» удалена`;
-          };
-          actions.appendChild(editBtn);
-          actions.appendChild(delBtn);
-        }
-
-        row.appendChild(nameSpan);
-        row.appendChild(actions);
-        profilesContainer.appendChild(row);
+        modalListContainer.appendChild(row);
       });
-    }
-    if (location.hash.startsWith('#p=')) {
-      const parsed = decodeProfile(location.hash.slice(3));
-      if (parsed) {
-        activeProfileId = 'shared_link';
-        applyCardProfile(parsed);
-      }
-    } else if (activeProfileId !== 'escur_default') {
-      const found = savedProfiles.find(item => item.id === activeProfileId);
-      if (found) applyCardProfile(found);
-      else { activeProfileId = 'escur_default'; applyCardProfile(DEFAULT_ESCUR); }
-    } else {
-      applyCardProfile(DEFAULT_ESCUR);
-    }
 
-    openCreatorBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeAllSwitchers();
-      creatorHint.textContent = '';
-      renderProfilesList();
       overlay.classList.add('open');
-    });
-    openCreatorBtn.addEventListener('mouseenter', playClickSound);
+    }
+    menuCreateBtn.addEventListener('click', () => openFormModal('Создать новую визитку', 'Создать и открыть визитку', null, false));
+    menuEditBtn.addEventListener('click', openEditListModal);
+    menuTemplatesBtn.addEventListener('click', openTemplatesModal);
+    menuAvailableBtn.addEventListener('click', openAvailableModal);
+    backHomeBtn.addEventListener('click', showHubHome);
 
-    newProfileBtn.addEventListener('click', () => {
-      clearForm();
-      creatorHint.textContent = 'Заполни поля для новой визитки';
-    });
-
-    closeCreatorBtn.addEventListener('click', () => { clearForm(); overlay.classList.remove('open'); });
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) { clearForm(); overlay.classList.remove('open'); } });
+    closeCreatorBtn.addEventListener('click', closeCreatorModal);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCreatorModal(); });
     overlay.addEventListener('pointerdown', (e) => e.stopPropagation());
 
     saveProfileBtn.addEventListener('click', async () => {
@@ -1521,7 +1652,7 @@
       const profileData = {
         id: editingProfileId || ('p_' + Date.now()),
         name: document.getElementById('inp-name').value.trim() || 'User',
-        avatar: uploadedAvatarData || (rawAvatar.startsWith('http') ? rawAvatar : ''),
+        avatar: uploadedAvatarData || (rawAvatar.startsWith('http') || rawAvatar.endsWith('.jpg') || rawAvatar.endsWith('.png') ? rawAvatar : ''),
         discordId: document.getElementById('inp-discord-id').value.trim(),
         bio: document.getElementById('inp-bio').value.trim(),
         yt: document.getElementById('inp-yt').value.trim(),
@@ -1549,21 +1680,20 @@
         savedProfiles.push(profileData);
       }
 
-      activeProfileId = profileData.id;
       persistProfiles();
-      applyCardProfile(profileData);
-      renderProfilesList();
-
       const hash = '#p=' + encodeProfile(profileData);
-      history.replaceState(null, '', hash);
-      try {
-        await navigator.clipboard.writeText(location.origin + location.pathname + hash);
-        creatorHint.textContent = 'Сохранено и ссылка скопирована!';
-      } catch (e) {
-        creatorHint.textContent = 'Визитка сохранена!';
-      }
-      clearForm();
+      try { await navigator.clipboard.writeText(location.origin + location.pathname + hash); } catch (e) {}
+      closeCreatorModal();
+      openProfileView(profileData, true);
     });
+
+    if (location.hash.startsWith('#p=')) {
+      const parsed = decodeProfile(location.hash.slice(3));
+      if (parsed) openProfileView(parsed, false);
+      else showHubHome();
+    } else {
+      showHubHome();
+    }
   </script>
 </body>
 </html>
