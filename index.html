@@ -2180,26 +2180,44 @@
   });
 
   document.getElementById('eaGoogleBtn').addEventListener('click', async () => {
-    errEl.textContent = '';
+    errEl.textContent = 'Подключение к Google...';
     try {
       if (!window.firebase) {
         const gBase = 'https://www.gstatic' + '.com/firebasejs/10.12.2/';
-        await new Promise(r => { const s = document.createElement('script'); s.src = gBase + 'firebase-app-compat.js'; s.onload = r; document.head.appendChild(s); });
-        await new Promise(r => { const s = document.createElement('script'); s.src = gBase + 'firebase-auth-compat.js'; s.onload = r; document.head.appendChild(s); });
+        await new Promise((res, rej) => {
+          const s = document.createElement('script');
+          s.src = gBase + 'firebase-app-compat.js';
+          s.onload = res;
+          s.onerror = () => rej(new Error('Не загрузился скрипт Google'));
+          document.head.appendChild(s);
+        });
+        await new Promise((res, rej) => {
+          const s = document.createElement('script');
+          s.src = gBase + 'firebase-auth-compat.js';
+          s.onload = res;
+          s.onerror = () => rej(new Error('Не загрузился модуль входа'));
+          document.head.appendChild(s);
+        });
       }
       if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
-      const resAuth = await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider());
+
+      const provider = new firebase.auth.GoogleAuthProvider();
+      const resAuth = await firebase.auth().signInWithPopup(provider);
       const idToken = await resAuth.user.getIdToken();
+
       const res = await fetch(W_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'google_auth', idToken, apiKey: FB_CFG.apiKey })
       });
       const data = await res.json();
-      if (!data.success) { errEl.textContent = data.error || 'Ошибка входа через Google'; return; }
+      if (!data.success) {
+        errEl.textContent = data.error || 'Ошибка сервера';
+        return;
+      }
       finishLogin(data.user);
     } catch (e) {
-      errEl.textContent = 'Не удалось войти через Google';
+      errEl.textContent = (e && e.code ? e.code + ': ' : '') + (e && e.message ? e.message : 'Ошибка входа');
     }
   });
 })();
