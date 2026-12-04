@@ -1394,17 +1394,16 @@
       }
       const activities = Array.isArray(data.activities) ? data.activities : [];
       const activity = activities.find(act => act.type !== 4);
-      const customStatus = activities.find(act => act.type === 4);
+
       if (data.discord_status === 'offline') {
-        activityEl.textContent = customBioText || (activeDiscordId === DEFAULT_ESCUR.discordId ? 'Не в сети' : activeNickName);
+        activityEl.textContent = customBioText ? `Не в сети • ${customBioText}` : 'Не в сети';
       } else if (activity) {
-        activityEl.textContent = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
+        const gameText = activity.type === 0 ? `Играет в ${activity.name}` : activity.name;
+        activityEl.textContent = `${statusInfo.text} • ${gameText}`;
       } else if (data.listening_to_spotify && data.spotify) {
-        activityEl.textContent = `Слушает ${data.spotify.song}`;
-      } else if (customStatus && customStatus.state) {
-        activityEl.textContent = customStatus.state;
+        activityEl.textContent = `${statusInfo.text} • Слушает ${data.spotify.song}`;
       } else {
-        activityEl.textContent = customBioText || statusInfo.text;
+        activityEl.textContent = customBioText ? `${statusInfo.text} • ${customBioText}` : statusInfo.text;
       }
     }
 
@@ -1516,13 +1515,13 @@
         activeDiscordId = null;
         if (lanyardSocket) { try { lanyardSocket.close(); } catch (e) {} }
         if (statusDotEl) {
-          statusDotEl.style.backgroundColor = '#22c55e';
-          statusDotEl.style.boxShadow = '0 0 8px #22c55e99';
-          statusDotEl.title = 'В сети';
+          statusDotEl.style.backgroundColor = '#71717a';
+          statusDotEl.style.boxShadow = '0 0 8px rgba(113, 113, 122, 0.5)';
+          statusDotEl.title = 'Discord не привязан';
         }
-        if (activityEl) activityEl.textContent = customBioText || activeNickName;
+        if (activityEl) activityEl.textContent = customBioText || 'Владелец визитки';
       }
-
+      
       if (pushHash) {
         if (data.id === 'escur_default') history.replaceState(null, '', '#p=escur');
         else if (data.id && data.id.startsWith('card_')) history.replaceState(null, '', '#id=' + encodeURIComponent(data.id));
