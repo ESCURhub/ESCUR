@@ -1725,7 +1725,7 @@
           <div class="profile-item-info">
             <img class="profile-item-ava" src="${p.avatar || DEFAULT_ESCUR.avatar}" alt="">
             <div class="profile-item-texts">
-              <div class="profile-item-name">${p.name}${isOfficial ? ' ✓' : ''}</div>
+              <div class="profile-item-name">${p.name}${isOfficial ? '<span class="creator-badge">✓<span class="creator-tooltip"><strong>Создатель</strong><span>Официальный профиль автора и разработчика сайта</span></span></span>' : ''}</div>
               <div class="profile-item-sub">${p.bio || (isOfficial ? 'Официальная визитка ESCUR' : 'Визитка пользователя')}</div>
             </div>
           </div>
