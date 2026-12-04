@@ -1455,13 +1455,12 @@
 
     async function updateDiscordStatus() {
       if (!activeDiscordId) return;
-      const targetId = activeDiscordId;
+      const workerUrl = 'https://workers.dev' + targetId;
       const apiUrl = ['https://lanyard.rest', 'v1', 'users', targetId].join('/');
 
       const sources = [
-        () => fetchWithTimeout(apiUrl, 2500).then(r => r.json()),
-        () => fetchWithTimeout('https://allorigins.win' + encodeURIComponent(apiUrl) + '&_=' + Date.now(), 5000).then(r => r.json()),
-        () => fetchWithTimeout('https://codetabs.com' + encodeURIComponent(apiUrl), 5000).then(r => r.json())
+        () => fetchWithTimeout(workerUrl, 4000).then(r => r.json()),
+        () => fetchWithTimeout(apiUrl, 2500).then(r => r.json())
       ];
 
       for (const getJson of sources) {
