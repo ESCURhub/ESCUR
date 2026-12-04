@@ -1203,11 +1203,11 @@
       customBioText = (data.bio || '').trim();
       if (data.discordId && /^\d{17,20}$/.test(data.discordId.trim())) {
         activeDiscordId = data.discordId.trim();
-        if (activeDiscordId === DEFAULT_ESCUR.discordId) {
-          const cached = localStorage.getItem('escur_discord_cache');
-          if (cached) { try { renderDiscordData(JSON.parse(cached)); } catch (e) {} }
-        } else {
-          if (activityEl) activityEl.textContent = customBioText || activeNickName;
+        const cached = localStorage.getItem('escur_dc_cache_' + activeDiscordId);
+        if (cached) {
+          try { renderDiscordData(JSON.parse(cached)); } catch (e) {}
+        } else if (activeDiscordId !== DEFAULT_ESCUR.discordId && activityEl) {
+          activityEl.textContent = customBioText || activeNickName;
         }
         updateDiscordStatus();
       } else {
