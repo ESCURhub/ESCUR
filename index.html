@@ -1030,11 +1030,70 @@
     document.querySelectorAll('.interact-sound').forEach(item => item.addEventListener('click', playClickSound));
 
     const timeEl = document.getElementById('ekb-time');
+    const timePillWrap = document.getElementById('time-pill-wrap');
+    const timePillBtn = document.getElementById('time-pill-btn');
+    const tzMenu = document.getElementById('tz-menu');
+
+    const TIMEZONES = [
+      { id: 'Asia/Yekaterinburg', short: 'ЕКБ', name: 'Екатеринбург', offset: 'UTC+5' },
+      { id: 'Europe/Moscow', short: 'МСК', name: 'Москва / СПб', offset: 'UTC+3' },
+      { id: 'Europe/Kaliningrad', short: 'КЛД', name: 'Калининград', offset: 'UTC+2' },
+      { id: 'Europe/Samara', short: 'САМ', name: 'Самара', offset: 'UTC+4' },
+      { id: 'Asia/Omsk', short: 'ОМСК', name: 'Омск', offset: 'UTC+6' },
+      { id: 'Asia/Novosibirsk', short: 'НСК', name: 'Новосибирск', offset: 'UTC+7' },
+      { id: 'Asia/Krasnoyarsk', short: 'КРС', name: 'Красноярск', offset: 'UTC+7' },
+      { id: 'Asia/Irkutsk', short: 'ИРК', name: 'Иркутск', offset: 'UTC+8' },
+      { id: 'Asia/Yakutsk', short: 'ЯКТ', name: 'Якутск', offset: 'UTC+9' },
+      { id: 'Asia/Vladivostok', short: 'ВЛД', name: 'Владивосток', offset: 'UTC+10' },
+      { id: 'Europe/Minsk', short: 'МНСК', name: 'Минск', offset: 'UTC+3' },
+      { id: 'Europe/Kyiv', short: 'КИЕВ', name: 'Киев', offset: 'UTC+2' },
+      { id: 'Asia/Almaty', short: 'АЛМ', name: 'Астана / Алматы', offset: 'UTC+5' },
+      { id: 'auto', short: 'МЕСТ', name: 'Авто (как на ПК)', offset: 'Авто' }
+    ];
+
+    let selectedTzId = localStorage.getItem('escur_tz') || 'Asia/Yekaterinburg';
+
+    function renderTzMenu() {
+      tzMenu.innerHTML = '';
+      TIMEZONES.forEach(tz => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tz-item' + (tz.id === selectedTzId ? ' active' : '');
+        btn.innerHTML = `<span>${tz.name}</span><span class="tz-offset">${tz.offset}</span>`;
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          selectedTzId = tz.id;
+          localStorage.setItem('escur_tz', selectedTzId);
+          tzMenu.classList.remove('open');
+          renderTzMenu();
+          updateLocalTime();
+        };
+        tzMenu.appendChild(btn);
+      });
+    }
+
     function updateLocalTime() {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('ru-RU', { timeZone: 'Asia/Yekaterinburg', hour: '2-digit', minute: '2-digit' });
-      if (timeEl) timeEl.textContent = `${timeStr} ЕКБ`;
+      const tzObj = TIMEZONES.find(t => t.id === selectedTzId) || TIMEZONES[0];
+      const opts = { hour: '2-digit', minute: '2-digit' };
+      if (tzObj.id !== 'auto') opts.timeZone = tzObj.id;
+      const timeStr = now.toLocaleTimeString('ru-RU', opts);
+      if (timeEl) timeEl.textContent = `${timeStr} ${tzObj.short}`;
     }
+
+    timePillBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeAllSwitchers();
+      tzMenu.classList.toggle('open');
+    });
+    timePillBtn.addEventListener('mouseenter', playClickSound);
+    timePillWrap.addEventListener('pointerdown', (e) => e.stopPropagation());
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#time-pill-wrap')) tzMenu.classList.remove('open');
+    });
+
+    renderTzMenu();
     updateLocalTime();
     setInterval(updateLocalTime, 5000);
 
