@@ -1317,6 +1317,7 @@
         const myIds = Object.keys(myOwnedKeys);
         if (myIds.length > 0) {
           savedProfiles = list.filter(item => myOwnedKeys[item.id]);
+          myOwnedKeys = Object.fromEntries(savedProfiles.map(item => [item.id, myOwnedKeys[item.id]]));
           persistLocalState();
         }
         return list;
