@@ -1405,6 +1405,13 @@
       };
       reader.readAsDataURL(file);
     });
+    const statusColors = {
+      online: { color: '#22c55e', text: 'В сети' },
+      idle: { color: '#eab308', text: 'Не активен' },
+      dnd: { color: '#ef4444', text: 'Не беспокоить' },
+      offline: { color: '#71717a', text: 'Не в сети' }
+    };
+
     function renderDiscordData(data) {
       if (!data) return;
       const statusInfo = statusColors[data.discord_status] || statusColors.offline;
@@ -1428,7 +1435,7 @@
       }
     }
 
-    async function fetchWithTimeout(url, ms = 2500) {
+    async function fetchWithTimeout(url, ms = 5000) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), ms);
       try {
@@ -1441,39 +1448,21 @@
       }
     }
 
-    async function fetchWithTimeout(url, ms = 2500) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), ms);
-      try {
-        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
-        clearTimeout(timer);
-        return res;
-      } catch (e) {
-        clearTimeout(timer);
-        throw e;
-      }
-    }
-
- async function updateDiscordStatus() {
-   if (!activeDiscordId) return;
-   const targetId = activeDiscordId;
+    async function updateDiscordStatus() {
+      if (!activeDiscordId) return;
+      const targetId = activeDiscordId;
       const workerHost = ['escurhub', 'platonpororo196', 'workers', 'dev'].join('.');
       const workerUrl = 'https://' + workerHost + '/?id=' + targetId;
 
-      const sources = [
-        () => fetchWithTimeout(workerUrl, 5000).then(r => r.json())
-      ];
-  
-      for (const getJson of sources) {
-        try {
-          const json = await getJson();
-          if (json && json.success && json.data && activeDiscordId === targetId) {
-            renderDiscordData(json.data);
-            localStorage.setItem('escur_dc_cache_' + targetId, JSON.stringify(json.data));
-            return;
-          }
-        } catch (e) {}
-      }
+      try {
+        const res = await fetchWithTimeout(workerUrl, 5000);
+        const json = await res.json();
+        if (json && json.success && json.data && activeDiscordId === targetId) {
+          renderDiscordData(json.data);
+          localStorage.setItem('escur_dc_cache_' + targetId, JSON.stringify(json.data));
+          return;
+        }
+      } catch (e) {}
 
       if (activeDiscordId === targetId && activityEl && activityEl.textContent === 'Проверка статуса...') {
         activityEl.textContent = customBioText || 'Не в сети';
