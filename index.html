@@ -386,8 +386,9 @@
       backdrop-filter: blur(12px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
       transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
+      cursor: pointer;
     }
-    .mode-switcher:hover, .theme-switcher:hover {
+    .mode-switcher.open, .theme-switcher.open {
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
     .mode-option {
@@ -419,14 +420,14 @@
       background: var(--btn-hover);
       box-shadow: 0 0 0 1.5px var(--text-main);
     }
-    .mode-switcher:hover .mode-option {
+    .mode-switcher.open .mode-option {
       width: 26px;
       margin-right: 6px;
       opacity: 1;
       pointer-events: auto;
     }
-    .mode-switcher:hover .mode-option:last-child { margin-right: 0; }
-    .mode-switcher:hover .mode-option:hover {
+    .mode-switcher.open .mode-option:last-child { margin-right: 0; }
+    .mode-switcher.open .mode-option:hover {
       background: var(--btn-hover);
       transform: scale(1.12);
     }
@@ -457,16 +458,16 @@
       pointer-events: auto;
       box-shadow: 0 0 0 2px var(--text-main);
     }
-    .theme-switcher:hover .theme-dot {
+    .theme-switcher.open .theme-dot {
       width: 18px;
       margin-right: 7px;
       opacity: 1;
       border-width: 2px;
       pointer-events: auto;
     }
-    .theme-switcher:hover .theme-dot:last-child { margin-right: 0; }
-    .theme-switcher:hover .theme-dot:hover { transform: scale(1.18); }
-    .theme-switcher:hover .theme-dot.active { transform: scale(1.2); }
+    .theme-switcher.open .theme-dot:last-child { margin-right: 0; }
+    .theme-switcher.open .theme-dot:hover { transform: scale(1.18);
+    .theme-switcher.open .theme-dot.active { transform: scale(1.2); }
     .switcher-divider.sound-divider {
       width: 1px;
       height: 16px;
