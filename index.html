@@ -170,11 +170,11 @@
 
     .default-waves path:nth-child(1) { fill: rgba(var(--shot-rgb), 0.16) !important; }
     .default-waves path:nth-child(2) { fill: rgba(var(--shot-rgb), 0.32) !important; }
-    .default-waves path:nth-child(3) { fill: rgba(var(--shot-rgb), 0.48) !important; }
+    .default-waves path:nth-child(3) { fill: color-mix(in srgb, rgb(var(--shot-rgb)) 48%, #09090b) !important; }
     body:not(.mode-default) .default-waves { opacity: 0; visibility: hidden; pointer-events: none; }
 
     body.mode-default .terms-section {
-      background: linear-gradient(rgba(var(--shot-rgb), 0.48), rgba(var(--shot-rgb), 0.48)), #09090b;
+      background: color-mix(in srgb, rgb(var(--shot-rgb)) 48%, #09090b);
       border-top: none;
     }
     
