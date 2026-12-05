@@ -2105,6 +2105,10 @@ body.mode-summer .terms-logout-btn:hover {
   </div>
 </div>
 <script>
+  document.write('<scr' + 'ipt src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></scr' + 'ipt>');
+  document.write('<scr' + 'ipt src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></scr' + 'ipt>');
+</script>
+<script>
 (function() {
   const W_URL = 'https://escurhub' + '.platonpororo196.' + 'workers.dev/';
   const FB_CFG = {
@@ -2112,6 +2116,9 @@ body.mode-summer .terms-logout-btn:hover {
     authDomain: "escurbio" + ".firebaseapp.com",
     projectId: "escurbio"
   };
+  if (window.firebase && !firebase.apps.length) {
+    firebase.initializeApp(FB_CFG);
+  }
 
   let authUser = JSON.parse(localStorage.getItem('escur_auth_user') || 'null');
   const overlay = document.getElementById('escurAuthOverlay');
