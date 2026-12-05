@@ -1903,8 +1903,15 @@ body.mode-summer .terms-logout-btn:hover {
     backHomeBtn.addEventListener('click', showHubHome);
 
     closeCreatorBtn.addEventListener('click', closeCreatorModal);
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeCreatorModal(); });
-    overlay.addEventListener('pointerdown', (e) => e.stopPropagation());
+    let overlayMouseDownTarget = null;
+    overlay.addEventListener('pointerdown', (e) => {
+      overlayMouseDownTarget = e.target;
+      e.stopPropagation();
+    });
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay && overlayMouseDownTarget === overlay) closeCreatorModal();
+      overlayMouseDownTarget = null;
+    });
 
     saveProfileBtn.addEventListener('click', async () => {
       if (!editingProfileId && hasExistingCard()) {
