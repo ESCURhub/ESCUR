@@ -2196,15 +2196,15 @@ body.mode-summer .terms-logout-btn:hover {
       return list;
     };
   }
-  const footerLogoutWrap = document.getElementById('footer-logout-wrap');
-  const footerLogoutBtn = document.getElementById('footer-logout-btn');
-  if (authUser && footerLogoutWrap && footerLogoutBtn) {
-    footerLogoutWrap.style.display = 'flex';
-    footerLogoutBtn.addEventListener('click', () => {
-      localStorage.removeItem('escur_auth_user');
-      location.reload();
-    });
-  }
+   const footerLogoutWrap = document.getElementById('footer-logout-wrap');
+   const footerLogoutBtn = document.getElementById('footer-logout-btn');
+   if (authUser && footerLogoutWrap && footerLogoutBtn) {
+     footerLogoutWrap.style.display = 'flex';
+     footerLogoutBtn.addEventListener('click', () => {
+       localStorage.removeItem('escur_auth_user');
+       location.reload();
+     });
+   }
   let authMode = 'register'; // 'register' | 'login' | 'reset'
   let resetStep = 1; // 1 = отправка кода на почту, 2 = ввод кода и нового пароля
 
