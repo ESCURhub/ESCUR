@@ -1393,7 +1393,6 @@ body.mode-summer .terms-logout-btn:hover {
 
     guideToggleBtn.addEventListener('click', () => {
       guideBox.classList.toggle('open');
-      guideArrow.textContent = guideBox.classList.contains('open') ? '▲' : '▼';
     });
 
     const DB_URL = 'https://escurbio-default-rtdb.europe-west1.firebasedatabase.app';
@@ -1609,7 +1608,6 @@ body.mode-summer .terms-logout-btn:hover {
     if (socialGuideBtn && socialGuideBox) {
       socialGuideBtn.addEventListener('click', () => {
         socialGuideBox.classList.toggle('open');
-        if (socialGuideArrow) socialGuideArrow.textContent = socialGuideBox.classList.contains('open') ? '▲' : '▼';
       });
     }
 
