@@ -918,13 +918,16 @@ body.mode-summer .terms-logout-btn:hover {
           <input type="text" id="inp-bio" placeholder="Например: Играет в Dota 2" maxlength="45">
         </div>
 
-        <details class="guide-box" style="margin: 12px 0;">
-          <summary style="list-style: none; cursor: pointer;">📖 Гайд: где найти свой ник или ID для каждой соцсети</summary>
-          <div class="guide-content" style="font-size: 12px; line-height: 1.55; margin-top: 8px;">
-            <p><b>Важно:</b> начало ссылки уже зафиксировано (защита от фишинга) — вводите <b>только свой ник или ID</b> (либо вставьте полную ссылку на профиль, она обрежется сама):</p>
-            <ul style="padding-left: 18px; margin: 6px 0; display: grid; gap: 4px;">
+        <div class="guide-box" id="social-guide-box">
+          <button class="guide-toggle" id="social-guide-toggle-btn" type="button">
+            <span>📖 Гайд: где найти свой ник или ID для каждой соцсети</span>
+            <span id="social-guide-arrow">▼</span>
+          </button>
+          <div class="guide-content">
+            <p style="margin-bottom: 6px;"><b>Важно:</b> начало ссылки уже зафиксировано (защита от фишинга) — вводите <b>только свой ник или ID</b> (либо вставьте полную ссылку на профиль, она обрежется сама):</p>
+            <ul style="padding-left: 18px; display: grid; gap: 4px;">
               <li><b>YouTube:</b> открой канал → скопируй ник после <code>https://youtube.com@</code> (например, <code>ESCUR</code>).</li>
-              <li><b>Steam:</b> открой профиль → впиши свой ID после <code>https://steamcommunity.com</code> (например, <code>id/escur</code> или <code>profiles/7656119...</code>).</li>
+              <li><b>Steam:</b> открой профиль → впиши ID после <code>https://steamcommunity.com</code> (например, <code>id/escur</code> или <code>profiles/7656119...</code>).</li>
               <li><b>SoundCloud:</b> зайди в профиль → скопируй имя после <code>https://soundcloud.com</code>.</li>
               <li><b>Discord:</b> введи свой цифровой <b>User ID</b> или код приглашения сервера <code>invite/код</code>.</li>
               <li><b>Telegram:</b> Настройки → Имя пользователя (вводи без <code>@</code>).</li>
@@ -933,10 +936,12 @@ body.mode-summer .terms-logout-btn:hover {
               <li><b>Spotify:</b> профиль → «Поделиться» → «Копировать ссылку» → вставь код после <code>user/</code>.</li>
               <li><b>VK:</b> открой «Моя страница» → скопируй короткое имя или <code>id12345</code>.</li>
               <li><b>Instagram / X (Twitter):</b> открой профиль → скопируй имя пользователя без <code>@</code>.</li>
-              <li><b>Roblox:</b> открой профиль в браузере → скопируй только цифры из <code>https://roblox.com</code>.</li>
+              <li><b>Roblox:</b> открой профиль в браузере → скопируй только цифры из ссылки профиля.</li>
               <li><b>DonationAlerts:</b> Страница отправки сообщений → скопируй ник после <code>/r/</code>.</li>
             </ul>
           </div>
+        </div>
+        
         </details>
 
         <div class="socials-grid" id="socialsPrefixGrid">
@@ -1544,7 +1549,7 @@ body.mode-summer .terms-logout-btn:hover {
       if (!handle) return '';
       if (handle === '__PHISHING__') return '__PHISHING__';
       if (key === 'ds' && /^invite\//i.test(handle)) {
-        return 'https://discord.com' + handle;
+        return u(['discord', 'com']) + handle;
       }
       return rule.prefix + handle + (rule.suffix || '');
     }
@@ -1580,7 +1585,17 @@ body.mode-summer .terms-logout-btn:hover {
       });
     }
 
-        document.getElementById('avatar-file').addEventListener('change', (e) => {
+    const socialGuideBox = document.getElementById('social-guide-box');
+    const socialGuideBtn = document.getElementById('social-guide-toggle-btn');
+    const socialGuideArrow = document.getElementById('social-guide-arrow');
+    if (socialGuideBtn && socialGuideBox) {
+      socialGuideBtn.addEventListener('click', () => {
+        socialGuideBox.classList.toggle('open');
+        if (socialGuideArrow) socialGuideArrow.textContent = socialGuideBox.classList.contains('open') ? '▲' : '▼';
+      });
+    }
+
+    document.getElementById('inp-avatar-file').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
