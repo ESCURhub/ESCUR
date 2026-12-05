@@ -482,6 +482,16 @@ body.mode-summer .terms-logout-btn:hover {
       border: 1px solid var(--card-border); border-radius: 22px;
       padding: 24px; color: var(--text-main); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); user-select: text;
     }
+    .creator-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .creator-header h3 { font-size: 18px; font-weight: 700; margin: 0; }
+    .creator-close {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--btn-border);
+      background: var(--btn-bg); color: var(--text-main); cursor: pointer; font-size: 15px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .creator-close:hover { background: var(--btn-hover); transform: scale(1.06); }
+    body:has(.creator-overlay.open) .hub-wrapper { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
 
     .guide-box { margin-bottom: 14px; border-radius: 14px; border: 1px solid var(--btn-border); background: rgba(255, 255, 255, 0.03); text-align: left; }
     .guide-toggle {
