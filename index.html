@@ -469,14 +469,14 @@ body.mode-summer .terms-logout-btn:hover {
     }
 
     .creator-overlay {
-      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.75);
+      position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.75);
       backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center;
-      padding: 16px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease;
+      padding: 68px 16px 125px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease;
     }
     .creator-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
     .creator-modal {
-      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; overflow-x: hidden;
+      width: 100%; max-width: 640px; max-height: calc(100vh - 195px); overflow-y: auto; overflow-x: hidden;
       scrollbar-width: thin; scrollbar-color: rgba(var(--shot-rgb), 0.55) transparent;
       background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px;
       padding: 24px; color: var(--text-main); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); user-select: text;
@@ -486,6 +486,15 @@ body.mode-summer .terms-logout-btn:hover {
     .creator-close {
       width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--btn-border);
       background: var(--btn-bg); color: var(--text-main); cursor: pointer; font-size: 15px; flex-shrink: 0;
+    }
+    .default-waves, .snow-drifts, .ocean-waves {
+      position: fixed !important;
+      bottom: -2px !important;
+      left: 0 !important;
+      width: 100% !important;
+      height: 120px !important;
+      z-index: 210 !important;
+      pointer-events: none !important;
     }
 
     .guide-box { margin-bottom: 14px; border-radius: 14px; border: 1px solid var(--btn-border); background: rgba(255, 255, 255, 0.03); text-align: left; }
@@ -1829,6 +1838,41 @@ body.mode-summer .terms-logout-btn:hover {
 
         actions.appendChild(viewBtn);
         actions.appendChild(copyBtn);
+
+        if (!isOfficial && window.isEscurAdmin && window.isEscurAdmin()) {
+          const adminEditBtn = document.createElement('button');
+          adminEditBtn.className = 'p-mini-btn';
+          adminEditBtn.type = 'button';
+          adminEditBtn.textContent = '✎';
+          adminEditBtn.title = 'Админ: редактировать';
+          adminEditBtn.onclick = () => openFormModal(`[АДМИН] Правка: ${p.name}`, 'Сохранить (Админ)', p, false);
+
+          const adminDelBtn = document.createElement('button');
+          adminDelBtn.className = 'p-mini-btn del';
+          adminDelBtn.type = 'button';
+          adminDelBtn.textContent = '✕';
+          adminDelBtn.title = 'Админ: удалить визитку';
+          adminDelBtn.onclick = async () => {
+            if (!confirm(`Удалить визитку «${p.name}» навсегда?`)) return;
+            adminDelBtn.disabled = true;
+            const ok = await deleteCardFromCloud(p.id);
+            if (ok) {
+              cloudCardsCache = cloudCardsCache.filter(item => item.id !== p.id);
+              savedProfiles = savedProfiles.filter(item => item.id !== p.id);
+              persistLocalState();
+              openAvailableModal();
+              listHint.textContent = `Визитка «${p.name}» удалена администратором`;
+            } else {
+              adminDelBtn.disabled = false;
+              listHint.style.color = '#f87171';
+              listHint.textContent = 'Ошибка удаления: проверь права в Cloudflare Worker';
+            }
+          };
+
+          actions.appendChild(adminEditBtn);
+          actions.appendChild(adminDelBtn);
+        }
+
         modalListContainer.appendChild(row);
       });
     }
@@ -2121,6 +2165,10 @@ body.mode-summer .terms-logout-btn:hover {
   }
 
   let authUser = JSON.parse(localStorage.getItem('escur_auth_user') || 'null');
+  window.isEscurAdmin = () => {
+    const email = (authUser?.email || authUser?.username || '').toLowerCase().trim();
+    return email === 'platonpororo196@gmail.com';
+  };
   const overlay = document.getElementById('escurAuthOverlay');
   const titleEl = document.getElementById('eaTitle');
   const subEl = document.getElementById('eaSub');
