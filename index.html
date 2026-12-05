@@ -2513,8 +2513,38 @@ body.mode-summer .terms-logout-btn:hover {
         googleBtn.disabled = false;
         errEl.style.color = '#f87171';
         errEl.textContent = 'Ошибка Google: ' + (e.message || e);
+      }
+    });
+  }
+
+  (function initOnlineCounter() {
+    const countEl = document.getElementById('onlineCountText');
+    if (!countEl) return;
+
+    let sid = sessionStorage.getItem('escur_online_sid');
+    if (!sid) {
+      sid = 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      sessionStorage.setItem('escur_online_sid', sid);
     }
-  });
+
+    async function syncOnline() {
+      try {
+        const res = await fetch(W_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'ping', sid })
+        });
+        const data = await res.json();
+        if (data && typeof data.count === 'number') {
+          countEl.textContent = Math.max(1, data.count);
+        }
+      } catch (e) {}
+    }
+
+    syncOnline();
+    setInterval(syncOnline, 10000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncOnline(); });
+  })();
 })();
 </script>
 </body>
