@@ -919,43 +919,43 @@ body.mode-summer .terms-logout-btn:hover {
         </div>
 
         <details class="guide-box" style="margin: 12px 0;">
-          <summary>📖 Гайд: где найти свой ник или ID для каждой соцсети</summary>
-          <div class="guide-content" style="font-size: 12px; line-height: 1.55;">
-            <p><b>Важно:</b> начало ссылки уже зафиксировано (защита от фишинга) — вводите <b>только свой ник или ID</b> (либо вставьте полную ссылку на свой профиль, и она обрежется автоматически):</p>
+          <summary style="list-style: none; cursor: pointer;">📖 Гайд: где найти свой ник или ID для каждой соцсети</summary>
+          <div class="guide-content" style="font-size: 12px; line-height: 1.55; margin-top: 8px;">
+            <p><b>Важно:</b> начало ссылки уже зафиксировано (защита от фишинга) — вводите <b>только свой ник или ID</b> (либо вставьте полную ссылку на профиль, она обрежется сама):</p>
             <ul style="padding-left: 18px; margin: 6px 0; display: grid; gap: 4px;">
-              <li><b>YouTube:</b> открой свой канал → скопируй ник после <code>https://youtube.com@</code> (например, <code>ESCUR</code>).</li>
-              <li><b>Steam:</b> открой профиль в браузере → впиши свой кастомный ID после <code>/id/</code> или цифры после <code>/profiles/</code> (например, <code>id/escur</code> или <code>profiles/7656119...</code>).</li>
+              <li><b>YouTube:</b> открой канал → скопируй ник после <code>https://youtube.com@</code> (например, <code>ESCUR</code>).</li>
+              <li><b>Steam:</b> открой профиль → впиши свой ID после <code>https://steamcommunity.com</code> (например, <code>id/escur</code> или <code>profiles/7656119...</code>).</li>
               <li><b>SoundCloud:</b> зайди в профиль → скопируй имя после <code>https://soundcloud.com</code>.</li>
-              <li><b>Discord:</b> введи свой цифровой <b>User ID</b> (как в гайде выше, ссылка откроет профиль в Discord) или код приглашения сервера <code>invite/код</code>.</li>
-              <li><b>Telegram:</b> Настройки → Имя пользователя (вводи без <code>@</code>, после <code>t.me/</code>).</li>
-              <li><b>Twitch / Kick / GitHub / Reddit:</b> открой свой профиль → скопируй логин из адресной строки после <code>/</code>.</li>
+              <li><b>Discord:</b> введи свой цифровой <b>User ID</b> или код приглашения сервера <code>invite/код</code>.</li>
+              <li><b>Telegram:</b> Настройки → Имя пользователя (вводи без <code>@</code>).</li>
+              <li><b>Twitch / Kick / GitHub / Reddit:</b> открой профиль → скопируй логин после <code>/</code>.</li>
               <li><b>TikTok:</b> открой профиль → скопируй ник после <code>https://tiktok.com@</code> (без <code>@</code>).</li>
-              <li><b>Spotify:</b> профиль → «Поделиться» → «Копировать ссылку» → вставь код после <code>https://spotify.com</code>.</li>
-              <li><b>VK:</b> открой «Моя страница» → скопируй короткое имя или <code>id12345</code> после <code>https://vk.com</code>.</li>
+              <li><b>Spotify:</b> профиль → «Поделиться» → «Копировать ссылку» → вставь код после <code>user/</code>.</li>
+              <li><b>VK:</b> открой «Моя страница» → скопируй короткое имя или <code>id12345</code>.</li>
               <li><b>Instagram / X (Twitter):</b> открой профиль → скопируй имя пользователя без <code>@</code>.</li>
-              <li><b>Roblox:</b> открой профиль в браузере → скопируй цифры из ссылки <code>https://roblox.com<b>ЦИФРЫ</b>/profile</code>.</li>
-              <li><b>DonationAlerts:</b> Панель управления → Страница отправки сообщений → скопируй ник после <code>dalink.to/</code> или <code>https://donationalerts.com</code>.</li>
+              <li><b>Roblox:</b> открой профиль в браузере → скопируй только цифры из <code>https://roblox.com</code>.</li>
+              <li><b>DonationAlerts:</b> Страница отправки сообщений → скопируй ник после <code>/r/</code>.</li>
             </ul>
           </div>
         </details>
 
         <div class="socials-grid" id="socialsPrefixGrid">
-          <div class="creator-field"><label>YouTube</label><div class="social-prefix-box"><span class="social-prefix">https://youtube.com@</span><input type="text" id="inp-yt" data-prefix="https://youtube.com@" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>Steam (id/... или profiles/...)</label><div class="social-prefix-box"><span class="social-prefix">https://steamcommunity.com</span><input type="text" id="inp-steam" data-prefix="https://steamcommunity.com" placeholder="id/твой_ник"></div></div>
-          <div class="creator-field"><label>SoundCloud</label><div class="social-prefix-box"><span class="social-prefix">https://soundcloud.com</span><input type="text" id="inp-sc" data-prefix="https://soundcloud.com" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>Discord (User ID или invite/код)</label><div class="social-prefix-box"><span class="social-prefix">https://discord.com</span><input type="text" id="inp-ds" data-prefix="https://discord.com" placeholder="988740247158390864"></div></div>
-          <div class="creator-field"><label>Telegram</label><div class="social-prefix-box"><span class="social-prefix">t.me/</span><input type="text" id="inp-tg" data-prefix="https://t.me" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>Twitch</label><div class="social-prefix-box"><span class="social-prefix">twitch.tv/</span><input type="text" id="inp-twitch" data-prefix="https://twitch.tv" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>TikTok</label><div class="social-prefix-box"><span class="social-prefix">https://tiktok.com@</span><input type="text" id="inp-tiktok" data-prefix="https://tiktok.com@" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>Spotify</label><div class="social-prefix-box"><span class="social-prefix">https://spotify.com</span><input type="text" id="inp-spotify" data-prefix="https://spotify.com" placeholder="id_профиля"></div></div>
-          <div class="creator-field"><label>VK</label><div class="social-prefix-box"><span class="social-prefix">https://vk.com</span><input type="text" id="inp-vk" data-prefix="https://vk.com" placeholder="твой_ник_или_id"></div></div>
-          <div class="creator-field"><label>GitHub</label><div class="social-prefix-box"><span class="social-prefix">https://github.com</span><input type="text" id="inp-github" data-prefix="https://github.com" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>Kick</label><div class="social-prefix-box"><span class="social-prefix">https://kick.com</span><input type="text" id="inp-kick" data-prefix="https://kick.com" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>Instagram</label><div class="social-prefix-box"><span class="social-prefix">https://instagram.com</span><input type="text" id="inp-instagram" data-prefix="https://instagram.com" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>X (Twitter)</label><div class="social-prefix-box"><span class="social-prefix">https://x.com</span><input type="text" id="inp-twitter" data-prefix="https://x.com" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>Reddit</label><div class="social-prefix-box"><span class="social-prefix">https://reddit.com</span><input type="text" id="inp-reddit" data-prefix="https://reddit.com" placeholder="твой_ник"></div></div>
-          <div class="creator-field"><label>Roblox (только цифры ID)</label><div class="social-prefix-box"><span class="social-prefix">https://roblox.com</span><input type="text" id="inp-roblox" data-prefix="https://roblox.com" placeholder="123456789"></div></div>
-          <div class="creator-field"><label>DonationAlerts</label><div class="social-prefix-box"><span class="social-prefix">https://donationalerts.com</span><input type="text" id="inp-da" data-prefix="https://donationalerts.com" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>YouTube</label><div class="social-prefix-box"><span class="social-prefix">youtube.com&#47;@</span><input type="text" id="inp-yt" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>Steam (id/... или profiles/...)</label><div class="social-prefix-box"><span class="social-prefix">steamcommunity.com&#47;</span><input type="text" id="inp-steam" placeholder="id/твой_ник"></div></div>
+          <div class="creator-field"><label>SoundCloud</label><div class="social-prefix-box"><span class="social-prefix">soundcloud.com&#47;</span><input type="text" id="inp-sc" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>Discord (User ID или invite/код)</label><div class="social-prefix-box"><span class="social-prefix">discord.com&#47;users&#47;</span><input type="text" id="inp-ds" placeholder="988740247158390864"></div></div>
+          <div class="creator-field"><label>Telegram</label><div class="social-prefix-box"><span class="social-prefix">t.me&#47;</span><input type="text" id="inp-tg" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>Twitch</label><div class="social-prefix-box"><span class="social-prefix">twitch.tv&#47;</span><input type="text" id="inp-twitch" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>TikTok</label><div class="social-prefix-box"><span class="social-prefix">tiktok.com&#47;@</span><input type="text" id="inp-tiktok" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>Spotify</label><div class="social-prefix-box"><span class="social-prefix">https://spotify.com&#47;user&#47;</span><input type="text" id="inp-spotify" placeholder="id_профиля"></div></div>
+          <div class="creator-field"><label>VK</label><div class="social-prefix-box"><span class="social-prefix">vk.com&#47;</span><input type="text" id="inp-vk" placeholder="твой_ник_или_id"></div></div>
+          <div class="creator-field"><label>GitHub</label><div class="social-prefix-box"><span class="social-prefix">github.com&#47;</span><input type="text" id="inp-github" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>Kick</label><div class="social-prefix-box"><span class="social-prefix">kick.com&#47;</span><input type="text" id="inp-kick" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>Instagram</label><div class="social-prefix-box"><span class="social-prefix">instagram.com&#47;</span><input type="text" id="inp-instagram" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>X (Twitter)</label><div class="social-prefix-box"><span class="social-prefix">x.com&#47;</span><input type="text" id="inp-twitter" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>Reddit</label><div class="social-prefix-box"><span class="social-prefix">reddit.com&#47;user&#47;</span><input type="text" id="inp-reddit" placeholder="твой_ник"></div></div>
+          <div class="creator-field"><label>Roblox (только цифры ID)</label><div class="social-prefix-box"><span class="social-prefix">roblox.com&#47;users&#47;</span><input type="text" id="inp-roblox" placeholder="123456789"></div></div>
+          <div class="creator-field"><label>DonationAlerts</label><div class="social-prefix-box"><span class="social-prefix">donationalerts.com&#47;r&#47;</span><input type="text" id="inp-da" placeholder="твой_ник"></div></div>
         </div>
 
         <div class="creator-actions">
