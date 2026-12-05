@@ -2513,49 +2513,8 @@ body.mode-summer .terms-logout-btn:hover {
         googleBtn.disabled = false;
         errEl.style.color = '#f87171';
         errEl.textContent = 'Ошибка Google: ' + (e.message || e);
-      }
-    });
-  }
-
-  (function initOnlineCounter() {
-    const countEl = document.getElementById('onlineCountText');
-    if (!countEl) return;
-    const ONLINE_DB = 'https://firebasedatabase.app';
-
-    let sid = sessionStorage.getItem('escur_online_sid');
-    if (!sid) {
-      sid = 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
-      sessionStorage.setItem('escur_online_sid', sid);
     }
-
-    async function syncOnline() {
-      const now = Date.now();
-      try {
-        await fetch(`${ONLINE_DB}/online/${sid}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(now)
-        });
-        const res = await fetch(`${ONLINE_DB}/online.json`);
-        const data = (await res.json()) || {};
-        let active = 0;
-        for (const [k, ts] of Object.entries(data)) {
-          if (typeof ts === 'number' && now - ts < 35000) {
-            active++;
-          } else {
-            fetch(`${ONLINE_DB}/online/${k}.json`, { method: 'DELETE' }).catch(() => {});
-          }
-        }
-        countEl.textContent = Math.max(1, active);
-      } catch (e) {}
-    }
-
-    syncOnline();
-    setInterval(syncOnline, 15000);
-    window.addEventListener('beforeunload', () => {
-      navigator.sendBeacon?.(`${ONLINE_DB}/online/${sid}.json?x-http-method-override=DELETE`);
-    });
-  })();
+  });
 })();
 </script>
 </body>
