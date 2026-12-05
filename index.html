@@ -2202,9 +2202,10 @@ body.mode-summer .terms-logout-btn:hover {
   const passInp = document.getElementById('eaPassInp');
   const resetCodeInp = document.getElementById('eaResetCodeInp');
   const newPassInp = document.getElementById('eaNewPassInp');
+  const newPassConfirmInp = document.getElementById('eaNewPassConfirmInp');
   const forgotWrap = document.getElementById('eaForgotWrap');
   const forgotBtn = document.getElementById('eaForgotBtn');
-    [passInp, passConfirmInp, newPassInp].forEach(inp => {
+  [passInp, passConfirmInp, newPassInp, newPassConfirmInp].forEach(inp => {
     if (!inp) return;
     inp.addEventListener('input', () => {
       if (/[а-яА-ЯёЁ]/.test(inp.value)) {
@@ -2223,6 +2224,9 @@ body.mode-summer .terms-logout-btn:hover {
     passConfirmInp.value = '';
     resetCodeInp.value = '';
     newPassInp.value = '';
+    newPassConfirmInp.value = '';
+    newPassConfirmInp.style.display = 'none';
+
 
     passInp.style.display = (mode === 'register' || mode === 'login') ? 'block' : 'none';
     passConfirmInp.style.display = (mode === 'register') ? 'block' : 'none';
@@ -2286,16 +2290,24 @@ body.mode-summer .terms-logout-btn:hover {
           resetStep = 2;
           resetCodeInp.style.display = 'block';
           newPassInp.style.display = 'block';
+          newPassConfirmInp.style.display = 'block';
           submitBtn.textContent = 'Сохранить новый пароль';
           errEl.style.color = '#4ade80';
           errEl.textContent = 'Код отправлен на почту! Проверь папку «Спам».';
         } else {
           const code = resetCodeInp.value.trim();
           const newPassword = newPassInp.value;
-          if (!code || !newPassword) {
+          const newPasswordConfirm = newPassConfirmInp.value;
+          if (!code || !newPassword || !newPasswordConfirm) {
             submitBtn.disabled = false;
             errEl.style.color = '#f87171';
-            errEl.textContent = 'Введи код из письма и новый пароль!';
+            errEl.textContent = 'Заполни код и оба поля нового пароля!';
+            return;
+          }
+          if (newPassword !== newPasswordConfirm) {
+            submitBtn.disabled = false;
+            errEl.style.color = '#f87171';
+            errEl.textContent = 'Новые пароли не совпадают!';
             return;
           }
           if (/[а-яА-ЯёЁ]/.test(newPassword)) {
@@ -2373,6 +2385,25 @@ body.mode-summer .terms-logout-btn:hover {
       errEl.style.color = '#f87171';
       errEl.textContent = 'Ошибка соединения с сервером';
     }
+      const urlParams = new URLSearchParams(window.location.search);
+  const resetEmailParam = urlParams.get('reset_email');
+  const resetCodeParam = urlParams.get('reset_code');
+  if (resetEmailParam && resetCodeParam) {
+    localStorage.removeItem('escur_auth_user');
+    document.body.classList.add('auth-locked');
+    overlay.style.display = 'flex';
+    setAuthMode('reset');
+    resetStep = 2;
+    document.getElementById('eaEmailInp').value = resetEmailParam;
+    resetCodeInp.value = resetCodeParam;
+    resetCodeInp.style.display = 'block';
+    newPassInp.style.display = 'block';
+    newPassConfirmInp.style.display = 'block';
+    submitBtn.textContent = 'Сохранить новый пароль';
+    errEl.style.color = '#4ade80';
+    errEl.textContent = 'Код из письма подставлен! Придумай новый пароль.';
+    window.history.replaceState({}, document.title, window.location.pathname);
+  }
   });
 })();
 </script>
