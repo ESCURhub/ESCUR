@@ -2083,7 +2083,15 @@ body.mode-summer .terms-logout-btn:hover {
     <input type="email" id="eaEmailInp" class="escur-auth-inp" placeholder="Твоя почта (например, name@yandex.ru)">
     <input type="password" id="eaPassInp" class="escur-auth-inp" placeholder="Пароль">
     <input type="password" id="eaPassConfirmInp" class="escur-auth-inp" placeholder="Повторите пароль">
+    <input type="text" id="eaResetCodeInp" class="escur-auth-inp" placeholder="Код из письма (6 цифр)" style="display: none;">
+    <input type="password" id="eaNewPassInp" class="escur-auth-inp" placeholder="Новый пароль" style="display: none;">
 
+    <div id="eaForgotWrap" style="display: none; text-align: right; margin: -4px 0 10px;">
+      <button type="button" id="eaForgotBtn" style="background: none; border: none; color: var(--text-sub, rgba(255,255,255,0.65)); font-size: 12px; cursor: pointer; text-decoration: underline;">
+        Забыли пароль?
+      </button>
+    </div>
+    
     <div id="eaErr" style="font-size:12px;color:#f87171;min-height:16px;margin-bottom:10px;text-align:center;"></div>
 
     <button type="button" id="eaSubmitBtn" class="escur-auth-submit">Зарегистрироваться</button>
