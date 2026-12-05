@@ -34,21 +34,26 @@
       border-radius: 5px; font-size: 11px; color: var(--text-main);
     }
 
-    .social-prefix-box {
-      display: flex; align-items: center;
-      background: rgba(255, 255, 255, 0.04); border: 1px solid var(--btn-border);
-      border-radius: 10px; overflow: hidden; transition: border-color 0.2s ease;
-    }
-    .social-prefix-box:focus-within { border-color: rgba(var(--shot-rgb), 0.75); }
-    .social-prefix {
-      padding: 9px 0 9px 11px; font-size: 12px; color: var(--text-muted);
-      white-space: nowrap; user-select: none; flex-shrink: 0;
-    }
-    .social-prefix-box input {
-      border: none !important; background: transparent !important;
-      padding: 9px 11px 9px 1px !important; width: 100%; min-width: 0;
-      outline: none !important; box-shadow: none !important;
-    }
+ .social-prefix-box {
+   display: flex; align-items: stretch;
+   background: rgba(0, 0, 0, 0.32); border: 1px solid var(--btn-border);
+   border-radius: 10px; overflow: hidden; transition: border-color 0.2s ease;
+ }
+ .social-prefix-box:focus-within { border-color: rgba(var(--shot-rgb), 0.75); }
+ .social-prefix {
+   display: inline-flex; align-items: center;
+   padding: 0 8px 0 10px; font-size: 11.5px; font-weight: 500;
+   color: var(--text-sub); background: rgba(255, 255, 255, 0.04);
+   border-right: 1px solid var(--btn-border);
+   white-space: nowrap; user-select: none; flex-shrink: 0;
+ }
+ .social-prefix-box input {
+   border: none !important; background: transparent !important;
+   padding: 9px 10px !important; width: 100%; min-width: 0;
+   color: var(--text-main); font-size: 13px;
+   outline: none !important; box-shadow: none !important;
+ }
+ .social-prefix-box input::placeholder { opacity: 0.45; }
     :root {
       --bg-grad: linear-gradient(135deg, #070709 0%, #111115 100%);
       --card-bg: rgba(16, 16, 20, 0.82);
