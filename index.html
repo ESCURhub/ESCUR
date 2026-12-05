@@ -469,7 +469,8 @@ body.mode-summer .terms-logout-btn:hover {
     }
 
     .creator-overlay {
-      position: fixed; inset: 0; z-index: 200; background: transparent;
+      position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
       padding: 68px 16px 125px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease;
     }
