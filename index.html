@@ -2189,32 +2189,136 @@ body.mode-summer .terms-logout-btn:hover {
     };
   }
 
-  switchBtn.addEventListener('click', () => {
-    isReg = !isReg;
+  let authMode = 'register'; // 'register' | 'login' | 'reset'
+  let resetStep = 1; // 1 = отправка кода на почту, 2 = ввод кода и нового пароля
+
+  const passInp = document.getElementById('eaPassInp');
+  const resetCodeInp = document.getElementById('eaResetCodeInp');
+  const newPassInp = document.getElementById('eaNewPassInp');
+  const forgotWrap = document.getElementById('eaForgotWrap');
+  const forgotBtn = document.getElementById('eaForgotBtn');
+
+  function setAuthMode(mode) {
+    authMode = mode;
+    resetStep = 1;
     errEl.textContent = '';
+    passInp.value = '';
     passConfirmInp.value = '';
-    passConfirmInp.style.display = isReg ? 'block' : 'none';
-    titleEl.textContent = isReg ? 'Регистрация' : 'Вход в аккаунт';
-    subEl.textContent = isReg ? 'Войди, чтобы создать и настроить свою визитку' : 'С возвращением! Войди в свой аккаунт';
-    submitBtn.textContent = isReg ? 'Зарегистрироваться' : 'Войти';
-    switchBtn.textContent = isReg ? 'У вас уже есть аккаунт? Войти' : 'Нет аккаунта? Зарегистрироваться';
+    resetCodeInp.value = '';
+    newPassInp.value = '';
+
+    passInp.style.display = (mode === 'register' || mode === 'login') ? 'block' : 'none';
+    passConfirmInp.style.display = (mode === 'register') ? 'block' : 'none';
+    forgotWrap.style.display = (mode === 'login') ? 'block' : 'none';
+    resetCodeInp.style.display = 'none';
+    newPassInp.style.display = 'none';
+
+    if (mode === 'register') {
+      titleEl.textContent = 'Регистрация';
+      subEl.textContent = 'Войди, чтобы создать и настроить свою визитку';
+      submitBtn.textContent = 'Зарегистрироваться';
+      switchBtn.textContent = 'У вас уже есть аккаунт? Войти';
+    } else if (mode === 'login') {
+      titleEl.textContent = 'Вход в аккаунт';
+      subEl.textContent = 'С возвращением! Войди в свой аккаунт';
+      submitBtn.textContent = 'Войти';
+      switchBtn.textContent = 'Нет аккаунта? Зарегистрироваться';
+    } else if (mode === 'reset') {
+      titleEl.textContent = 'Сброс пароля';
+      subEl.textContent = 'Введи почту, на которую зарегистрирован аккаунт';
+      submitBtn.textContent = 'Отправить код на почту';
+      switchBtn.textContent = '← Вернуться ко входу';
+    }
+  }
+
+  switchBtn.addEventListener('click', () => {
+    if (authMode === 'register') setAuthMode('login');
+    else setAuthMode('register');
   });
+
+  if (forgotBtn) {
+    forgotBtn.addEventListener('click', () => setAuthMode('reset'));
+  }
 
   submitBtn.addEventListener('click', async () => {
     const username = document.getElementById('eaEmailInp').value.trim();
-    const password = document.getElementById('eaPassInp').value;
+
+    if (authMode === 'reset') {
+      if (!username) {
+        errEl.style.color = '#f87171';
+        errEl.textContent = 'Введи свою почту!';
+        return;
+      }
+      submitBtn.disabled = true;
+      errEl.textContent = '';
+
+      try {
+        if (resetStep === 1) {
+          const res = await fetch(W_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'forgot_password', username })
+          });
+          const data = await res.json();
+          submitBtn.disabled = false;
+          if (!data.success) {
+            errEl.style.color = '#f87171';
+            errEl.textContent = data.error || 'Ошибка отправки кода';
+            return;
+          }
+          resetStep = 2;
+          resetCodeInp.style.display = 'block';
+          newPassInp.style.display = 'block';
+          submitBtn.textContent = 'Сохранить новый пароль';
+          errEl.style.color = '#4ade80';
+          errEl.textContent = 'Код отправлен на почту! Проверь папку «Спам».';
+        } else {
+          const code = resetCodeInp.value.trim();
+          const newPassword = newPassInp.value;
+          if (!code || !newPassword) {
+            submitBtn.disabled = false;
+            errEl.style.color = '#f87171';
+            errEl.textContent = 'Введи код из письма и новый пароль!';
+            return;
+          }
+          const res = await fetch(W_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'reset_password', username, code, newPassword })
+          });
+          const data = await res.json();
+          submitBtn.disabled = false;
+          if (!data.success) {
+            errEl.style.color = '#f87171';
+            errEl.textContent = data.error || 'Ошибка сброса пароля';
+            return;
+          }
+          finishLogin(data.user);
+        }
+      } catch (e) {
+        submitBtn.disabled = false;
+        errEl.style.color = '#f87171';
+        errEl.textContent = 'Ошибка соединения с сервером';
+      }
+      return;
+    }
+
+    const password = passInp.value;
     const passwordConfirm = passConfirmInp.value;
 
     if (!username || !password) {
+      errEl.style.color = '#f87171';
       errEl.textContent = 'Заполни почту и пароль!';
       return;
     }
-    if (isReg) {
+    if (authMode === 'register') {
       if (!passwordConfirm) {
+        errEl.style.color = '#f87171';
         errEl.textContent = 'Повтори пароль во втором поле!';
         return;
       }
       if (password !== passwordConfirm) {
+        errEl.style.color = '#f87171';
         errEl.textContent = 'Пароли не совпадают!';
         return;
       }
@@ -2226,60 +2330,22 @@ body.mode-summer .terms-logout-btn:hover {
       const res = await fetch(W_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: isReg ? 'register' : 'login', username, password })
+        body: JSON.stringify({ action: authMode, username, password })
       });
       const data = await res.json();
       submitBtn.disabled = false;
-      if (!data.success) { errEl.textContent = data.error || 'Ошибка входа'; return; }
-      finishLogin(data.user);
-    } catch (e) {
-      submitBtn.disabled = false;
-      errEl.textContent = 'Ошибка соединения с сервером';
-    }
-  });
-
-  document.getElementById('eaGoogleBtn').addEventListener('click', async () => {
-    errEl.textContent = 'Подключение к Google...';
-    try {
-      if (!window.firebase) {
-        const gBase = 'https://www.gstatic' + '.com/firebasejs/10.12.2/';
-        await new Promise((res, rej) => {
-          const s = document.createElement('script');
-          s.src = gBase + 'firebase-app-compat.js';
-          s.onload = res;
-          s.onerror = () => rej(new Error('Не загрузился скрипт Google'));
-          document.head.appendChild(s);
-        });
-        await new Promise((res, rej) => {
-          const s = document.createElement('script');
-          s.src = gBase + 'firebase-auth-compat.js';
-          s.onload = res;
-          s.onerror = () => rej(new Error('Не загрузился модуль входа'));
-          document.head.appendChild(s);
-        });
-      }
-      if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
-
-      const provider = new firebase.auth.GoogleAuthProvider();
-      const resAuth = await firebase.auth().signInWithPopup(provider);
-      const idToken = await resAuth.user.getIdToken();
-
-      const res = await fetch(W_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'google_auth', idToken, apiKey: FB_CFG.apiKey })
-      });
-      const data = await res.json();
       if (!data.success) {
-        errEl.textContent = data.error || 'Ошибка сервера';
+        errEl.style.color = '#f87171';
+        errEl.textContent = data.error || 'Ошибка входа';
         return;
       }
       finishLogin(data.user);
     } catch (e) {
-      errEl.textContent = (e && e.code ? e.code + ': ' : '') + (e && e.message ? e.message : 'Ошибка входа');
+      submitBtn.disabled = false;
+      errEl.style.color = '#f87171';
+      errEl.textContent = 'Ошибка соединения с сервером';
     }
   });
-})();
 </script>
 </body>
 </html>
