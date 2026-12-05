@@ -1563,8 +1563,8 @@ body.mode-summer .terms-logout-btn:hover {
         }
       });
     });
-
-    function fillFormFields(p, isTemplate = false) {
+   
+      function fillFormFields(p, isTemplate = false) {
       editingProfileId = isTemplate ? null : p.id;
       uploadedAvatarData = p.avatar && p.avatar.startsWith('data:') ? p.avatar : '';
       document.getElementById('inp-name').value = isTemplate ? `${p.name} (копия)` : (p.name || '');
@@ -1580,24 +1580,8 @@ body.mode-summer .terms-logout-btn:hover {
       });
     }
 
-    function fillFormFields(p, isTemplate = false) {
-      editingProfileId = isTemplate ? null : p.id;
-      uploadedAvatarData = p.avatar && p.avatar.startsWith('data:') ? p.avatar : '';
-      document.getElementById('inp-name').value = isTemplate ? `${p.name} (копия)` : (p.name || '');
-      document.getElementById('inp-avatar').value = uploadedAvatarData ? 'Загружено с ПК ✓' : (p.avatar || '');
-      document.getElementById('inp-discord-id').value = p.discordId || '';
-      document.getElementById('inp-bio').value = p.bio || '';
-      Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
-        const inp = document.getElementById('inp-' + key);
-        if (inp) {
-          const clean = extractSocialHandle(key, p[key] || '');
-          inp.value = clean === '__PHISHING__' ? '' : clean;
-        }
-      });
-    }
-
-    avatarFileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
+        document.getElementById('avatar-file').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
