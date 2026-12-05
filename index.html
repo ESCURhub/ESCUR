@@ -328,10 +328,10 @@ body.mode-summer .terms-logout-btn:hover {
       scrollbar-color: rgba(var(--shot-rgb), 0.55) transparent;
       background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px;
       padding: 6px; backdrop-filter: blur(16px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-      opacity: 0; visibility: hidden; transform: translateY(-6px); pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+      opacity: 0; visibility: hidden; transform: translateY(-10px) scale(0.96); transform-origin: top left; pointer-events: none;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
     }
-    .tz-menu.open { opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto; }
+    .tz-menu.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; }
     .tz-menu::-webkit-scrollbar { width: 4px; }
     .tz-menu::-webkit-scrollbar-track { background: transparent; }
     .tz-menu::-webkit-scrollbar-thumb { background: rgba(var(--shot-rgb), 0.55); border-radius: 10px; }
@@ -340,9 +340,9 @@ body.mode-summer .terms-logout-btn:hover {
       width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 8px 10px; border: none; border-radius: 10px; background: transparent;
       font-family: inherit; color: var(--text-main); font-size: 12.5px; text-align: left;
-      cursor: pointer; transition: background 0.18s ease;
+      cursor: pointer; transition: background 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .tz-item:hover { background: var(--btn-hover); }
+    .tz-item:hover { background: var(--btn-hover); transform: translateX(3px); }
     .tz-item.active { background: var(--btn-hover); color: rgb(var(--shot-rgb)); font-weight: 700; }
     .tz-offset { font-size: 11px; color: var(--text-sub); flex-shrink: 0; }
     @keyframes pulseTime { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
@@ -354,29 +354,30 @@ body.mode-summer .terms-logout-btn:hover {
       display: flex; align-items: center; height: 40px; padding: 7px 10px; background: var(--card-bg);
       border: 1px solid var(--card-border); border-radius: 99px; backdrop-filter: blur(12px);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); cursor: pointer;
-      transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.3s ease;
+      transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .mode-switcher:hover, .theme-switcher:hover { transform: translateY(-1px); }
     .mode-switcher.open, .theme-switcher.open { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35); }
 
     .mode-option {
-      width: 0; height: 24px; margin-right: 0; opacity: 0; border: none; border-radius: 99px;
+      width: 0; height: 24px; margin-right: 0; opacity: 0; transform: scale(0.65); border: none; border-radius: 99px;
       background: transparent; color: var(--text-main); font-size: 14px; display: flex; align-items: center; justify-content: center;
       cursor: pointer; overflow: hidden; pointer-events: none;
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, background 0.2s ease, transform 0.2s ease;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), margin 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.3s ease;
     }
-    .mode-option.active { width: 26px; opacity: 1; pointer-events: auto; background: var(--btn-hover); box-shadow: 0 0 0 1.5px var(--text-main); }
-    .mode-switcher.open .mode-option { width: 26px; margin-right: 6px; opacity: 1; pointer-events: auto; }
+    .mode-option.active { width: 26px; opacity: 1; transform: scale(1); pointer-events: auto; background: var(--btn-hover); box-shadow: 0 0 0 1.5px var(--text-main); }
+    .mode-switcher.open .mode-option { width: 26px; margin-right: 6px; opacity: 1; transform: scale(1); pointer-events: auto; }
     .mode-switcher.open .mode-option:last-child { margin-right: 0; }
-    .mode-switcher.open .mode-option:hover { background: var(--btn-hover); transform: scale(1.12); }
+    .mode-switcher.open .mode-option:hover { background: var(--btn-hover); transform: scale(1.14); }
     .theme-dots-list { display: flex; align-items: center; }
 
     .theme-dot {
-      width: 0; height: 18px; margin-right: 0; opacity: 0; border-width: 0; border-style: solid;
+      width: 0; height: 18px; margin-right: 0; opacity: 0; transform: scale(0.5); border-width: 0; border-style: solid;
       border-color: rgba(255, 255, 255, 0.7); border-radius: 50%; cursor: pointer; overflow: hidden; pointer-events: none;
-      transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), margin 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, border-width 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), margin 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-width 0.3s ease, box-shadow 0.3s ease;
     }
-    .theme-dot.active { width: 18px; opacity: 1; border-width: 2px; pointer-events: auto; box-shadow: 0 0 0 2px var(--text-main); }
-    .theme-switcher.open .theme-dot { width: 18px; margin-right: 7px; opacity: 1; border-width: 2px; pointer-events: auto; }
+    .theme-dot.active { width: 18px; opacity: 1; transform: scale(1); border-width: 2px; pointer-events: auto; box-shadow: 0 0 0 2px var(--text-main); }
+    .theme-switcher.open .theme-dot { width: 18px; margin-right: 7px; opacity: 1; transform: scale(1); border-width: 2px; pointer-events: auto; }
     .theme-switcher.open .theme-dot:last-child { margin-right: 0; }
     .theme-switcher.open .theme-dot:hover { transform: scale(1.18); }
     .theme-switcher.open .theme-dot.active { transform: scale(1.2); }
@@ -385,6 +386,7 @@ body.mode-summer .terms-logout-btn:hover {
     .mute-btn {
       width: 24px; height: 24px; border-radius: 50%; border: none; background: transparent; color: var(--text-main);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: background 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
     }
     .mute-btn:hover { background: var(--btn-hover); transform: scale(1.12); }
     .mute-btn.muted { opacity: 0.5; }
@@ -502,7 +504,8 @@ body.mode-summer .terms-logout-btn:hover {
       position: fixed; inset: 0; z-index: 200; background: rgba(0, 0, 0, 0.72);
       backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
-      padding: 64px 16px 88px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.25s ease;
+      padding: 64px 16px 88px; opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s ease;
     }
     .creator-overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
 
@@ -512,23 +515,27 @@ body.mode-summer .terms-logout-btn:hover {
       background: var(--card-bg); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--card-border); border-radius: 22px;
       padding: 24px 24px 28px; color: var(--text-main); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65); user-select: text;
+      opacity: 0; transform: translateY(18px) scale(0.96);
+      transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), background 0.4s ease, border-color 0.4s ease;
     }
+    .creator-overlay.open .creator-modal { opacity: 1; transform: translateY(0) scale(1); }
     .creator-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .creator-header h3 { font-size: 18px; font-weight: 700; margin: 0; }
     .creator-close {
       width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--btn-border);
       background: var(--btn-bg); color: var(--text-main); cursor: pointer; font-size: 15px;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .creator-close:hover { background: var(--btn-hover); transform: scale(1.06); }
-    body:has(.creator-overlay.open) .hub-wrapper { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .creator-close:hover { background: var(--btn-hover); transform: scale(1.08) rotate(90deg); }
+    .hub-wrapper { transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+    body:has(.creator-overlay.open) .hub-wrapper { opacity: 0; transform: scale(0.97); pointer-events: none; }
 
     .guide-box {
       width: 100%; margin: 12px 0 14px; border-radius: 14px;
       border: 1px solid var(--btn-border); background: var(--btn-bg);
       text-align: left; overflow: hidden;
-      transition: border-color 0.2s ease, background 0.2s ease;
+      transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
     }
     .guide-box:hover {
       background: var(--btn-hover);
@@ -540,18 +547,32 @@ body.mode-summer .terms-logout-btn:hover {
       font-size: 12.5px; font-weight: 600; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
+    #guide-arrow, #social-guide-arrow {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .guide-box.open #guide-arrow,
+    .guide-box.open #social-guide-arrow {
+      transform: rotate(180deg);
+    }
     .guide-content {
-      display: none;
-      padding: 6px 15px 14px 15px;
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      padding: 0 15px;
       font-size: 12px;
       line-height: 1.55;
       color: var(--text-sub);
+      transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease, padding 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .guide-box.open .guide-content { display: block; }
-    .guide-content ol { padding-left: 18px; margin-top: 6px; }
-    .guide-content li { margin-bottom: 6px; }
-    .guide-content a { color: rgb(var(--shot-rgb)); font-weight: 700; text-decoration: underline; }
-
+    .guide-content > * {
+      overflow: hidden;
+    }
+    .guide-box.open .guide-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      padding: 4px 15px 14px 15px;
+    }
     .list-container { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; overflow-x: hidden; }
     .profile-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -880,13 +901,14 @@ body.mode-summer .terms-logout-btn:hover {
             <span id="guide-arrow">▼</span>
           </button>
           <div class="guide-content">
-            <ol>
-              <li><b>Как включить живой статус игры (обязательно!):</b> чтобы сайт видел, во что ты играешь, нужно <b>один раз зайти</b> на сервер Lanyard:
-                <br>• <a href="discord://-/invite/UrXF2cfJ7F">Открыть сразу в приложении Discord</a> (если не сработает — нажми в Discord <b>«+» → «Присоединиться к серверу»</b> и введи код <b>UrXF2cfJ7F</b>).
-              </li>
-            </ol>
+            <div>
+              <ol>
+                <li><b>Как включить живой статус игры (обязательно!):</b> чтобы сайт видел, во что ты играешь, нужно <b>один раз зайти</b> на сервер Lanyard:
+                  <br>• <a href="discord://-/invite/UrXF2cfJ7F">Открыть сразу в приложении Discord</a> (если не сработает — нажми в Discord <b>«+» → «Присоединиться к серверу»</b> и введи код <b>UrXF2cfJ7F</b>).
+                </li>
+              </ol>
+            </div>
           </div>
-        </div>
 
         <div class="creator-field">
           <label>Никнейм</label>
@@ -917,21 +939,23 @@ body.mode-summer .terms-logout-btn:hover {
             <span id="social-guide-arrow">▼</span>
           </button>
           <div class="guide-content">
-            <p style="margin-bottom: 6px;"><b>Важно:</b> начало ссылки уже зафиксировано (защита от фишинга) — вводите <b>только свой ник или ID</b> (либо вставьте полную ссылку на профиль, она обрежется сама):</p>
-            <ul style="padding-left: 18px; display: grid; gap: 4px;">
-              <li><b>YouTube:</b> открой канал → скопируй ник после <code>https://youtube.com@</code> (например, <code>ESCUR</code>).</li>
-              <li><b>Steam:</b> открой профиль → впиши ID после <code>https://steamcommunity.com</code> (например, <code>id/escur</code> или <code>profiles/7656119...</code>).</li>
-              <li><b>SoundCloud:</b> зайди в профиль → скопируй имя после <code>https://soundcloud.com</code>.</li>
-              <li><b>Discord:</b> введи свой цифровой <b>User ID</b> или код приглашения сервера <code>invite/код</code>.</li>
-              <li><b>Telegram:</b> Настройки → Имя пользователя (вводи без <code>@</code>).</li>
-              <li><b>Twitch / Kick / GitHub / Reddit:</b> открой профиль → скопируй логин после <code>/</code>.</li>
-              <li><b>TikTok:</b> открой профиль → скопируй ник после <code>https://tiktok.com@</code> (без <code>@</code>).</li>
-              <li><b>Spotify:</b> профиль → «Поделиться» → «Копировать ссылку» → вставь код после <code>user/</code>.</li>
-              <li><b>VK:</b> открой «Моя страница» → скопируй короткое имя или <code>id12345</code>.</li>
-              <li><b>Instagram / X (Twitter):</b> открой профиль → скопируй имя пользователя без <code>@</code>.</li>
-              <li><b>Roblox:</b> открой профиль в браузере → скопируй только цифры из ссылки профиля.</li>
-              <li><b>DonationAlerts:</b> Страница отправки сообщений → скопируй ник после <code>/r/</code>.</li>
-            </ul>
+            <div>
+              <p style="margin-bottom: 6px;"><b>Важно:</b> начало ссылки уже зафиксировано (защита от фишинга) — вводите <b>только свой ник или ID</b> (либо вставьте полную ссылку на профиль, она обрежется сама):</p>
+              <ul style="padding-left: 18px; display: grid; gap: 4px;">
+                <li><b>YouTube:</b> открой канал → скопируй ник после <code>https://youtube.com@</code> (например, <code>ESCUR</code>).</li>
+                <li><b>Steam:</b> открой профиль → впиши ID после <code>https://steamcommunity.com</code> (например, <code>id/escur</code> или <code>profiles/7656119...</code>).</li>
+                <li><b>SoundCloud:</b> зайди в профиль → скопируй имя после <code>https://soundcloud.com</code>.</li>
+                <li><b>Discord:</b> введи свой цифровой <b>User ID</b> или код приглашения сервера <code>invite/код</code>.</li>
+                <li><b>Telegram:</b> Настройки → Имя пользователя (вводи без <code>@</code>).</li>
+                <li><b>Twitch / Kick / GitHub / Reddit:</b> открой профиль → скопируй логин после <code>/</code>.</li>
+                <li><b>TikTok:</b> открой профиль → скопируй ник после <code>https://tiktok.com@</code> (без <code>@</code>).</li>
+                <li><b>Spotify:</b> профиль → «Поделиться» → «Копировать ссылку» → вставь код после <code>user/</code>.</li>
+                <li><b>VK:</b> открой «Моя страница» → скопируй короткое имя или <code>id12345</code>.</li>
+                <li><b>Instagram / X (Twitter):</b> открой профиль → скопируй имя пользователя без <code>@</code>.</li>
+                <li><b>Roblox:</b> открой профиль в браузере → скопируй только цифры из ссылки профиля.</li>
+                <li><b>DonationAlerts:</b> Страница отправки сообщений → скопируй ник после <code>/r/</code>.</li>
+              </ul>
+            </div>
           </div>
         </div>
         
