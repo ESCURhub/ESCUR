@@ -552,10 +552,16 @@ body.mode-summer .terms-logout-btn:hover {
     .creator-close:hover { background: var(--btn-hover); transform: scale(1.06); }
     body:has(.creator-overlay.open) .hub-wrapper { opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
 
-    .guide-box { margin-bottom: 14px; border-radius: 14px; border: 1px solid var(--btn-border); background: rgba(255, 255, 255, 0.03); text-align: left; }
+    .guide-box {
+      margin-bottom: 14px; border-radius: 14px; border: 1px solid var(--btn-border);
+      background: rgba(255, 255, 255, 0.03); text-align: left; overflow: hidden;
+    }
     .guide-toggle {
-      width: 100%; padding: 11px 14px; background: transparent; border: none; color: var(--text-main);
-      font-size: 12.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      width: 100%; padding: 11px 14px; background: transparent; border: none;
+      border-radius: 13px; color: var(--text-main); font-family: inherit;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      transition: background 0.2s ease;
     }
     .guide-toggle:hover { background: var(--btn-hover); }
     .guide-content { display: none; padding: 0 14px 14px; font-size: 12px; line-height: 1.6; color: var(--text-sub); }
