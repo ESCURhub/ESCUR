@@ -2344,6 +2344,11 @@ body.mode-summer .terms-logout-btn:hover {
         errEl.textContent = 'Пароли не совпадают!';
         return;
       }
+            if (/[а-яА-ЯёЁ]/.test(password)) {
+        errEl.style.color = '#f87171';
+        errEl.textContent = 'Пароль не должен содержать русские буквы!';
+        return;
+      }
     }
 
     submitBtn.disabled = true;
