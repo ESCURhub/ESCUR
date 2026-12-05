@@ -2113,14 +2113,15 @@ body.mode-summer .terms-logout-btn:hover {
       };
 
       try {
-        await saveCardToCloud(profileData, ownerKey);
-        myOwnedKeys[cardId] = ownerKey;
-
-        const idx = savedProfiles.findIndex(item => item.id === cardId);
-        if (idx !== -1) savedProfiles[idx] = profileData;
-        else savedProfiles.push(profileData);
-        persistLocalState();
-
+        const savedCard = await saveCardToCloud(profileData, ownerKey);
+        const isMine = !savedCard.ownerUserKey || savedCard.ownerUserKey === authUser?.userKey;
+        if (isMine) {
+          myOwnedKeys[cardId] = ownerKey;
+          const idx = savedProfiles.findIndex(item => item.id === cardId);
+          if (idx !== -1) savedProfiles[idx] = savedCard;
+          else savedProfiles.push(savedCard);
+          persistLocalState();
+        }
         const hash = '#id=' + encodeURIComponent(cardId);
         try { await navigator.clipboard.writeText(location.origin + location.pathname + hash); } catch (e) {}
         closeCreatorModal();
