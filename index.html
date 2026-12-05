@@ -2106,7 +2106,15 @@ body.mode-summer .terms-logout-btn:hover {
 
   let authUser = JSON.parse(localStorage.getItem('escur_auth_user') || 'null');
   let isReg = true;
-
+  const footerLogoutWrap = document.getElementById('footer-logout-wrap');
+  const footerLogoutBtn = document.getElementById('footer-logout-btn');
+  if (authUser && footerLogoutWrap && footerLogoutBtn) {
+    footerLogoutWrap.style.display = 'flex';
+    footerLogoutBtn.addEventListener('click', () => {
+      localStorage.removeItem('escur_auth_user');
+      location.reload();
+    });
+  }
   const overlay = document.getElementById('escurAuthOverlay');
   const titleEl = document.getElementById('eaTitle');
   const subEl = document.getElementById('eaSub');
