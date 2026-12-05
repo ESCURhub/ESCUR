@@ -1469,29 +1469,85 @@ body.mode-summer .terms-logout-btn:hover {
       ALL_INPUT_IDS.forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
     }
 
-    function fillFormFields(p, asTemplate = false) {
-      editingProfileId = asTemplate ? null : p.id;
+    const SOCIAL_CLEAN_RULES = {
+      yt: { prefix: 'https://youtube.com@', strip: /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/@?/i, stripAt: true },
+      steam: { prefix: 'https://steamcommunity.com', strip: /^https?:\/\/(www\.)?steamcommunity\.com\//i },
+      sc: { prefix: 'https://soundcloud.com', strip: /^https?:\/\/(www\.|m\.)?soundcloud\.com\//i },
+      ds: { prefix: 'https://discord.com', strip: /^https?:\/\/(www\.)?(discord\.com\/users\/|discord\.com\/|discord\.gg\/)/i },
+      tg: { prefix: 'https://t.me', strip: /^https?:\/\/(www\.)?(t\.me|telegram\.me)\/@?/i, stripAt: true },
+      twitch: { prefix: 'https://twitch.tv', strip: /^https?:\/\/(www\.|m\.)?twitch\.tv\//i },
+      tiktok: { prefix: 'https://tiktok.com@', strip: /^https?:\/\/(www\.|vm\.|m\.)?tiktok\.com\/@?/i, stripAt: true },
+      spotify: { prefix: 'https://spotify.com', strip: /^https?:\/\/open\.spotify\.com\/user\//i },
+      vk: { prefix: 'https://vk.com', strip: /^https?:\/\/(www\.|m\.)?vk\.com\//i },
+      github: { prefix: 'https://github.com', strip: /^https?:\/\/(www\.)?github\.com\//i },
+      kick: { prefix: 'https://kick.com', strip: /^https?:\/\/(www\.)?kick\.com\//i },
+      instagram: { prefix: 'https://instagram.com', strip: /^https?:\/\/(www\.)?instagram\.com\/@?/i, stripAt: true },
+      twitter: { prefix: 'https://x.com', strip: /^https?:\/\/(www\.)?(x\.com|twitter\.com)\/@?/i, stripAt: true },
+      reddit: { prefix: 'https://reddit.com', strip: /^https?:\/\/(www\.|old\.)?reddit\.com\/(u|user)\//i },
+      roblox: { prefix: 'https://roblox.com', strip: /^https?:\/\/(www\.)?roblox\.com\/users\//i, suffix: '/profile' },
+      da: { prefix: 'https://donationalerts.com', strip: /^https?:\/\/(www\.)?(donationalerts\.com\/r\/|dalink\.to\/)/i }
+    };
+
+    function extractSocialHandle(key, rawVal) {
+      let v = String(rawVal || '').trim();
+      if (!v) return '';
+      const rule = SOCIAL_CLEAN_RULES[key];
+      if (!rule) return v;
+
+      if (/^https?:\/\//i.test(v) || /^[a-z0-9-]+\.[a-z]{2,}\//i.test(v)) {
+        const normalized = /^https?:\/\//i.test(v) ? v : 'https://' + v;
+        if (!rule.strip.test(normalized)) {
+          return '__PHISHING__';
+        }
+        v = normalized.replace(rule.strip, '');
+      }
+      if (key === 'roblox') v = v.replace(/\/profile.*$/i, '');
+      if (key === 'ds' && /^invite\//i.test(v)) return v.replace(/[?#].*$/, '');
+      v = v.replace(/[?#].*$/, '').replace(/\/+$/, '');
+      if (rule.stripAt) v = v.replace(/^@+/, '');
+      return v.trim();
+    }
+
+    function buildSafeSocialUrl(key, inputEl) {
+      const rule = SOCIAL_CLEAN_RULES[key];
+      const handle = extractSocialHandle(key, inputEl?.value || '');
+      if (!handle) return '';
+      if (handle === '__PHISHING__') return '__PHISHING__';
+      if (key === 'ds' && /^invite\//i.test(handle)) {
+        return 'https://discord.com' + handle;
+      }
+      return rule.prefix + handle + (rule.suffix || '');
+    }
+
+    Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
+      const inp = document.getElementById('inp-' + key);
+      if (!inp) return;
+      inp.addEventListener('blur', () => {
+        const cleaned = extractSocialHandle(key, inp.value);
+        if (cleaned === '__PHISHING__') {
+          inp.value = '';
+          creatorHint.style.color = '#f87171';
+          creatorHint.textContent = 'Заблокировано: вставьте только свой ник/ID или официальную ссылку этой соцсети!';
+        } else {
+          inp.value = cleaned;
+        }
+      });
+    });
+
+    function fillFormFields(p, isTemplate = false) {
+      editingProfileId = isTemplate ? null : p.id;
       uploadedAvatarData = p.avatar && p.avatar.startsWith('data:') ? p.avatar : '';
-      document.getElementById('inp-name').value = asTemplate ? `${p.name} (копия)` : (p.name || '');
+      document.getElementById('inp-name').value = isTemplate ? `${p.name} (копия)` : (p.name || '');
       document.getElementById('inp-avatar').value = uploadedAvatarData ? 'Загружено с ПК ✓' : (p.avatar || '');
       document.getElementById('inp-discord-id').value = p.discordId || '';
       document.getElementById('inp-bio').value = p.bio || '';
-      document.getElementById('inp-yt').value = p.yt || '';
-      document.getElementById('inp-steam').value = p.steam || '';
-      document.getElementById('inp-sc').value = p.sc || '';
-      document.getElementById('inp-ds').value = p.ds || '';
-      document.getElementById('inp-tg').value = p.tg || '';
-      document.getElementById('inp-twitch').value = p.twitch || '';
-      document.getElementById('inp-tiktok').value = p.tiktok || '';
-      document.getElementById('inp-spotify').value = p.spotify || '';
-      document.getElementById('inp-vk').value = p.vk || '';
-      document.getElementById('inp-github').value = p.github || '';
-      document.getElementById('inp-kick').value = p.kick || '';
-      document.getElementById('inp-instagram').value = p.instagram || '';
-      document.getElementById('inp-twitter').value = p.twitter || '';
-      document.getElementById('inp-reddit').value = p.reddit || '';
-      document.getElementById('inp-roblox').value = p.roblox || '';
-      document.getElementById('inp-da').value = p.da || '';
+      Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
+        const inp = document.getElementById('inp-' + key);
+        if (inp) {
+          const clean = extractSocialHandle(key, p[key] || '');
+          inp.value = clean === '__PHISHING__' ? '' : clean;
+        }
+      });
     }
 
     avatarFileInput.addEventListener('change', (e) => {
