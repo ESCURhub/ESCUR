@@ -2203,6 +2203,16 @@ body.mode-summer .terms-logout-btn:hover {
   const newPassInp = document.getElementById('eaNewPassInp');
   const forgotWrap = document.getElementById('eaForgotWrap');
   const forgotBtn = document.getElementById('eaForgotBtn');
+    [passInp, passConfirmInp, newPassInp].forEach(inp => {
+    if (!inp) return;
+    inp.addEventListener('input', () => {
+      if (/[а-яА-ЯёЁ]/.test(inp.value)) {
+        inp.value = inp.value.replace(/[а-яА-ЯёЁ]/g, '');
+        errEl.style.color = '#f87171';
+        errEl.textContent = 'Пароль должен быть только на английском (без русских букв)!';
+      }
+    });
+  });
 
   function setAuthMode(mode) {
     authMode = mode;
@@ -2285,6 +2295,12 @@ body.mode-summer .terms-logout-btn:hover {
             submitBtn.disabled = false;
             errEl.style.color = '#f87171';
             errEl.textContent = 'Введи код из письма и новый пароль!';
+            return;
+          }
+          if (/[а-яА-ЯёЁ]/.test(newPassword)) {
+            submitBtn.disabled = false;
+            errEl.style.color = '#f87171';
+            errEl.textContent = 'Пароль не должен содержать русские буквы!';
             return;
           }
           const res = await fetch(W_URL, {
