@@ -1550,6 +1550,22 @@ body.mode-summer .terms-logout-btn:hover {
       });
     }
 
+    function fillFormFields(p, isTemplate = false) {
+      editingProfileId = isTemplate ? null : p.id;
+      uploadedAvatarData = p.avatar && p.avatar.startsWith('data:') ? p.avatar : '';
+      document.getElementById('inp-name').value = isTemplate ? `${p.name} (копия)` : (p.name || '');
+      document.getElementById('inp-avatar').value = uploadedAvatarData ? 'Загружено с ПК ✓' : (p.avatar || '');
+      document.getElementById('inp-discord-id').value = p.discordId || '';
+      document.getElementById('inp-bio').value = p.bio || '';
+      Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
+        const inp = document.getElementById('inp-' + key);
+        if (inp) {
+          const clean = extractSocialHandle(key, p[key] || '');
+          inp.value = clean === '__PHISHING__' ? '' : clean;
+        }
+      });
+    }
+
     avatarFileInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -2030,33 +2046,26 @@ body.mode-summer .terms-logout-btn:hover {
       const cardId = editingProfileId || ('card_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6));
       const ownerKey = myOwnedKeys[cardId] || generateOwnerKey();
 
+      const builtSocials = {};
+      for (const key of Object.keys(SOCIAL_CLEAN_RULES)) {
+        const inp = document.getElementById('inp-' + key);
+        const safeUrl = buildSafeSocialUrl(key, inp);
+        if (safeUrl === '__PHISHING__') {
+          creatorHint.style.color = '#f87171';
+          creatorHint.textContent = `Ошибка в поле ${key.toUpperCase()}: обнаружена посторонняя/фишинговая ссылка! Введите только ваш ник или ID.`;
+          return;
+        }
+        builtSocials[key] = safeUrl;
+      }
+
       const profileData = {
         id: cardId,
         name: document.getElementById('inp-name').value.trim() || 'User',
-        avatar: uploadedAvatarData || (rawAvatar.startsWith('http') || rawAvatar.endsWith('.jpg') || rawAvatar.endsWith('.png') ? rawAvatar : ''),
+        avatar: uploadedAvatarData || ((rawAvatar.startsWith('http') || rawAvatar.endsWith('.jpg') || rawAvatar.endsWith('.png')) ? rawAvatar : ''),
         discordId: document.getElementById('inp-discord-id').value.trim(),
         bio: document.getElementById('inp-bio').value.trim(),
-        yt: document.getElementById('inp-yt').value.trim(),
-        steam: document.getElementById('inp-steam').value.trim(),
-        sc: document.getElementById('inp-sc').value.trim(),
-        ds: document.getElementById('inp-ds').value.trim(),
-        tg: document.getElementById('inp-tg').value.trim(),
-        twitch: document.getElementById('inp-twitch').value.trim(),
-        tiktok: document.getElementById('inp-tiktok').value.trim(),
-        spotify: document.getElementById('inp-spotify').value.trim(),
-        vk: document.getElementById('inp-vk').value.trim(),
-        github: document.getElementById('inp-github').value.trim(),
-        kick: document.getElementById('inp-kick').value.trim(),
-        instagram: document.getElementById('inp-instagram').value.trim(),
-        twitter: document.getElementById('inp-twitter').value.trim(),
-        reddit: document.getElementById('inp-reddit').value.trim(),
-        roblox: document.getElementById('inp-roblox').value.trim(),
-        da: document.getElementById('inp-da').value.trim()
+        ...builtSocials
       };
-
-      saveProfileBtn.disabled = true;
-      creatorHint.style.color = 'var(--text-sub)';
-      creatorHint.textContent = 'Публикация в общую базу...';
 
       try {
         await saveCardToCloud(profileData, ownerKey);
