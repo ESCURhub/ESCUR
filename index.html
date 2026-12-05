@@ -2385,7 +2385,10 @@ body.mode-summer .terms-logout-btn:hover {
       errEl.style.color = '#f87171';
       errEl.textContent = 'Ошибка соединения с сервером';
     }
-      const urlParams = new URLSearchParams(window.location.search);
+  });
+
+  // Авто-открытие сброса пароля при переходе из письма
+  const urlParams = new URLSearchParams(window.location.search);
   const resetEmailParam = urlParams.get('reset_email');
   const resetCodeParam = urlParams.get('reset_code');
   if (resetEmailParam && resetCodeParam) {
@@ -2404,7 +2407,42 @@ body.mode-summer .terms-logout-btn:hover {
     errEl.textContent = 'Код из письма подставлен! Придумай новый пароль.';
     window.history.replaceState({}, document.title, window.location.pathname);
   }
-  });
+
+  // Вход через Google
+  const googleBtn = document.getElementById('eaGoogleBtn');
+  if (googleBtn) {
+    googleBtn.addEventListener('click', async () => {
+      errEl.textContent = '';
+      googleBtn.disabled = true;
+      try {
+        if (!window.firebase || !firebase.auth) {
+          throw new Error('Firebase SDK не загружен');
+        }
+        const provider = new firebase.auth.GoogleAuthProvider();
+        const result = await firebase.auth().signInWithPopup(provider);
+        const idToken = await result.user.getIdToken();
+        const apiKey = firebase.app().options.apiKey;
+
+        const res = await fetch(W_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'google_auth', idToken, apiKey })
+        });
+        const data = await res.json();
+        googleBtn.disabled = false;
+        if (!data.success) {
+          errEl.style.color = '#f87171';
+          errEl.textContent = data.error || 'Ошибка входа через Google';
+          return;
+        }
+        finishLogin(data.user);
+      } catch (e) {
+        googleBtn.disabled = false;
+        errEl.style.color = '#f87171';
+        errEl.textContent = 'Ошибка Google: ' + (e.message || e);
+      }
+    });
+  }
 })();
 </script>
 </body>
