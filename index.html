@@ -2673,10 +2673,10 @@ body.mode-summer .terms-logout-btn:hover {
 
     syncOnline();
     setInterval(syncOnline, 3000);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncOnline(); });
     window.addEventListener('pagehide', () => {
       navigator.sendBeacon?.(W_URL, JSON.stringify({ action: 'leave', sid }));
     });
+  })();
 })();
 </script>
 </body>
