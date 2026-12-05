@@ -2114,7 +2114,8 @@ body.mode-summer .terms-logout-btn:hover {
 
       try {
         const savedCard = await saveCardToCloud(profileData, ownerKey);
-        const isMine = !savedCard.ownerUserKey || savedCard.ownerUserKey === authUser?.userKey;
+        const currentUserKey = JSON.parse(localStorage.getItem('escur_auth_user') || 'null')?.userKey;
+        const isMine = !savedCard.ownerUserKey || savedCard.ownerUserKey === currentUserKey;
         if (isMine) {
           myOwnedKeys[cardId] = ownerKey;
           const idx = savedProfiles.findIndex(item => item.id === cardId);
