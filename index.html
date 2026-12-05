@@ -1498,25 +1498,26 @@ body.mode-summer .terms-logout-btn:hover {
     }
 
     const S = '/';
+    const u = (parts, path = '') => 'https:' + S + S + parts.join('.') + S + path;
     const SOCIAL_CLEAN_RULES = {
-      yt: { prefix: 'https:' + S + S + 'https://youtube.com' + S + '@', strip: /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/@?/i, stripAt: true },
-      steam: { prefix: 'https:' + S + S + 'steamcommunity.com' + S, strip: /^https?:\/\/(www\.)?steamcommunity\.com\//i },
-      sc: { prefix: 'https:' + S + S + 'soundcloud.com' + S, strip: /^https?:\/\/(www\.|m\.)?soundcloud\.com\//i },
-      ds: { prefix: 'https:' + S + S + 'discord.com' + S + 'users' + S, strip: /^https?:\/\/(www\.)?(discord\.com\/users\/|discord\.com\/|discord\.gg\/)/i },
-      tg: { prefix: 'https:' + S + S + 't.me' + S, strip: /^https?:\/\/(www\.)?(t\.me|telegram\.me)\/@?/i, stripAt: true },
-      twitch: { prefix: 'https:' + S + S + 'www.twitch.tv' + S, strip: /^https?:\/\/(www\.|m\.)?twitch\.tv\//i },
-      tiktok: { prefix: 'https:' + S + S + 'https://tiktok.com' + S + '@', strip: /^https?:\/\/(www\.|vm\.|m\.)?tiktok\.com\/@?/i, stripAt: true },
-      spotify: { prefix: 'https:' + S + S + 'https://spotify.com' + S + 'user' + S, strip: /^https?:\/\/open\.spotify\.com\/user\//i },
-      vk: { prefix: 'https:' + S + S + 'vk.com' + S, strip: /^https?:\/\/(www\.|m\.)?vk\.com\//i },
-      github: { prefix: 'https:' + S + S + 'github.com' + S, strip: /^https?:\/\/(www\.)?github\.com\//i },
-      kick: { prefix: 'https:' + S + S + 'kick.com' + S, strip: /^https?:\/\/(www\.)?kick\.com\//i },
-      instagram: { prefix: 'https:' + S + S + 'https://instagram.com' + S, strip: /^https?:\/\/(www\.)?instagram\.com\/@?/i, stripAt: true },
-      twitter: { prefix: 'https:' + S + S + 'x.com' + S, strip: /^https?:\/\/(www\.)?(x\.com|twitter\.com)\/@?/i, stripAt: true },
-      reddit: { prefix: 'https:' + S + S + 'https://reddit.com' + S + 'user' + S, strip: /^https?:\/\/(www\.|old\.)?reddit\.com\/(u|user)\//i },
-      roblox: { prefix: 'https:' + S + S + 'https://roblox.com' + S + 'users' + S, strip: /^https?:\/\/(www\.)?roblox\.com\/users\//i, suffix: S + 'profile' },
-      da: { prefix: 'https:' + S + S + 'https://donationalerts.com' + S + 'r' + S, strip: /^https?:\/\/(www\.)?(donationalerts\.com\/r\/|dalink\.to\/)/i }
+      yt: { prefix: u(['www', 'youtube', 'com'], '@'), strip: /^https?:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\/@?/i, stripAt: true },
+      steam: { prefix: u(['steamcommunity', 'com']), strip: /^https?:\/\/(www\.)?steamcommunity\.com\//i },
+      sc: { prefix: u(['soundcloud', 'com']), strip: /^https?:\/\/(www\.|m\.)?soundcloud\.com\//i },
+      ds: { prefix: u(['discord', 'com'], 'users' + S), strip: /^https?:\/\/(www\.)?(discord\.com\/users\/|discord\.com\/|discord\.gg\/)/i },
+      tg: { prefix: u(['t', 'me']), strip: /^https?:\/\/(www\.|t\.me|telegram\.me)\/@?/i, stripAt: true },
+      twitch: { prefix: u(['www', 'twitch', 'tv']), strip: /^https?:\/\/(www\.|m\.)?twitch\.tv\//i },
+      tiktok: { prefix: u(['www', 'tiktok', 'com'], '@'), strip: /^https?:\/\/(www\.|vm\.|m\.)?tiktok\.com\/@?/i, stripAt: true },
+      spotify: { prefix: u(['open', 'spotify', 'com'], 'user' + S), strip: /^https?:\/\/open\.spotify\.com\/user\//i },
+      vk: { prefix: u(['vk', 'com']), strip: /^https?:\/\/(www\.|m\.)?vk\.com\//i },
+      github: { prefix: u(['github', 'com']), strip: /^https?:\/\/(www\.)?github\.com\//i },
+      kick: { prefix: u(['kick', 'com']), strip: /^https?:\/\/(www\.|www\.)?kick\.com\//i },
+      instagram: { prefix: u(['www', 'instagram', 'com']), strip: /^https?:\/\/(www\.)?instagram\.com\/@?/i, stripAt: true },
+      twitter: { prefix: u(['x', 'com']), strip: /^https?:\/\/(www\.|x\.com|twitter\.com)\/@?/i, stripAt: true },
+      reddit: { prefix: u(['www', 'reddit', 'com'], 'user' + S), strip: /^https?:\/\/(www\.|old\.)?reddit\.com\/(u|user)\//i },
+      roblox: { prefix: u(['www', 'roblox', 'com'], 'users' + S), strip: /^https?:\/\/(www\.)?roblox\.com\/users\//i, suffix: S + 'profile' },
+      da: { prefix: u(['www', 'donationalerts', 'com'], 'r' + S), strip: /^https?:\/\/(www\.)?(donationalerts\.com\/r\/|dalink\.to\/)/i }
     };
-
+    
     function extractSocialHandle(key, rawVal) {
       let v = String(rawVal || '').trim();
       if (!v) return '';
