@@ -454,7 +454,7 @@ body.mode-summer .terms-logout-btn:hover {
       overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat;
     }
     .card.has-custom-bg::before {
-      content: ""; position: absolute; inset: 0;
+      content: ""; position: absolute; inset: -24px;
       background: rgba(0, 0, 0, var(--card-bg-dim, 0.45));
       backdrop-filter: blur(var(--card-bg-blur, 2px));
       -webkit-backdrop-filter: blur(var(--card-bg-blur, 2px));
@@ -485,36 +485,51 @@ body.mode-summer .terms-logout-btn:hover {
       text-transform: uppercase; letter-spacing: 0.8px; align-self: flex-start;
     }
     .live-card-preview {
-      position: relative; width: 100%; max-width: 390px; text-align: center;
+      position: relative; width: 100%; max-width: 345px; text-align: center;
       background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 28px; padding: 36px 24px 28px; overflow: hidden;
-      background-size: cover; background-position: center; background-repeat: no-repeat;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
+    .live-card-preview-bg {
+      position: absolute; inset: -24px;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+      transform: scale(1.12);
+      display: none; pointer-events: none; z-index: 0;
+    }
+    .live-card-preview.has-bg .live-card-preview-bg { display: block; }
     .live-card-preview-dim {
       position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45);
-      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
       display: none; pointer-events: none; z-index: 1;
     }
     .live-card-preview.has-bg .live-card-preview-dim { display: block; }
-    .live-card-preview > *:not(.live-card-preview-dim) { position: relative; z-index: 2; }
+    .live-card-preview > *:not(.live-card-preview-bg):not(.live-card-preview-dim) {
+      position: relative; z-index: 2;
+    }
+    .live-preview-ava-wrap {
+      position: relative; width: 96px; height: 96px; margin: 0 auto 16px;
+    }
     .live-preview-ava {
-      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--card-border); margin: 0 auto 14px; display: block;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid var(--card-border); display: block;
+      background: var(--avatar-bg);
     }
-    .live-preview-name { font-size: 23px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
-    .live-preview-bio { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
-    .live-preview-socials { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .live-preview-pill {
-      display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 11px 12px; border-radius: 14px; font-size: 13px; font-weight: 600;
-      background: rgba(18, 18, 22, 0.72); border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #ffffff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    .live-preview-status {
+      position: absolute; bottom: 4px; right: 4px; width: 18px; height: 18px;
+      background-color: #71717a; border: 3px solid var(--status-border);
+      border-radius: 50%; box-shadow: 0 0 8px rgba(113, 113, 122, 0.5);
     }
-    .live-preview-pill.full-span { grid-column: 1 / -1; }
-    .live-preview-pill svg { width: 17px; height: 17px; flex-shrink: 0; fill: currentColor; }
+    .live-preview-name {
+      font-size: 22px; font-weight: 700; color: var(--text-main);
+      margin-bottom: 4px; letter-spacing: 0.5px;
+    }
+    .live-preview-bio {
+      font-size: 13px; color: var(--text-sub); margin-bottom: 24px;
+    }
+    .live-preview-socials {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      padding-top: 20px; border-top: 1px solid var(--btn-border);
     }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
     .avatar {
@@ -1020,8 +1035,12 @@ body.mode-summer .terms-logout-btn:hover {
           <div class="live-card-preview-wrap">
             <div class="live-card-preview-label">👁️ Живой предпросмотр твоей визитки</div>
             <div class="live-card-preview" id="live-card-preview">
+              <div class="live-card-preview-bg" id="live-card-preview-bg"></div>
               <div class="live-card-preview-dim" id="live-card-preview-dim"></div>
-              <img class="live-preview-ava" id="live-preview-ava" src="" alt="">
+              <div class="live-preview-ava-wrap">
+                <img class="live-preview-ava" id="live-preview-ava" src="" alt="">
+                <span class="live-preview-status" id="live-preview-status"></span>
+              </div>
               <div class="live-preview-name" id="live-preview-name">User</div>
               <div class="live-preview-bio" id="live-preview-bio">Не в сети</div>
               <div class="live-preview-socials" id="live-preview-socials"></div>
@@ -1737,8 +1756,10 @@ body.mode-summer .terms-logout-btn:hover {
 
     function updateFullCardPreview() {
       const box = document.getElementById('live-card-preview');
+      const bgEl = document.getElementById('live-card-preview-bg');
       const dimEl = document.getElementById('live-card-preview-dim');
       const avaEl = document.getElementById('live-preview-ava');
+      const statusEl = document.getElementById('live-preview-status');
       const nameEl = document.getElementById('live-preview-name');
       const bioEl = document.getElementById('live-preview-bio');
       const socEl = document.getElementById('live-preview-socials');
@@ -1748,16 +1769,17 @@ body.mode-summer .terms-logout-btn:hover {
       const blurPx = parseInt(document.getElementById('inp-card-bg-blur')?.value || '2', 10);
       const rawBg = (document.getElementById('inp-card-bg')?.value || '').trim();
       const bgSrc = uploadedCardBgData || (rawBg.startsWith('http') ? rawBg : '');
-      if (bgSrc) {
-        box.style.backgroundImage = `url("${bgSrc}")`;
+
+      if (bgSrc && bgEl) {
+        bgEl.style.backgroundImage = `url("${bgSrc}")`;
+        bgEl.style.filter = `blur(${blurPx}px)`;
         box.classList.add('has-bg');
-        if (dimEl) {
-          dimEl.style.background = `rgba(0, 0, 0, ${dim})`;
-          dimEl.style.backdropFilter = `blur(${blurPx}px)`;
-          dimEl.style.webkitBackdropFilter = `blur(${blurPx}px)`;
-        }
+        if (dimEl) dimEl.style.background = `rgba(0, 0, 0, ${dim})`;
       } else {
-        box.style.backgroundImage = '';
+        if (bgEl) {
+          bgEl.style.backgroundImage = '';
+          bgEl.style.filter = '';
+        }
         box.classList.remove('has-bg');
       }
 
@@ -1786,37 +1808,41 @@ body.mode-summer .terms-logout-btn:hover {
 
       const bio = (document.getElementById('inp-bio')?.value || '').trim();
       const dsId = (document.getElementById('inp-discord-id')?.value || '').trim();
-      if (bioEl) bioEl.textContent = bio || (dsId ? 'В сети • Статус из Discord' : 'Не в сети');
+      const hasValidDs = /^\d{17,20}$/.test(dsId);
+
+      if (statusEl) {
+        statusEl.style.backgroundColor = hasValidDs ? '#22c55e' : '#71717a';
+        statusEl.style.boxShadow = hasValidDs ? '0 0 8px rgba(34, 197, 94, 0.6)' : '0 0 8px rgba(113, 113, 122, 0.5)';
+      }
+      if (bioEl) {
+        bioEl.textContent = bio || (hasValidDs ? 'В сети • Статус из Discord' : 'Не в сети');
+      }
 
       if (socEl) {
         socEl.innerHTML = '';
-        const labels = { yt: 'YouTube', steam: 'Steam', sc: 'SoundCloud', ds: 'Discord', tg: 'Telegram', twitch: 'Twitch', tiktok: 'TikTok', spotify: 'Spotify', vk: 'VK', github: 'GitHub', kick: 'Kick', instagram: 'Instagram', twitter: 'X', reddit: 'Reddit', roblox: 'Roblox', da: 'DonationAlerts' };
-        let count = 0;
-        Object.keys(labels).forEach((k) => {
-          const val = (document.getElementById('inp-' + k)?.value || '').trim();
-          if (val) {
-            count++;
-            const pill = document.createElement('div');
-            pill.className = 'live-preview-pill';
-            const realBtn = document.querySelector(`.card a[id*="${k}"], .card a[data-platform="${k}"], .card a[class*="${k}"]`);
-            const realSvg = realBtn ? realBtn.querySelector('svg') : null;
-            if (realSvg) {
-              pill.appendChild(realSvg.cloneNode(true));
-            }
-            const txt = document.createElement('span');
-            txt.textContent = labels[k];
-            pill.appendChild(txt);
-            socEl.appendChild(pill);
+        const classMap = {
+          yt: 'youtube', steam: 'steam', sc: 'soundcloud', ds: 'discord',
+          tg: 'telegram', twitch: 'twitch', tiktok: 'tiktok', spotify: 'spotify',
+          vk: 'vk', github: 'github', kick: 'kick', instagram: 'instagram',
+          twitter: 'twitter', reddit: 'reddit', roblox: 'roblox', da: 'donationalerts'
+        };
+
+        let activeKeys = Object.keys(classMap).filter(k => (document.getElementById('inp-' + k)?.value || '').trim() !== '');
+        if (activeKeys.length === 0) {
+          activeKeys = ['yt', 'steam', 'sc', 'ds'];
+        }
+
+        activeKeys.forEach((k) => {
+          const cls = classMap[k];
+          const realBtn = document.querySelector(`.card .social-btn.${cls}`);
+          if (realBtn) {
+            const clone = realBtn.cloneNode(true);
+            clone.style.display = 'flex';
+            clone.removeAttribute('href');
+            clone.style.cursor = 'default';
+            socEl.appendChild(clone);
           }
         });
-        if (count === 1) socEl.firstElementChild?.classList.add('full-span');
-        if (count === 0) {
-          const emptyPill = document.createElement('div');
-          emptyPill.className = 'live-preview-pill full-span';
-          emptyPill.style.opacity = '0.55';
-          emptyPill.textContent = 'Кнопки соцсетей появятся здесь';
-          socEl.appendChild(emptyPill);
-        }
       }
     }
 
