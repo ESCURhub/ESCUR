@@ -485,9 +485,9 @@ body.mode-summer .terms-logout-btn:hover {
       text-transform: uppercase; letter-spacing: 0.8px; align-self: flex-start;
     }
     .live-card-preview {
-      position: relative; width: 100%; max-width: 295px; text-align: center;
+      position: relative; width: 100%; max-width: 390px; text-align: center;
       background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 28px; padding: 30px 20px 24px; overflow: hidden;
+      border-radius: 28px; padding: 36px 24px 28px; overflow: hidden;
       background-size: cover; background-position: center; background-repeat: no-repeat;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -495,24 +495,26 @@ body.mode-summer .terms-logout-btn:hover {
     .live-card-preview-dim {
       position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
-      opacity: 0; pointer-events: none; z-index: 0;
+      display: none; pointer-events: none; z-index: 1;
     }
-    .live-card-preview.has-bg .live-card-preview-dim { opacity: 1; }
-    .live-card-preview > *:not(.live-card-preview-dim) { position: relative; z-index: 1; }
+    .live-card-preview.has-bg .live-card-preview-dim { display: block; }
+    .live-card-preview > *:not(.live-card-preview-dim) { position: relative; z-index: 2; }
     .live-preview-ava {
-      width: 82px; height: 82px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--card-border); margin: 0 auto 12px; display: block;
+      width: 96px; height: 96px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--card-border); margin: 0 auto 14px; display: block;
       box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
-    .live-preview-name { font-size: 21px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
-    .live-preview-bio { font-size: 12.5px; color: var(--text-sub); margin-bottom: 16px; }
-    .live-preview-socials { display: flex; flex-direction: column; gap: 8px; }
+    .live-preview-name { font-size: 23px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+    .live-preview-bio { font-size: 13px; color: var(--text-sub); margin-bottom: 18px; }
+    .live-preview-socials { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .live-preview-pill {
       display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 600;
-      background: var(--btn-bg); border: 1px solid var(--btn-border); color: var(--text-main);
+      padding: 11px 12px; border-radius: 14px; font-size: 13px; font-weight: 600;
+      background: rgba(18, 18, 22, 0.72); border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     }
-    .live-preview-pill svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .live-preview-pill.full-span { grid-column: 1 / -1; }
+    .live-preview-pill svg { width: 17px; height: 17px; flex-shrink: 0; fill: currentColor; }
     }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
     .avatar {
@@ -1796,17 +1798,21 @@ body.mode-summer .terms-logout-btn:hover {
             count++;
             const pill = document.createElement('div');
             pill.className = 'live-preview-pill';
-            const realSvg = document.querySelector(`#btn-${k} svg`);
-            if (realSvg) pill.appendChild(realSvg.cloneNode(true));
+            const realBtn = document.querySelector(`.card a[id*="${k}"], .card a[data-platform="${k}"], .card a[class*="${k}"]`);
+            const realSvg = realBtn ? realBtn.querySelector('svg') : null;
+            if (realSvg) {
+              pill.appendChild(realSvg.cloneNode(true));
+            }
             const txt = document.createElement('span');
             txt.textContent = labels[k];
             pill.appendChild(txt);
             socEl.appendChild(pill);
           }
         });
+        if (count === 1) socEl.firstElementChild?.classList.add('full-span');
         if (count === 0) {
           const emptyPill = document.createElement('div');
-          emptyPill.className = 'live-preview-pill';
+          emptyPill.className = 'live-preview-pill full-span';
           emptyPill.style.opacity = '0.55';
           emptyPill.textContent = 'Кнопки соцсетей появятся здесь';
           socEl.appendChild(emptyPill);
