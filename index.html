@@ -552,7 +552,38 @@ body.mode-summer .terms-logout-btn:hover {
     .discord { color: #5865F2; } .discord:hover { border-color: #5865F2; box-shadow: 0 4px 15px rgba(88, 101, 242, 0.25); }
     .telegram { color: #26A5E4; } .telegram:hover { border-color: #26A5E4; box-shadow: 0 4px 15px rgba(38, 165, 228, 0.3); }
     .twitch { color: #9146FF; } .twitch:hover { border-color: #9146FF; box-shadow: 0 4px 15px rgba(145, 70, 255, 0.3); }
-    .tiktok { color: #ff0050; } .tiktok:hover { border-color: #ff0050; box-shadow: 0 4px 15px rgba(255, 0, 80, 0.3); }
+    .tiktok { color: #ffffff; } .tiktok:hover { border-color: #00f2fe; box-shadow: -2px 0 10px rgba(0, 242, 254, 0.35), 2px 0 10px rgba(255, 0, 80, 0.35); }
+
+    /* Красивые кастомные селекты тем и сезонов */
+    .custom-select-wrap { position: relative; width: 100%; }
+    .custom-select-btn {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--btn-border); background: rgba(0, 0, 0, 0.32);
+      color: var(--text-main); font-family: inherit; font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; text-align: left; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .custom-select-btn:hover { background: var(--btn-hover); border-color: rgba(var(--shot-rgb), 0.5); }
+    .custom-select-arrow { font-size: 10px; opacity: 0.7; transition: transform 0.25s ease; }
+    .custom-select-wrap.open .custom-select-arrow { transform: rotate(180deg); }
+    .custom-select-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 60;
+      background: #141418; border: 1px solid var(--card-border); border-radius: 12px;
+      padding: 5px; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      max-height: 220px; overflow-y: auto;
+      opacity: 0; visibility: hidden; transform: translateY(-6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+    .custom-select-wrap.open .custom-select-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+    .custom-select-item {
+      width: 100%; padding: 8px 10px; border: none; border-radius: 8px;
+      background: transparent; color: var(--text-main); font-family: inherit; font-size: 12.5px;
+      display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left;
+      transition: background 0.15s ease;
+    }
+    .custom-select-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .custom-select-item.active { background: rgba(var(--shot-rgb), 0.18); color: rgb(var(--shot-rgb)); font-weight: 700; }
+    .cs-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.25); }
     .spotify { color: #1DB954; } .spotify:hover { border-color: #1DB954; box-shadow: 0 4px 15px rgba(29, 185, 84, 0.3); }
     .vk { color: #0077FF; } .vk:hover { border-color: #0077FF; box-shadow: 0 4px 15px rgba(0, 119, 255, 0.3); }
     .github { color: #e4e4e7; } .github:hover { border-color: #e4e4e7; box-shadow: 0 4px 15px rgba(228, 228, 231, 0.25); }
@@ -1051,22 +1082,38 @@ body.mode-summer .terms-logout-btn:hover {
         <div class="creator-field">
           <label>Фиксированная тема страницы для этой визитки</label>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <select id="inp-fixed-theme" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--btn-border); background: rgba(0,0,0,0.32); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
-              <option value="">По выбору зрителя (не фиксировать)</option>
-              <option value="dark">Тёмная (стандарт)</option>
-              <option value="crimson">Красная (Crimson)</option>
-              <option value="emerald">Изумрудная (Emerald)</option>
-              <option value="ocean">Синяя (Ocean)</option>
-              <option value="amethyst">Фиолетовая (Amethyst)</option>
-              <option value="amber">Золотая (Amber)</option>
-              <option value="light">Светлая (Light)</option>
-            </select>
-            <select id="inp-fixed-mode" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--btn-border); background: rgba(0,0,0,0.32); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
-              <option value="">Сезон: по выбору зрителя</option>
-              <option value="default">Сезон: Обычный</option>
-              <option value="summer">Сезон: Лето ☀️</option>
-              <option value="winter">Сезон: Зима ❄️</option>
-            </select>
+            <div class="custom-select-wrap" id="cs-theme-wrap">
+              <input type="hidden" id="inp-fixed-theme" value="">
+              <button type="button" class="custom-select-btn" id="cs-theme-btn">
+                <span id="cs-theme-label">По выбору зрителя</span>
+                <span class="custom-select-arrow">▼</span>
+              </button>
+              <div class="custom-select-menu" id="cs-theme-menu">
+                <button type="button" class="custom-select-item active" data-val=""><span class="cs-dot" style="background: transparent;"></span>По выбору зрителя</button>
+                <button type="button" class="custom-select-item" data-val="default"><span class="cs-dot" style="background: #09090b;"></span>Чёрная (Obsidian)</button>
+                <button type="button" class="custom-select-item" data-val="theme-slate"><span class="cs-dot" style="background: #64748b;"></span>Холодный графит</button>
+                <button type="button" class="custom-select-item" data-val="theme-midnight"><span class="cs-dot" style="background: #0284c7;"></span>Ночной сапфир</button>
+                <button type="button" class="custom-select-item" data-val="theme-emerald"><span class="cs-dot" style="background: #059669;"></span>Тёмный изумруд</button>
+                <button type="button" class="custom-select-item" data-val="theme-amethyst"><span class="cs-dot" style="background: #7c3aed;"></span>Тёмный аметист</button>
+                <button type="button" class="custom-select-item" data-val="theme-crimson"><span class="cs-dot" style="background: #e11d48;"></span>Тёмный рубин</button>
+                <button type="button" class="custom-select-item" data-val="theme-amber"><span class="cs-dot" style="background: #d97706;"></span>Тёплый янтарь</button>
+                <button type="button" class="custom-select-item" data-val="theme-mocha"><span class="cs-dot" style="background: #8c6249;"></span>Тёмный мокко</button>
+              </div>
+            </div>
+
+            <div class="custom-select-wrap" id="cs-mode-wrap">
+              <input type="hidden" id="inp-fixed-mode" value="">
+              <button type="button" class="custom-select-btn" id="cs-mode-btn">
+                <span id="cs-mode-label">Сезон: по выбору зрителя</span>
+                <span class="custom-select-arrow">▼</span>
+              </button>
+              <div class="custom-select-menu" id="cs-mode-menu">
+                <button type="button" class="custom-select-item active" data-val="">Сезон: по выбору зрителя</button>
+                <button type="button" class="custom-select-item" data-val="mode-default">✨ Сезон: Обычный</button>
+                <button type="button" class="custom-select-item" data-val="mode-summer">☀️ Сезон: Лето</button>
+                <button type="button" class="custom-select-item" data-val="mode-winter">❄️ Сезон: Зима</button>
+              </div>
+            </div>
           </div>
         </div>
         
@@ -1530,6 +1577,13 @@ body.mode-summer .terms-logout-btn:hover {
     guideToggleBtn.addEventListener('click', () => {
       guideBox.classList.toggle('open');
     });
+        const socialGuideBox = document.getElementById('social-guide-box');
+    const socialGuideToggleBtn = document.getElementById('social-guide-toggle-btn');
+    if (socialGuideBox && socialGuideToggleBtn) {
+      socialGuideToggleBtn.addEventListener('click', () => {
+        socialGuideBox.classList.toggle('open');
+      });
+    }
 
     const DB_URL = 'https://escurbio-default-rtdb.europe-west1.firebasedatabase.app';
 
@@ -1744,15 +1798,76 @@ body.mode-summer .terms-logout-btn:hover {
       reader.readAsDataURL(file);
     });
     let uploadedCardBgData = '';
+    const DEFAULT_USER_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='64' fill='%23cccccc'/%3E%3Ccircle cx='64' cy='47' r='22' fill='%23ffffff'/%3E%3Cpath d='M25 112c5-21 21-33 39-33s34 12 39 33a64 64 0 0 1-78 0z' fill='%23ffffff'/%3E%3C/svg%3E";
+
     const PREVIEW_THEME_COLORS = {
-      dark:     { bg: 'rgba(18, 18, 22, 0.82)',    border: 'rgba(255, 255, 255, 0.14)', text: '#ffffff', sub: 'rgba(255,255,255,0.65)', accent: '255, 255, 255' },
-      crimson:  { bg: 'rgba(28, 10, 14, 0.82)',    border: 'rgba(244, 63, 94, 0.35)',   text: '#fff1f2', sub: 'rgba(255,228,230,0.7)',  accent: '244, 63, 94' },
-      emerald:  { bg: 'rgba(8, 26, 20, 0.82)',     border: 'rgba(16, 185, 129, 0.35)',  text: '#ecfdf5', sub: 'rgba(209,250,229,0.7)',  accent: '16, 185, 129' },
-      ocean:    { bg: 'rgba(10, 20, 36, 0.82)',    border: 'rgba(59, 130, 246, 0.35)',  text: '#eff6ff', sub: 'rgba(219,234,254,0.7)',  accent: '59, 130, 246' },
-      amethyst: { bg: 'rgba(22, 12, 36, 0.82)',    border: 'rgba(168, 85, 247, 0.35)',  text: '#faf5ff', sub: 'rgba(243,232,255,0.7)',  accent: '168, 85, 247' },
-      amber:    { bg: 'rgba(30, 20, 8, 0.82)',     border: 'rgba(245, 158, 11, 0.35)',  text: '#fffbeb', sub: 'rgba(254,243,199,0.7)',  accent: '245, 158, 11' },
-      light:    { bg: 'rgba(255, 255, 255, 0.86)', border: 'rgba(15, 23, 42, 0.14)',   text: '#0f172a', sub: 'rgba(15,23,42,0.65)',    accent: '59, 130, 246' }
+      default:          { bg: 'rgba(16, 16, 20, 0.82)',  border: 'rgba(255, 255, 255, 0.1)',   accent: '212, 212, 216' },
+      'theme-slate':    { bg: 'rgba(22, 27, 34, 0.82)',  border: 'rgba(148, 163, 184, 0.22)', accent: '148, 163, 184' },
+      'theme-midnight': { bg: 'rgba(14, 23, 41, 0.82)',  border: 'rgba(56, 189, 248, 0.22)',  accent: '56, 189, 248' },
+      'theme-emerald':  { bg: 'rgba(12, 28, 23, 0.82)',  border: 'rgba(52, 211, 153, 0.22)',  accent: '52, 211, 153' },
+      'theme-amethyst': { bg: 'rgba(21, 15, 36, 0.82)',  border: 'rgba(167, 139, 250, 0.22)', accent: '167, 139, 250' },
+      'theme-crimson':  { bg: 'rgba(28, 13, 17, 0.82)',  border: 'rgba(251, 113, 133, 0.22)', accent: '251, 113, 133' },
+      'theme-amber':    { bg: 'rgba(28, 21, 11, 0.82)',  border: 'rgba(251, 191, 36, 0.22)',  accent: '251, 191, 36' },
+      'theme-mocha':    { bg: 'rgba(24, 19, 16, 0.82)',  border: 'rgba(214, 180, 156, 0.22)', accent: '214, 180, 156' }
     };
+
+    function setupCustomSelect(wrapId, btnId, menuId, inputId, labelId) {
+      const wrap = document.getElementById(wrapId);
+      const btn = document.getElementById(btnId);
+      const menu = document.getElementById(menuId);
+      const hidden = document.getElementById(inputId);
+      const label = document.getElementById(labelId);
+      if (!wrap || !btn || !menu || !hidden || !label) return;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wasOpen = wrap.classList.contains('open');
+        document.querySelectorAll('.custom-select-wrap.open').forEach(w => w.classList.remove('open'));
+        if (!wasOpen) wrap.classList.add('open');
+      });
+
+      menu.querySelectorAll('.custom-select-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.stopPropagation();
+          hidden.value = item.dataset.val || '';
+          label.textContent = item.textContent.trim();
+          menu.querySelectorAll('.custom-select-item').forEach(i => i.classList.remove('active'));
+          item.classList.add('active');
+          wrap.classList.remove('open');
+          updateFullCardPreview();
+        });
+      });
+    }
+
+    setupCustomSelect('cs-theme-wrap', 'cs-theme-btn', 'cs-theme-menu', 'inp-fixed-theme', 'cs-theme-label');
+    setupCustomSelect('cs-mode-wrap', 'cs-mode-btn', 'cs-mode-menu', 'inp-fixed-mode', 'cs-mode-label');
+    document.addEventListener('click', () => {
+      document.querySelectorAll('.custom-select-wrap.open').forEach(w => w.classList.remove('open'));
+    });
+
+    function syncCustomSelectUI(wrapId, inputId, labelId) {
+      const wrap = document.getElementById(wrapId);
+      const hidden = document.getElementById(inputId);
+      const label = document.getElementById(labelId);
+      if (!wrap || !hidden || !label) return;
+      const val = hidden.value || '';
+      let matched = false;
+      wrap.querySelectorAll('.custom-select-item').forEach(item => {
+        const isMatch = (item.dataset.val || '') === val;
+        item.classList.toggle('active', isMatch);
+        if (isMatch) {
+          label.textContent = item.textContent.trim();
+          matched = true;
+        }
+      });
+      if (!matched) {
+        const first = wrap.querySelector('.custom-select-item');
+        if (first) {
+          first.classList.add('active');
+          label.textContent = first.textContent.trim();
+        }
+      }
+    }
 
     function updateFullCardPreview() {
       const box = document.getElementById('live-card-preview');
@@ -1789,18 +1904,16 @@ body.mode-summer .terms-logout-btn:hover {
         box.style.backgroundColor = tSpec.bg;
         box.style.borderColor = tSpec.border;
         box.style.boxShadow = `0 16px 40px rgba(${tSpec.accent}, 0.28)`;
-        if (nameEl) nameEl.style.color = bgSrc ? '#ffffff' : tSpec.text;
-        if (bioEl) bioEl.style.color = bgSrc ? 'rgba(255,255,255,0.82)' : tSpec.sub;
       } else {
         box.style.backgroundColor = '';
         box.style.borderColor = '';
         box.style.boxShadow = '';
-        if (nameEl) nameEl.style.color = bgSrc ? '#ffffff' : '';
-        if (bioEl) bioEl.style.color = bgSrc ? 'rgba(255,255,255,0.82)' : '';
       }
+      if (nameEl) nameEl.style.color = bgSrc ? '#ffffff' : '';
+      if (bioEl) bioEl.style.color = bgSrc ? 'rgba(255,255,255,0.82)' : '';
 
       const rawAva = (document.getElementById('inp-avatar')?.value || '').trim();
-      const avaSrc = uploadedAvatarData || (rawAva.startsWith('http') ? rawAva : DEFAULT_ESCUR.avatar);
+      const avaSrc = uploadedAvatarData || ((rawAva.startsWith('http') || rawAva.endsWith('.jpg') || rawAva.endsWith('.png')) ? rawAva : DEFAULT_USER_AVATAR);
       if (avaEl) avaEl.src = avaSrc;
 
       const nick = (document.getElementById('inp-name')?.value || '').trim() || 'User';
@@ -1827,22 +1940,23 @@ body.mode-summer .terms-logout-btn:hover {
           twitter: 'twitter', reddit: 'reddit', roblox: 'roblox', da: 'donationalerts'
         };
 
-        let activeKeys = Object.keys(classMap).filter(k => (document.getElementById('inp-' + k)?.value || '').trim() !== '');
+        const activeKeys = Object.keys(classMap).filter(k => (document.getElementById('inp-' + k)?.value || '').trim() !== '');
         if (activeKeys.length === 0) {
-          activeKeys = ['yt', 'steam', 'sc', 'ds'];
+          socEl.style.display = 'none';
+        } else {
+          socEl.style.display = 'flex';
+          activeKeys.forEach((k) => {
+            const cls = classMap[k];
+            const realBtn = document.querySelector(`.card .social-btn.${cls}`);
+            if (realBtn) {
+              const clone = realBtn.cloneNode(true);
+              clone.style.display = 'flex';
+              clone.removeAttribute('href');
+              clone.style.cursor = 'default';
+              socEl.appendChild(clone);
+            }
+          });
         }
-
-        activeKeys.forEach((k) => {
-          const cls = classMap[k];
-          const realBtn = document.querySelector(`.card .social-btn.${cls}`);
-          if (realBtn) {
-            const clone = realBtn.cloneNode(true);
-            clone.style.display = 'flex';
-            clone.removeAttribute('href');
-            clone.style.cursor = 'default';
-            socEl.appendChild(clone);
-          }
-        });
       }
     }
 
@@ -2042,7 +2156,7 @@ body.mode-summer .terms-logout-btn:hover {
         nameEl.textContent = activeNickName;
       }
       document.title = `${activeNickName} — визитка`;
-      avatarImg.src = data.avatar || DEFAULT_ESCUR.avatar;
+      avatarImg.src = data.avatar || DEFAULT_USER_AVATAR;
 
       const map = {
         youtube: data.yt, steam: data.steam, soundcloud: data.sc, discord: data.ds,
@@ -2139,6 +2253,8 @@ body.mode-summer .terms-logout-btn:hover {
       document.getElementById('card-bg-dim-val').textContent = '50%';
       document.getElementById('inp-fixed-theme').value = '';
       document.getElementById('inp-fixed-mode').value = '';
+            syncCustomSelectUI('cs-theme-wrap', 'inp-fixed-theme', 'cs-theme-label');
+      syncCustomSelectUI('cs-mode-wrap', 'inp-fixed-mode', 'cs-mode-label');
       Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
         const inp = document.getElementById('inp-' + key);
         if (inp) inp.value = '';
@@ -2160,6 +2276,8 @@ body.mode-summer .terms-logout-btn:hover {
       document.getElementById('card-bg-dim-val').textContent = Math.round(dimVal * 100) + '%';
       document.getElementById('inp-fixed-theme').value = p.fixedTheme || '';
       document.getElementById('inp-fixed-mode').value = p.fixedMode || '';
+            syncCustomSelectUI('cs-theme-wrap', 'inp-fixed-theme', 'cs-theme-label');
+      syncCustomSelectUI('cs-mode-wrap', 'inp-fixed-mode', 'cs-mode-label');
       Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
         const inp = document.getElementById('inp-' + key);
         if (inp) {
