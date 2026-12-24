@@ -1859,11 +1859,21 @@ body.mode-summer .terms-logout-btn:hover {
       listHint.textContent = '';
       modalListContainer.innerHTML = '';
 
-      if (savedProfiles.length === 0) {
-        modalListContainer.innerHTML = '<div class="empty-msg">У тебя пока нет созданных визиток в этом браузере. Нажми «+ Создать» или выбери «Шаблоны».</div>';
+      const isCreator = window.isEscurAdmin && window.isEscurAdmin();
+      if (isCreator) {
+        savedProfiles = [];
+        persistLocalState();
+        modalListContainer.innerHTML = '<div class="empty-msg">У тебя официальная визитка создателя <b>ESCUR ✓</b>. Чужие визитки можно менять через «Доступные визитки» → «Изменить (Админ)».</div>';
+        overlay.classList.add('open');
         return;
       }
 
+      if (savedProfiles.length === 0) {
+        modalListContainer.innerHTML = '<div class="empty-msg">У тебя пока нет созданных визиток в этом браузере. Нажми «+ Создать» или выбери «Шаблоны».</div>';
+        overlay.classList.add('open');
+        return;
+      }
+        
       savedProfiles.forEach((p) => {
         const row = document.createElement('div');
         row.className = 'profile-item';
@@ -2115,7 +2125,8 @@ body.mode-summer .terms-logout-btn:hover {
       try {
         const savedCard = await saveCardToCloud(profileData, ownerKey);
         const currentUserKey = JSON.parse(localStorage.getItem('escur_auth_user') || 'null')?.userKey;
-        const isMine = !savedCard.ownerUserKey || savedCard.ownerUserKey === currentUserKey;
+        const isMine = (!savedCard.ownerUserKey || savedCard.ownerUserKey === currentUserKey) && !isAdminEdit;
+
         if (isMine) {
           myOwnedKeys[cardId] = ownerKey;
           const idx = savedProfiles.findIndex(item => item.id === cardId);
