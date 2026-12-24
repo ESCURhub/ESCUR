@@ -487,10 +487,7 @@ body.mode-summer .terms-logout-btn:hover {
       width: 26px; height: 22px; padding: 0; border: 1px solid var(--btn-border);
       border-radius: 6px; background: transparent; cursor: pointer;
     }
-    .live-card-preview-label {
-      font-size: 11px; font-weight: 600; color: var(--text-sub);
-      text-transform: uppercase; letter-spacing: 0.8px; align-self: flex-start;
-    }
+.live-card-preview-label {
     .live-card-preview {
       position: relative; width: 100%; max-width: 345px; text-align: center;
       background: var(--card-bg); border: 1px solid var(--card-border);
@@ -1186,8 +1183,6 @@ body.mode-summer .terms-logout-btn:hover {
             </div>
           </div>
         </div>
-        
-        </details>
 
         <div class="socials-grid" id="socialsPrefixGrid">
           <div class="creator-field"><label>YouTube</label><div class="social-prefix-box"><span class="social-prefix">youtube.com&#47;@</span><input type="text" id="inp-yt" placeholder="твой_ник"></div></div>
@@ -1842,7 +1837,18 @@ body.mode-summer .terms-logout-btn:hover {
       reader.readAsDataURL(file);
     });
     let uploadedCardBgData = '';
-    const DEFAULT_USER_AVATAR = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 128 128'><circle cx='64' cy='64' r='64' fill='%23cccccc'/><circle cx='64' cy='47' r='22' fill='%23ffffff'/><path d='M25 112c5-21 21-33 39-33s34 12 39 33a64 64 0 0 1-78 0z' fill='%23ffffff'/></svg>";
+    const DEFAULT_USER_AVATAR = "data:image/svg+xml;utf8,%3Csvg xmlns='http://w3.org' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='64' fill='%23cccccc'/%3E%3Ccircle cx='64' cy='47' r='22' fill='%23ffffff'/%3E%3Cpath d='M25 112c5-21 21-33 39-33s34 12 39 33a64 64 0 0 1-78 0z' fill='%23ffffff'/%3E%3C/svg%3E";
+
+    const PREVIEW_THEME_COLORS = {
+      default:          { bg: 'rgba(16, 16, 20, 0.82)',  border: 'rgba(255, 255, 255, 0.1)',   accent: '212, 212, 216' },
+      'theme-slate':    { bg: 'rgba(22, 27, 34, 0.82)',  border: 'rgba(148, 163, 184, 0.22)', accent: '148, 163, 184' },
+      'theme-midnight': { bg: 'rgba(14, 23, 41, 0.82)',  border: 'rgba(56, 189, 248, 0.22)',  accent: '56, 189, 248' },
+      'theme-emerald':  { bg: 'rgba(12, 28, 23, 0.82)',  border: 'rgba(52, 211, 153, 0.22)',  accent: '52, 211, 153' },
+      'theme-amethyst': { bg: 'rgba(21, 15, 36, 0.82)',  border: 'rgba(167, 139, 250, 0.22)', accent: '167, 139, 250' },
+      'theme-crimson':  { bg: 'rgba(28, 13, 17, 0.82)',  border: 'rgba(251, 113, 133, 0.22)', accent: '251, 113, 133' },
+      'theme-amber':    { bg: 'rgba(28, 21, 11, 0.82)',  border: 'rgba(251, 191, 36, 0.22)',  accent: '251, 191, 36' },
+      'theme-mocha':    { bg: 'rgba(24, 19, 16, 0.82)',  border: 'rgba(214, 180, 156, 0.22)', accent: '214, 180, 156' }
+    };
 
     function hexToRgba(hex, alpha) {
       const clean = (hex || '#09090b').replace('#', '');
@@ -2371,6 +2377,14 @@ body.mode-summer .terms-logout-btn:hover {
       document.getElementById('inp-fixed-mode').value = '';
             syncCustomSelectUI('cs-theme-wrap', 'inp-fixed-theme', 'cs-theme-label');
       syncCustomSelectUI('cs-mode-wrap', 'inp-fixed-mode', 'cs-mode-label');
+      document.getElementById('inp-btn-color').value = '#09090b';
+      document.getElementById('inp-btn-color-picker').value = '#09090b';
+      document.getElementById('inp-btn-dim').value = 0.55;
+      document.getElementById('btn-dim-val').textContent = '55%';
+      document.getElementById('inp-text-color').value = '#ffffff';
+      document.getElementById('inp-text-color-picker').value = '#ffffff';
+      document.getElementById('inp-text-dim').value = 0.65;
+      document.getElementById('text-dim-val').textContent = '65%';
       Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
         const inp = document.getElementById('inp-' + key);
         if (inp) inp.value = '';
@@ -2394,6 +2408,19 @@ body.mode-summer .terms-logout-btn:hover {
       document.getElementById('inp-fixed-mode').value = p.fixedMode || '';
             syncCustomSelectUI('cs-theme-wrap', 'inp-fixed-theme', 'cs-theme-label');
       syncCustomSelectUI('cs-mode-wrap', 'inp-fixed-mode', 'cs-mode-label');
+            const bCol = p.btnColor || '#09090b';
+      const bDim = p.btnDim ?? 0.55;
+      document.getElementById('inp-btn-color').value = bCol;
+      document.getElementById('inp-btn-color-picker').value = bCol;
+      document.getElementById('inp-btn-dim').value = bDim;
+      document.getElementById('btn-dim-val').textContent = Math.round(bDim * 100) + '%';
+
+      const tCol = p.textColor || '#ffffff';
+      const tDim = p.textDim ?? 0.65;
+      document.getElementById('inp-text-color').value = tCol;
+      document.getElementById('inp-text-color-picker').value = tCol;
+      document.getElementById('inp-text-dim').value = tDim;
+      document.getElementById('text-dim-val').textContent = Math.round(tDim * 100) + '%';
       Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
         const inp = document.getElementById('inp-' + key);
         if (inp) {
@@ -2451,7 +2478,7 @@ body.mode-summer .terms-logout-btn:hover {
         row.className = 'profile-item';
         row.innerHTML = `
           <div class="profile-item-info">
-            <img class="profile-item-ava" src="${p.avatar || DEFAULT_ESCUR.avatar}" alt="">
+            <img class="profile-item-ava" src="${p.avatar || DEFAULT_USER_AVATAR}" alt="">
             <div class="profile-item-texts">
               <div class="profile-item-name">${p.name}</div>
               <div class="profile-item-sub">${p.bio || 'Твоя визитка'}</div>
@@ -2551,7 +2578,7 @@ body.mode-summer .terms-logout-btn:hover {
         row.className = 'profile-item';
         row.innerHTML = `
           <div class="profile-item-info">
-            <img class="profile-item-ava" src="${p.avatar || DEFAULT_ESCUR.avatar}" alt="">
+            <img class="profile-item-ava" src="${p.avatar || DEFAULT_USER_AVATAR}" alt="">
             <div class="profile-item-texts">
               <div class="profile-item-name">${p.name}${isOfficial ? '<span class="creator-badge">✓<span class="creator-tooltip"><strong>Создатель</strong><span>Официальный профиль автора и разработчика сайта</span></span></span>' : ''}</div>
               <div class="profile-item-sub">${p.bio || (isOfficial ? 'Официальная визитка ESCUR' : 'Визитка пользователя')}</div>
