@@ -450,8 +450,16 @@ body.mode-summer .terms-logout-btn:hover {
     }
     .card {
       position: relative; width: 100%; text-align: center; background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 20px; padding: 36px 24px 28px; backdrop-filter: blur(14px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+      border-radius: 28px; padding: 36px 24px 28px; backdrop-filter: blur(14px); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+      overflow: hidden; background-size: cover; background-position: center; background-repeat: no-repeat;
     }
+    .card.has-custom-bg::before {
+      content: ""; position: absolute; inset: 0;
+      background: rgba(0, 0, 0, var(--card-bg-dim, 0.50));
+      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      z-index: 0; pointer-events: none;
+    }
+    .card > * { position: relative; z-index: 1; }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
     .avatar {
       width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--avatar-bg);
@@ -928,12 +936,49 @@ body.mode-summer .terms-logout-btn:hover {
           <label>Discord ID (для живой игры/статуса — см. гайд выше)</label>
           <input type="text" id="inp-discord-id" placeholder="Например: 988740247158390864">
         </div>
-
+        
         <div class="creator-field">
-          <label>Описание под ником (если пусто — напишется твой ник)</label>
-          <input type="text" id="inp-bio" placeholder="Например: Крутой поцык" maxlength="45">
+          <label>Описание под ником (если указан Discord ID и вы зашли на сервер — писать не надо, покажется ваша игра/статус)</label>
+          <input type="text" id="inp-bio" placeholder="Необязательно, если подключён Discord" maxlength="45">
         </div>
 
+        <div class="creator-field">
+          <label>Фон внутри самой карточки (необязательно — ссылка или фото с ПК)</label>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="text" id="inp-card-bg" placeholder="https://... или загрузи файл →">
+            <label for="inp-card-bg-file" class="p-mini-btn" style="cursor: pointer; white-space: nowrap; padding: 9px 12px;">📁 С ПК</label>
+            <input type="file" id="inp-card-bg-file" accept="image/*" style="display: none;">
+            <button type="button" id="clear-card-bg-btn" class="p-mini-btn del" title="Убрать фон" style="padding: 9px 11px;">✕</button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--text-sub);">
+            <span>Затемнение фона:</span>
+            <input type="range" id="inp-card-bg-dim" min="0.15" max="0.85" step="0.05" value="0.50" style="flex: 1; accent-color: rgb(var(--shot-rgb)); cursor: pointer;">
+            <span id="card-bg-dim-val">50%</span>
+          </div>
+        </div>
+
+        <div class="creator-field">
+          <label>Фиксированная тема страницы для этой визитки</label>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <select id="inp-fixed-theme" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--btn-border); background: rgba(0,0,0,0.32); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
+              <option value="">По выбору зрителя (не фиксировать)</option>
+              <option value="dark">Тёмная (стандарт)</option>
+              <option value="crimson">Красная (Crimson)</option>
+              <option value="emerald">Изумрудная (Emerald)</option>
+              <option value="ocean">Синяя (Ocean)</option>
+              <option value="amethyst">Фиолетовая (Amethyst)</option>
+              <option value="amber">Золотая (Amber)</option>
+              <option value="light">Светлая (Light)</option>
+            </select>
+            <select id="inp-fixed-mode" style="width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--btn-border); background: rgba(0,0,0,0.32); color: var(--text-main); font-family: inherit; font-size: 13px; outline: none;">
+              <option value="">Сезон: по выбору зрителя</option>
+              <option value="default">Сезон: Обычный</option>
+              <option value="summer">Сезон: Лето ☀️</option>
+              <option value="winter">Сезон: Зима ❄️</option>
+            </select>
+          </div>
+        </div>
+        
         <div class="guide-box" id="social-guide-box">
           <button class="guide-toggle" id="social-guide-toggle-btn" type="button">
             <span>📖 Гайд: где найти свой ник или ID для каждой соцсети</span>
@@ -1586,30 +1631,6 @@ body.mode-summer .terms-logout-btn:hover {
       });
     });
    
-      function fillFormFields(p, isTemplate = false) {
-      editingProfileId = isTemplate ? null : p.id;
-      uploadedAvatarData = p.avatar && p.avatar.startsWith('data:') ? p.avatar : '';
-      document.getElementById('inp-name').value = isTemplate ? `${p.name} (копия)` : (p.name || '');
-      document.getElementById('inp-avatar').value = uploadedAvatarData ? 'Загружено с ПК ✓' : (p.avatar || '');
-      document.getElementById('inp-discord-id').value = p.discordId || '';
-      document.getElementById('inp-bio').value = p.bio || '';
-      Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
-        const inp = document.getElementById('inp-' + key);
-        if (inp) {
-          const clean = extractSocialHandle(key, p[key] || '');
-          inp.value = clean === '__PHISHING__' ? '' : clean;
-        }
-      });
-    }
-
-    const socialGuideBox = document.getElementById('social-guide-box');
-    const socialGuideBtn = document.getElementById('social-guide-toggle-btn');
-    const socialGuideArrow = document.getElementById('social-guide-arrow');
-    if (socialGuideBtn && socialGuideBox) {
-      socialGuideBtn.addEventListener('click', () => {
-        socialGuideBox.classList.toggle('open');
-      });
-    }
 
     document.getElementById('inp-avatar-file').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
@@ -1630,6 +1651,45 @@ body.mode-summer .terms-logout-btn:hover {
       };
       reader.readAsDataURL(file);
     });
+        let uploadedCardBgData = '';
+    const cardBgDimInput = document.getElementById('inp-card-bg-dim');
+    const cardBgDimLabel = document.getElementById('card-bg-dim-val');
+    if (cardBgDimInput && cardBgDimLabel) {
+      cardBgDimInput.addEventListener('input', () => {
+        cardBgDimLabel.textContent = Math.round(parseFloat(cardBgDimInput.value) * 100) + '%';
+      });
+    }
+    const clearCardBgBtn = document.getElementById('clear-card-bg-btn');
+    if (clearCardBgBtn) {
+      clearCardBgBtn.addEventListener('click', () => {
+        uploadedCardBgData = '';
+        document.getElementById('inp-card-bg').value = '';
+        document.getElementById('inp-card-bg-file').value = '';
+      });
+    }
+    const cardBgFileInput = document.getElementById('inp-card-bg-file');
+    if (cardBgFileInput) {
+      cardBgFileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const maxW = 900;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            uploadedCardBgData = canvas.toDataURL('image/jpeg', 0.82);
+            document.getElementById('inp-card-bg').value = 'Загружено с ПК ✓';
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
     const statusColors = {
       online: { color: '#22c55e', text: 'В сети' },
       idle: { color: '#eab308', text: 'Не активен' },
@@ -1738,7 +1798,20 @@ body.mode-summer .terms-logout-btn:hover {
       if (!data) return;
       hubWrapper.style.display = 'none';
       cardWrapper.style.display = 'block';
-
+      const cardEl = document.querySelector('.card');
+      if (cardEl) {
+        if (data.cardBg) {
+          cardEl.style.backgroundImage = `url("${data.cardBg}")`;
+          cardEl.style.setProperty('--card-bg-dim', data.cardBgDim ?? 0.50);
+          cardEl.classList.add('has-custom-bg');
+        } else {
+          cardEl.style.backgroundImage = '';
+          cardEl.classList.remove('has-custom-bg');
+        }
+      }
+      if (data.fixedTheme && typeof applyTheme === 'function') applyTheme(data.fixedTheme, false);
+      if (data.fixedMode && typeof applyMode === 'function') applyMode(data.fixedMode, false);
+      
       const nameEl = document.querySelector('.card h1');
       const avatarImg = document.querySelector('.card .avatar img');
       activeNickName = data.name || 'ESCUR';
@@ -1830,7 +1903,49 @@ body.mode-summer .terms-logout-btn:hover {
       clearForm();
       overlay.classList.remove('open');
     }
+    function clearForm() {
+      editingProfileId = null;
+      uploadedAvatarData = '';
+      uploadedCardBgData = '';
+      document.getElementById('inp-name').value = '';
+      document.getElementById('inp-avatar').value = '';
+      document.getElementById('inp-avatar-file').value = '';
+      document.getElementById('inp-discord-id').value = '';
+      document.getElementById('inp-bio').value = '';
+      document.getElementById('inp-card-bg').value = '';
+      document.getElementById('inp-card-bg-file').value = '';
+      document.getElementById('inp-card-bg-dim').value = 0.50;
+      document.getElementById('card-bg-dim-val').textContent = '50%';
+      document.getElementById('inp-fixed-theme').value = '';
+      document.getElementById('inp-fixed-mode').value = '';
+      Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
+        const inp = document.getElementById('inp-' + key);
+        if (inp) inp.value = '';
+      });
+    }
 
+    function fillFormFields(p, isTemplate = false) {
+      editingProfileId = isTemplate ? null : p.id;
+      uploadedAvatarData = p.avatar && p.avatar.startsWith('data:') ? p.avatar : '';
+      document.getElementById('inp-name').value = isTemplate ? `${p.name} (копия)` : (p.name || '');
+      document.getElementById('inp-avatar').value = uploadedAvatarData ? 'Загружено с ПК ✓' : (p.avatar || '');
+      document.getElementById('inp-discord-id').value = p.discordId || '';
+      document.getElementById('inp-bio').value = p.bio || '';
+      uploadedCardBgData = p.cardBg && p.cardBg.startsWith('data:') ? p.cardBg : '';
+      document.getElementById('inp-card-bg').value = uploadedCardBgData ? 'Загружено с ПК ✓' : (p.cardBg || '');
+      const dimVal = p.cardBgDim ?? 0.50;
+      document.getElementById('inp-card-bg-dim').value = dimVal;
+      document.getElementById('card-bg-dim-val').textContent = Math.round(dimVal * 100) + '%';
+      document.getElementById('inp-fixed-theme').value = p.fixedTheme || '';
+      document.getElementById('inp-fixed-mode').value = p.fixedMode || '';
+      Object.keys(SOCIAL_CLEAN_RULES).forEach((key) => {
+        const inp = document.getElementById('inp-' + key);
+        if (inp) {
+          const clean = extractSocialHandle(key, p[key] || '');
+          inp.value = clean === '__PHISHING__' ? '' : clean;
+        }
+      });
+    }
     function openFormModal(modeTitle, submitText, profileObj = null, asTemplate = false) {
       closeAllSwitchers();
       modalMainTitle.textContent = modeTitle;
@@ -2113,12 +2228,19 @@ body.mode-summer .terms-logout-btn:hover {
         builtSocials[key] = safeUrl;
       }
 
+      const rawCardBg = document.getElementById('inp-card-bg').value.trim();
+      const finalCardBg = uploadedCardBgData || (rawCardBg.startsWith('http') ? rawCardBg : '');
+
       const profileData = {
         id: cardId,
         name: document.getElementById('inp-name').value.trim() || 'User',
         avatar: uploadedAvatarData || ((rawAvatar.startsWith('http') || rawAvatar.endsWith('.jpg') || rawAvatar.endsWith('.png')) ? rawAvatar : ''),
         discordId: document.getElementById('inp-discord-id').value.trim(),
         bio: document.getElementById('inp-bio').value.trim(),
+        cardBg: finalCardBg,
+        cardBgDim: parseFloat(document.getElementById('inp-card-bg-dim').value || '0.50'),
+        fixedTheme: document.getElementById('inp-fixed-theme').value,
+        fixedMode: document.getElementById('inp-fixed-mode').value,
         ...builtSocials
       };
 
