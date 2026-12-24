@@ -455,68 +455,64 @@ body.mode-summer .terms-logout-btn:hover {
     }
     .card.has-custom-bg::before {
       content: ""; position: absolute; inset: 0;
-      background: rgba(0, 0, 0, var(--card-bg-dim, 0.50));
-      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      background: rgba(0, 0, 0, var(--card-bg-dim, 0.45));
+      backdrop-filter: blur(var(--card-bg-blur, 2px));
+      -webkit-backdrop-filter: blur(var(--card-bg-blur, 2px));
       z-index: 0; pointer-events: none;
     }
     .card > * { position: relative; z-index: 1; }
-        #inp-card-bg-dim {
+    #inp-card-bg-dim, #inp-card-bg-blur {
       -webkit-appearance: none; appearance: none; height: 6px; border-radius: 99px;
       background: rgba(255, 255, 255, 0.14); outline: none; cursor: pointer;
     }
-    #inp-card-bg-dim::-webkit-slider-thumb {
+    #inp-card-bg-dim::-webkit-slider-thumb, #inp-card-bg-blur::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
       background: rgb(var(--shot-rgb)); border: 2px solid #ffffff;
       box-shadow: 0 0 10px rgba(var(--shot-rgb), 0.7); cursor: grab;
       transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
     }
-    #inp-card-bg-dim::-webkit-slider-thumb:hover {
+    #inp-card-bg-dim::-webkit-slider-thumb:hover, #inp-card-bg-blur::-webkit-slider-thumb:hover {
       transform: scale(1.18); box-shadow: 0 0 14px rgba(var(--shot-rgb), 0.95);
     }
-    #inp-card-bg-dim::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.08); }
 
     .live-card-preview-wrap {
-      margin-top: 12px; padding: 14px; border-radius: 18px;
+      margin-top: 14px; padding: 16px; border-radius: 18px;
       border: 1px dashed var(--btn-border); background: rgba(0, 0, 0, 0.22);
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
     .live-card-preview-label {
       font-size: 11px; font-weight: 600; color: var(--text-sub);
       text-transform: uppercase; letter-spacing: 0.8px; align-self: flex-start;
     }
     .live-card-preview {
-      position: relative; width: 100%; max-width: 340px; text-align: center;
+      position: relative; width: 100%; max-width: 295px; text-align: center;
       background: var(--card-bg); border: 1px solid var(--card-border);
-      border-radius: 24px; padding: 24px 18px 20px; overflow: hidden;
+      border-radius: 28px; padding: 30px 20px 24px; overflow: hidden;
       background-size: cover; background-position: center; background-repeat: no-repeat;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .live-card-preview-dim {
-      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.50);
+      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45);
       backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
       opacity: 0; pointer-events: none; z-index: 0;
-      transition: background 0.08s linear, opacity 0.2s ease;
     }
     .live-card-preview.has-bg .live-card-preview-dim { opacity: 1; }
     .live-card-preview > *:not(.live-card-preview-dim) { position: relative; z-index: 1; }
     .live-preview-ava {
-      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
-      border: 2px solid var(--card-border); margin: 0 auto 10px; display: block;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      width: 82px; height: 82px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--card-border); margin: 0 auto 12px; display: block;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
-    .live-preview-name {
-      font-size: 19px; font-weight: 800; color: var(--text-main); margin-bottom: 4px;
-    }
-    .live-preview-bio {
-      font-size: 12px; color: var(--text-sub); margin-bottom: 14px;
-    }
-    .live-preview-socials {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
-    }
+    .live-preview-name { font-size: 21px; font-weight: 800; color: var(--text-main); margin-bottom: 4px; }
+    .live-preview-bio { font-size: 12.5px; color: var(--text-sub); margin-bottom: 16px; }
+    .live-preview-socials { display: flex; flex-direction: column; gap: 8px; }
     .live-preview-pill {
-      padding: 6px 11px; border-radius: 10px; font-size: 11px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 14px; border-radius: 14px; font-size: 13px; font-weight: 600;
       background: var(--btn-bg); border: 1px solid var(--btn-border); color: var(--text-main);
+    }
+    .live-preview-pill svg { width: 16px; height: 16px; flex-shrink: 0; }
     }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
     .avatar {
@@ -1009,9 +1005,14 @@ body.mode-summer .terms-logout-btn:hover {
             <button type="button" id="clear-card-bg-btn" class="p-mini-btn del" title="Убрать фон" style="padding: 9px 11px;">✕</button>
           </div>
           <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--text-sub);">
-            <span>Затемнение фона:</span>
-            <input type="range" id="inp-card-bg-dim" min="0" max="0.90" step="0.01" value="0.50" style="flex: 1;">
-            <span id="card-bg-dim-val" style="min-width: 38px; text-align: right; font-weight: 700; color: var(--text-main);">50%</span>
+            <span style="min-width: 112px;">Затемнение фона:</span>
+            <input type="range" id="inp-card-bg-dim" min="0" max="0.90" step="0.01" value="0.45" style="flex: 1;">
+            <span id="card-bg-dim-val" style="min-width: 38px; text-align: right; font-weight: 700; color: var(--text-main);">45%</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--text-sub);">
+            <span style="min-width: 112px;">Размытие фона:</span>
+            <input type="range" id="inp-card-bg-blur" min="0" max="20" step="1" value="2" style="flex: 1;">
+            <span id="card-bg-blur-val" style="min-width: 38px; text-align: right; font-weight: 700; color: var(--text-main);">2px</span>
           </div>
 
           <div class="live-card-preview-wrap">
@@ -1741,13 +1742,18 @@ body.mode-summer .terms-logout-btn:hover {
       const socEl = document.getElementById('live-preview-socials');
       if (!box) return;
 
-      const dim = parseFloat(document.getElementById('inp-card-bg-dim')?.value || '0.50');
+      const dim = parseFloat(document.getElementById('inp-card-bg-dim')?.value || '0.45');
+      const blurPx = parseInt(document.getElementById('inp-card-bg-blur')?.value || '2', 10);
       const rawBg = (document.getElementById('inp-card-bg')?.value || '').trim();
       const bgSrc = uploadedCardBgData || (rawBg.startsWith('http') ? rawBg : '');
       if (bgSrc) {
         box.style.backgroundImage = `url("${bgSrc}")`;
         box.classList.add('has-bg');
-        if (dimEl) dimEl.style.background = `rgba(0, 0, 0, ${dim})`;
+        if (dimEl) {
+          dimEl.style.background = `rgba(0, 0, 0, ${dim})`;
+          dimEl.style.backdropFilter = `blur(${blurPx}px)`;
+          dimEl.style.webkitBackdropFilter = `blur(${blurPx}px)`;
+        }
       } else {
         box.style.backgroundImage = '';
         box.classList.remove('has-bg');
@@ -1758,7 +1764,7 @@ body.mode-summer .terms-logout-btn:hover {
       if (tSpec) {
         box.style.backgroundColor = tSpec.bg;
         box.style.borderColor = tSpec.border;
-        box.style.boxShadow = `0 12px 32px rgba(${tSpec.accent}, 0.25)`;
+        box.style.boxShadow = `0 16px 40px rgba(${tSpec.accent}, 0.28)`;
         if (nameEl) nameEl.style.color = bgSrc ? '#ffffff' : tSpec.text;
         if (bioEl) bioEl.style.color = bgSrc ? 'rgba(255,255,255,0.82)' : tSpec.sub;
       } else {
@@ -1788,14 +1794,18 @@ body.mode-summer .terms-logout-btn:hover {
           const val = (document.getElementById('inp-' + k)?.value || '').trim();
           if (val) {
             count++;
-            const pill = document.createElement('span');
+            const pill = document.createElement('div');
             pill.className = 'live-preview-pill';
-            pill.textContent = labels[k];
+            const realSvg = document.querySelector(`#btn-${k} svg`);
+            if (realSvg) pill.appendChild(realSvg.cloneNode(true));
+            const txt = document.createElement('span');
+            txt.textContent = labels[k];
+            pill.appendChild(txt);
             socEl.appendChild(pill);
           }
         });
         if (count === 0) {
-          const emptyPill = document.createElement('span');
+          const emptyPill = document.createElement('div');
           emptyPill.className = 'live-preview-pill';
           emptyPill.style.opacity = '0.55';
           emptyPill.textContent = 'Кнопки соцсетей появятся здесь';
@@ -1809,6 +1819,14 @@ body.mode-summer .terms-logout-btn:hover {
     if (cardBgDimInput && cardBgDimLabel) {
       cardBgDimInput.addEventListener('input', () => {
         cardBgDimLabel.textContent = Math.round(parseFloat(cardBgDimInput.value) * 100) + '%';
+        updateFullCardPreview();
+      });
+    }
+    const cardBgBlurInput = document.getElementById('inp-card-bg-blur');
+    const cardBgBlurLabel = document.getElementById('card-bg-blur-val');
+    if (cardBgBlurInput && cardBgBlurLabel) {
+      cardBgBlurInput.addEventListener('input', () => {
+        cardBgBlurLabel.textContent = cardBgBlurInput.value + 'px';
         updateFullCardPreview();
       });
     }
@@ -1972,7 +1990,8 @@ body.mode-summer .terms-logout-btn:hover {
       if (cardEl) {
         if (data.cardBg) {
           cardEl.style.backgroundImage = `url("${data.cardBg}")`;
-          cardEl.style.setProperty('--card-bg-dim', data.cardBgDim ?? 0.50);
+          cardEl.style.setProperty('--card-bg-dim', data.cardBgDim ?? 0.45);
+          cardEl.style.setProperty('--card-bg-blur', (data.cardBgBlur ?? 2) + 'px');
           cardEl.classList.add('has-custom-bg');
         } else {
           cardEl.style.backgroundImage = '';
@@ -2410,7 +2429,8 @@ body.mode-summer .terms-logout-btn:hover {
         discordId: document.getElementById('inp-discord-id').value.trim(),
         bio: document.getElementById('inp-bio').value.trim(),
         cardBg: finalCardBg,
-        cardBgDim: parseFloat(document.getElementById('inp-card-bg-dim').value || '0.50'),
+        cardBgDim: parseFloat(document.getElementById('inp-card-bg-dim').value || '0.45'),
+        cardBgBlur: parseInt(document.getElementById('inp-card-bg-blur').value || '2', 10),
         fixedTheme: document.getElementById('inp-fixed-theme').value,
         fixedMode: document.getElementById('inp-fixed-mode').value,
         ...builtSocials
