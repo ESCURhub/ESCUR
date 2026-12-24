@@ -460,6 +460,64 @@ body.mode-summer .terms-logout-btn:hover {
       z-index: 0; pointer-events: none;
     }
     .card > * { position: relative; z-index: 1; }
+        #inp-card-bg-dim {
+      -webkit-appearance: none; appearance: none; height: 6px; border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14); outline: none; cursor: pointer;
+    }
+    #inp-card-bg-dim::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+      background: rgb(var(--shot-rgb)); border: 2px solid #ffffff;
+      box-shadow: 0 0 10px rgba(var(--shot-rgb), 0.7); cursor: grab;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+    }
+    #inp-card-bg-dim::-webkit-slider-thumb:hover {
+      transform: scale(1.18); box-shadow: 0 0 14px rgba(var(--shot-rgb), 0.95);
+    }
+    #inp-card-bg-dim::-webkit-slider-thumb:active { cursor: grabbing; transform: scale(1.08); }
+
+    .live-card-preview-wrap {
+      margin-top: 12px; padding: 14px; border-radius: 18px;
+      border: 1px dashed var(--btn-border); background: rgba(0, 0, 0, 0.22);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .live-card-preview-label {
+      font-size: 11px; font-weight: 600; color: var(--text-sub);
+      text-transform: uppercase; letter-spacing: 0.8px; align-self: flex-start;
+    }
+    .live-card-preview {
+      position: relative; width: 100%; max-width: 340px; text-align: center;
+      background: var(--card-bg); border: 1px solid var(--card-border);
+      border-radius: 24px; padding: 24px 18px 20px; overflow: hidden;
+      background-size: cover; background-position: center; background-repeat: no-repeat;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .live-card-preview-dim {
+      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.50);
+      backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+      opacity: 0; pointer-events: none; z-index: 0;
+      transition: background 0.08s linear, opacity 0.2s ease;
+    }
+    .live-card-preview.has-bg .live-card-preview-dim { opacity: 1; }
+    .live-card-preview > *:not(.live-card-preview-dim) { position: relative; z-index: 1; }
+    .live-preview-ava {
+      width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--card-border); margin: 0 auto 10px; display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+    .live-preview-name {
+      font-size: 19px; font-weight: 800; color: var(--text-main); margin-bottom: 4px;
+    }
+    .live-preview-bio {
+      font-size: 12px; color: var(--text-sub); margin-bottom: 14px;
+    }
+    .live-preview-socials {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+    }
+    .live-preview-pill {
+      padding: 6px 11px; border-radius: 10px; font-size: 11px; font-weight: 600;
+      background: var(--btn-bg); border: 1px solid var(--btn-border); color: var(--text-main);
+    }
     .avatar-wrapper { position: relative; width: 96px; height: 96px; margin: 0 auto 16px; }
     .avatar {
       width: 100%; height: 100%; border-radius: 50%; overflow: hidden; background: var(--avatar-bg);
@@ -950,10 +1008,21 @@ body.mode-summer .terms-logout-btn:hover {
             <input type="file" id="inp-card-bg-file" accept="image/*" style="display: none;">
             <button type="button" id="clear-card-bg-btn" class="p-mini-btn del" title="Убрать фон" style="padding: 9px 11px;">✕</button>
           </div>
-          <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--text-sub);">
+          <div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; color: var(--text-sub);">
             <span>Затемнение фона:</span>
-            <input type="range" id="inp-card-bg-dim" min="0.15" max="0.85" step="0.05" value="0.50" style="flex: 1; accent-color: rgb(var(--shot-rgb)); cursor: pointer;">
-            <span id="card-bg-dim-val">50%</span>
+            <input type="range" id="inp-card-bg-dim" min="0" max="0.90" step="0.01" value="0.50" style="flex: 1;">
+            <span id="card-bg-dim-val" style="min-width: 38px; text-align: right; font-weight: 700; color: var(--text-main);">50%</span>
+          </div>
+
+          <div class="live-card-preview-wrap">
+            <div class="live-card-preview-label">👁️ Живой предпросмотр твоей визитки</div>
+            <div class="live-card-preview" id="live-card-preview">
+              <div class="live-card-preview-dim" id="live-card-preview-dim"></div>
+              <img class="live-preview-ava" id="live-preview-ava" src="" alt="">
+              <div class="live-preview-name" id="live-preview-name">User</div>
+              <div class="live-preview-bio" id="live-preview-bio">Не в сети</div>
+              <div class="live-preview-socials" id="live-preview-socials"></div>
+            </div>
           </div>
         </div>
 
@@ -1646,25 +1715,124 @@ body.mode-summer .terms-logout-btn:hover {
           cx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, 160, 160);
           uploadedAvatarData = c.toDataURL('image/jpeg', 0.78);
           document.getElementById('inp-avatar').value = 'Загружено с ПК ✓';
+                      updateFullCardPreview();
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
     });
-        let uploadedCardBgData = '';
+    let uploadedCardBgData = '';
+    const PREVIEW_THEME_COLORS = {
+      dark:     { bg: 'rgba(18, 18, 22, 0.82)',    border: 'rgba(255, 255, 255, 0.14)', text: '#ffffff', sub: 'rgba(255,255,255,0.65)', accent: '255, 255, 255' },
+      crimson:  { bg: 'rgba(28, 10, 14, 0.82)',    border: 'rgba(244, 63, 94, 0.35)',   text: '#fff1f2', sub: 'rgba(255,228,230,0.7)',  accent: '244, 63, 94' },
+      emerald:  { bg: 'rgba(8, 26, 20, 0.82)',     border: 'rgba(16, 185, 129, 0.35)',  text: '#ecfdf5', sub: 'rgba(209,250,229,0.7)',  accent: '16, 185, 129' },
+      ocean:    { bg: 'rgba(10, 20, 36, 0.82)',    border: 'rgba(59, 130, 246, 0.35)',  text: '#eff6ff', sub: 'rgba(219,234,254,0.7)',  accent: '59, 130, 246' },
+      amethyst: { bg: 'rgba(22, 12, 36, 0.82)',    border: 'rgba(168, 85, 247, 0.35)',  text: '#faf5ff', sub: 'rgba(243,232,255,0.7)',  accent: '168, 85, 247' },
+      amber:    { bg: 'rgba(30, 20, 8, 0.82)',     border: 'rgba(245, 158, 11, 0.35)',  text: '#fffbeb', sub: 'rgba(254,243,199,0.7)',  accent: '245, 158, 11' },
+      light:    { bg: 'rgba(255, 255, 255, 0.86)', border: 'rgba(15, 23, 42, 0.14)',   text: '#0f172a', sub: 'rgba(15,23,42,0.65)',    accent: '59, 130, 246' }
+    };
+
+    function updateFullCardPreview() {
+      const box = document.getElementById('live-card-preview');
+      const dimEl = document.getElementById('live-card-preview-dim');
+      const avaEl = document.getElementById('live-preview-ava');
+      const nameEl = document.getElementById('live-preview-name');
+      const bioEl = document.getElementById('live-preview-bio');
+      const socEl = document.getElementById('live-preview-socials');
+      if (!box) return;
+
+      const dim = parseFloat(document.getElementById('inp-card-bg-dim')?.value || '0.50');
+      const rawBg = (document.getElementById('inp-card-bg')?.value || '').trim();
+      const bgSrc = uploadedCardBgData || (rawBg.startsWith('http') ? rawBg : '');
+      if (bgSrc) {
+        box.style.backgroundImage = `url("${bgSrc}")`;
+        box.classList.add('has-bg');
+        if (dimEl) dimEl.style.background = `rgba(0, 0, 0, ${dim})`;
+      } else {
+        box.style.backgroundImage = '';
+        box.classList.remove('has-bg');
+      }
+
+      const fTheme = document.getElementById('inp-fixed-theme')?.value || '';
+      const tSpec = PREVIEW_THEME_COLORS[fTheme];
+      if (tSpec) {
+        box.style.backgroundColor = tSpec.bg;
+        box.style.borderColor = tSpec.border;
+        box.style.boxShadow = `0 12px 32px rgba(${tSpec.accent}, 0.25)`;
+        if (nameEl) nameEl.style.color = bgSrc ? '#ffffff' : tSpec.text;
+        if (bioEl) bioEl.style.color = bgSrc ? 'rgba(255,255,255,0.82)' : tSpec.sub;
+      } else {
+        box.style.backgroundColor = '';
+        box.style.borderColor = '';
+        box.style.boxShadow = '';
+        if (nameEl) nameEl.style.color = bgSrc ? '#ffffff' : '';
+        if (bioEl) bioEl.style.color = bgSrc ? 'rgba(255,255,255,0.82)' : '';
+      }
+
+      const rawAva = (document.getElementById('inp-avatar')?.value || '').trim();
+      const avaSrc = uploadedAvatarData || (rawAva.startsWith('http') ? rawAva : DEFAULT_ESCUR.avatar);
+      if (avaEl) avaEl.src = avaSrc;
+
+      const nick = (document.getElementById('inp-name')?.value || '').trim() || 'User';
+      if (nameEl) nameEl.textContent = nick;
+
+      const bio = (document.getElementById('inp-bio')?.value || '').trim();
+      const dsId = (document.getElementById('inp-discord-id')?.value || '').trim();
+      if (bioEl) bioEl.textContent = bio || (dsId ? 'В сети • Статус из Discord' : 'Не в сети');
+
+      if (socEl) {
+        socEl.innerHTML = '';
+        const labels = { yt: 'YouTube', steam: 'Steam', sc: 'SoundCloud', ds: 'Discord', tg: 'Telegram', twitch: 'Twitch', tiktok: 'TikTok', spotify: 'Spotify', vk: 'VK', github: 'GitHub', kick: 'Kick', instagram: 'Instagram', twitter: 'X', reddit: 'Reddit', roblox: 'Roblox', da: 'DonationAlerts' };
+        let count = 0;
+        Object.keys(labels).forEach((k) => {
+          const val = (document.getElementById('inp-' + k)?.value || '').trim();
+          if (val) {
+            count++;
+            const pill = document.createElement('span');
+            pill.className = 'live-preview-pill';
+            pill.textContent = labels[k];
+            socEl.appendChild(pill);
+          }
+        });
+        if (count === 0) {
+          const emptyPill = document.createElement('span');
+          emptyPill.className = 'live-preview-pill';
+          emptyPill.style.opacity = '0.55';
+          emptyPill.textContent = 'Кнопки соцсетей появятся здесь';
+          socEl.appendChild(emptyPill);
+        }
+      }
+    }
+
     const cardBgDimInput = document.getElementById('inp-card-bg-dim');
     const cardBgDimLabel = document.getElementById('card-bg-dim-val');
     if (cardBgDimInput && cardBgDimLabel) {
       cardBgDimInput.addEventListener('input', () => {
         cardBgDimLabel.textContent = Math.round(parseFloat(cardBgDimInput.value) * 100) + '%';
+        updateFullCardPreview();
       });
     }
+    ['inp-name', 'inp-avatar', 'inp-bio', 'inp-discord-id', 'inp-card-bg', 'inp-fixed-theme', 'inp-fixed-mode'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', () => {
+        if (id === 'inp-card-bg' && !el.value.startsWith('Загружено')) uploadedCardBgData = '';
+        if (id === 'inp-avatar' && !el.value.startsWith('Загружено')) uploadedAvatarData = '';
+        updateFullCardPreview();
+      });
+      if (el && el.tagName === 'SELECT') el.addEventListener('change', updateFullCardPreview);
+    });
+    Object.keys(SOCIAL_CLEAN_RULES).forEach((k) => {
+      const el = document.getElementById('inp-' + k);
+      if (el) el.addEventListener('input', updateFullCardPreview);
+    });
+
     const clearCardBgBtn = document.getElementById('clear-card-bg-btn');
     if (clearCardBgBtn) {
       clearCardBgBtn.addEventListener('click', () => {
         uploadedCardBgData = '';
         document.getElementById('inp-card-bg').value = '';
         document.getElementById('inp-card-bg-file').value = '';
+        updateFullCardPreview();
       });
     }
     const cardBgFileInput = document.getElementById('inp-card-bg-file');
@@ -1684,12 +1852,14 @@ body.mode-summer .terms-logout-btn:hover {
             canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             uploadedCardBgData = canvas.toDataURL('image/jpeg', 0.82);
             document.getElementById('inp-card-bg').value = 'Загружено с ПК ✓';
+            updateFullCardPreview();
           };
           img.src = ev.target.result;
         };
         reader.readAsDataURL(file);
       });
     }
+
     const statusColors = {
       online: { color: '#22c55e', text: 'В сети' },
       idle: { color: '#eab308', text: 'Не активен' },
@@ -1922,6 +2092,7 @@ body.mode-summer .terms-logout-btn:hover {
         const inp = document.getElementById('inp-' + key);
         if (inp) inp.value = '';
       });
+      updateFullCardPreview();
     }
 
     function fillFormFields(p, isTemplate = false) {
@@ -1945,6 +2116,7 @@ body.mode-summer .terms-logout-btn:hover {
           inp.value = clean === '__PHISHING__' ? '' : clean;
         }
       });
+      updateFullCardPreview();
     }
     function openFormModal(modeTitle, submitText, profileObj = null, asTemplate = false) {
       closeAllSwitchers();
